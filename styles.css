@@ -1236,3 +1236,10 @@ body { overflow-x: clip; }
 .cvbtn:hover span { transform: translateY(3px); }
 .cvbtn--big { margin-top: 1.4rem; font-size: .95rem; padding: .75rem 1.4rem; border-color: var(--accent); }
 .hero--folio .hero__actions .cvbtn { font-size: .85rem; }
+
+/* Inicio: botones en una sola fila, centrados como antes */
+.hero--folio .hero__actions { flex-wrap: nowrap; gap: 1.2rem; }
+@media (max-width: 900px) {
+  .hero--folio .hero__actions .cvbtn { display: none; }
+  .hero--folio .hero__actions { gap: 1.4rem; justify-content: center; }
+}
