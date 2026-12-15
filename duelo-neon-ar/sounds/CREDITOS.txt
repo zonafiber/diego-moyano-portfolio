@@ -3,3 +3,4 @@ copia en https://github.com/buddingmonkey/FreeFirearmsSFXLibrary — licencia CC
 shot1-4: AK-47, disparo suelto, cerca del tirador. shot5-6: AR-15/M4, disparo suelto.
 reload: AR-15 (sacar cargador + meter cargador + montar el arma). dry: AR-15 disparo en seco.
 Recortados y normalizados para este juego.
+pistol1-2: Colt 1911 .45, disparo suelto, cerca del tirador (misma biblioteca, CC0).
