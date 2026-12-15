@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#07060f">
+<title>Duelo Neón AR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07060f;--ink:#eef6ff;--cyan:#22f0ff;--pink:#ff2bd6;--red:#ff3355;--lime:#b6ff3b;--dim:#8a93b8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:17px/1.4 Rajdhani,system-ui,sans-serif;overflow:hidden;touch-action:manipulation}
+h1,h2,.mono{font-family:Orbitron,Rajdhani,sans-serif}
+button{font:700 18px Rajdhani,sans-serif;border:0;border-radius:14px;min-height:52px;padding:0 22px;cursor:pointer;color:#07060f;background:var(--cyan);letter-spacing:.5px}
+button.alt{background:transparent;color:var(--ink);border:2px solid #34365a}
+button.pink{background:var(--pink);color:#fff}
+button:disabled{opacity:.45}
+input{font:700 22px Orbitron,sans-serif;width:100%;min-height:54px;border-radius:14px;border:2px solid #34365a;background:#110f22;color:var(--ink);padding:0 16px;text-align:center;letter-spacing:6px}
+input:focus{outline:2px solid var(--cyan);border-color:transparent}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:max(24px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom))}
+.screen.on{display:flex}
+
+/* menú */
+#menu{background:radial-gradient(120% 70% at 50% 110%,#3b0a52 0%,transparent 60%),radial-gradient(90% 50% at 50% -10%,#06343d 0%,transparent 60%),var(--bg)}
+#menu h1{font-size:clamp(38px,11vw,56px);line-height:1;margin:0;text-align:center;font-weight:900;color:#fff;text-shadow:0 0 18px var(--cyan),0 0 42px #22f0ff66}
+#menu h1 span{display:block;color:var(--pink);text-shadow:0 0 18px var(--pink),0 0 42px #ff2bd666;font-size:.55em;letter-spacing:10px;margin-top:6px}
+.blaster{width:min(78vw,320px);height:auto;filter:drop-shadow(0 0 22px #22f0ff55);margin:6px 0 4px}
+.card{width:100%;max-width:380px;display:grid;gap:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{color:var(--dim);font-size:15px;text-align:center;max-width:380px;margin:0}
+#status{min-height:22px;color:var(--lime);text-align:center;font-weight:700}
+#status.err{color:var(--red)}
+
+/* sala */
+#lobby{background:var(--bg)}
+#code{font:900 64px Orbitron,sans-serif;letter-spacing:10px;color:var(--cyan);text-shadow:0 0 24px var(--cyan)}
+.spin{width:46px;height:46px;border-radius:50%;border:4px solid #22f0ff33;border-top-color:var(--cyan);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* juego */
+#game{padding:0;background:#000}
+#cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#hud{position:absolute;left:0;right:0;top:0;padding:max(12px,env(safe-area-inset-top)) 14px 0;display:grid;gap:8px;pointer-events:none}
+.bar{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font:700 14px Orbitron,sans-serif;text-shadow:0 1px 4px #000}
+.track{height:14px;border-radius:8px;background:#0009;border:1px solid #fff3;overflow:hidden}
+.fill{height:100%;width:100%;transition:width .25s}
+#meFill{background:linear-gradient(90deg,var(--cyan),#7dfcff);box-shadow:0 0 12px var(--cyan)}
+#foeFill{background:linear-gradient(90deg,var(--pink),#ff7ae8);box-shadow:0 0 12px var(--pink)}
+#score{justify-self:center;font:900 22px Orbitron,sans-serif;text-shadow:0 0 10px #000,0 0 14px var(--cyan)}
+#reticle{position:absolute;left:50%;top:50%;width:88px;height:88px;margin:-44px 0 0 -44px;pointer-events:none;transition:transform .12s}
+#reticle.lock{transform:scale(.82) rotate(45deg)}
+#reticle.lock circle,#reticle.lock line{stroke:var(--red)}
+#lockTxt{position:absolute;left:0;right:0;top:calc(50% + 56px);text-align:center;font:900 13px Orbitron,sans-serif;color:var(--red);letter-spacing:3px;opacity:0;text-shadow:0 0 8px var(--red)}
+#lockTxt.on{opacity:1}
+#gun{position:absolute;right:24%;bottom:-3%;width:min(58vw,320px);pointer-events:none;transform-origin:85% 90%;filter:drop-shadow(0 0 16px #22f0ff66)}
+#gun.kick{animation:kick .14s ease-out}
+@keyframes kick{30%{transform:translate(10px,26px) rotate(-7deg)}}
+#ctrl{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;padding:0 16px max(18px,env(safe-area-inset-bottom));pointer-events:none}
+#ctrl>*{pointer-events:auto}
+#fire{width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ff7a90,var(--red) 60%,#8a0a22);color:#fff;font:900 16px Orbitron,sans-serif;box-shadow:0 0 0 4px #fff3,0 0 28px var(--red)}
+#fire:active{transform:scale(.94)}
+#ammoBox{display:grid;gap:6px;justify-items:start;font:700 14px Orbitron,sans-serif;text-shadow:0 1px 4px #000}
+#ammo{display:flex;gap:4px}
+#ammo i{width:9px;height:24px;border-radius:3px;background:var(--lime);box-shadow:0 0 8px var(--lime)}
+#ammo i.used{background:#fff2;box-shadow:none}
+#reload{min-height:44px;font-size:15px;background:#0009;color:var(--ink);border:2px solid #fff4}
+#flash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,transparent 30%,#ff0033cc 100%);opacity:0;transition:opacity .4s}
+#flash.on{opacity:1;transition:none}
+#toast{position:absolute;left:50%;top:26%;transform:translateX(-50%);width:92vw;text-align:center;line-height:1.15;font:900 clamp(20px,6.5vw,34px) Orbitron,sans-serif;pointer-events:none;opacity:0;transition:opacity .3s}
+#toast.on{opacity:1}
+#over{position:absolute;inset:0;background:#07060fdd;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
+#over.on{display:flex}
+#over h2{font-size:clamp(34px,10vw,52px);margin:0;line-height:1.05}
+#loading{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:#07060fee;font-weight:700}
+#loading.off{display:none}
+#quit{position:absolute;right:12px;top:calc(max(12px,env(safe-area-inset-top)) + 64px);min-height:40px;padding:0 14px;font-size:14px;background:#0009;color:var(--ink);border:1px solid #fff3}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- MENÚ -->
+<section id="menu" class="screen on">
+  <h1>DUELO<span>NEÓN AR</span></h1>
+  <svg class="blaster" viewBox="0 0 320 130" aria-hidden="true">
+    <defs><linearGradient id="gb" x1="0" x2="1"><stop offset="0" stop-color="#1b1d3a"/><stop offset="1" stop-color="#34376a"/></linearGradient></defs>
+    <rect x="8" y="40" width="70" height="20" rx="6" fill="#22f0ff"/>
+    <rect x="60" y="26" width="190" height="48" rx="14" fill="url(#gb)" stroke="#22f0ff" stroke-width="3"/>
+    <rect x="80" y="40" width="110" height="8" rx="4" fill="#ff2bd6"/>
+    <rect x="180" y="70" width="44" height="58" rx="10" fill="url(#gb)" stroke="#22f0ff" stroke-width="3" transform="rotate(12 200 98)"/>
+    <rect x="236" y="34" width="70" height="32" rx="10" fill="url(#gb)" stroke="#ff2bd6" stroke-width="3"/>
+    <circle cx="12" cy="50" r="6" fill="#fff"/>
+  </svg>
+  <div class="card">
+    <button id="btnHost">Crear sala</button>
+    <div class="row">
+      <input id="joinCode" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="Código de sala">
+      <button id="btnJoin" class="pink">Unirse</button>
+    </div>
+    <button id="btnSolo" class="alt">Práctica (solo)</button>
+    <p id="status" role="status"></p>
+  </div>
+  <p class="hint">2 jugadores con Android. Apunta la mira al rival y dispara: un tiro en la cabeza quita más vida. Primero en ganar 3 rondas gana el duelo.</p>
+</section>
+
+<!-- SALA DE ESPERA -->
+<section id="lobby" class="screen">
+  <p class="hint">Dile a tu rival este código</p>
+  <div id="code" class="mono">----</div>
+  <div class="spin"></div>
+  <p class="hint" id="lobbyMsg">Esperando al rival…</p>
+  <button class="alt" id="btnCancel">Cancelar</button>
+</section>
+
+<!-- JUEGO -->
+<section id="game" class="screen">
+  <video id="cam" playsinline muted autoplay></video>
+  <canvas id="fx"></canvas>
+  <div id="flash"></div>
+  <div id="hud">
+    <div class="bar"><span>TÚ</span><div class="track"><div class="fill" id="meFill"></div></div><span id="meHp">100</span></div>
+    <div class="bar" id="foeBar"><span>RIVAL</span><div class="track"><div class="fill" id="foeFill"></div></div><span id="foeHp">100</span></div>
+    <div id="score">0 : 0</div>
+  </div>
+  <svg id="reticle" viewBox="0 0 88 88" aria-hidden="true">
+    <circle cx="44" cy="44" r="26" fill="none" stroke="#22f0ff" stroke-width="3"/>
+    <line x1="44" y1="2" x2="44" y2="24" stroke="#22f0ff" stroke-width="3"/>
+    <line x1="44" y1="64" x2="44" y2="86" stroke="#22f0ff" stroke-width="3"/>
+    <line x1="2" y1="44" x2="24" y2="44" stroke="#22f0ff" stroke-width="3"/>
+    <line x1="64" y1="44" x2="86" y2="44" stroke="#22f0ff" stroke-width="3"/>
+    <circle cx="44" cy="44" r="3" fill="#fff"/>
+  </svg>
+  <div id="lockTxt">OBJETIVO</div>
+  <svg id="gun" viewBox="0 0 400 300" aria-hidden="true">
+    <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2d55"/><stop offset="1" stop-color="#0e0f22"/></linearGradient></defs>
+    <path d="M150 120 L250 40 L330 70 L370 160 L330 300 L190 300 Z" fill="url(#gg)" stroke="#22f0ff" stroke-width="4"/>
+    <path d="M170 110 L245 52 L262 60 L190 122 Z" fill="#ff2bd6"/>
+    <path d="M120 140 L150 120 L190 160 L160 180 Z" fill="#22f0ff"/>
+    <path d="M250 170 L330 150 L345 300 L270 300 Z" fill="#14152d" stroke="#22f0ff" stroke-width="3"/>
+    <circle cx="138" cy="148" r="9" fill="#fff"/>
+  </svg>
+  <div id="toast"></div>
+  <button id="quit">Salir</button>
+  <div id="ctrl">
+    <div id="ammoBox"><div id="ammo"></div><button id="reload">Recargar</button></div>
+    <button id="fire" aria-label="Disparar">FUEGO</button>
+  </div>
+  <div id="over"><h2 id="overTitle"></h2><p class="hint" id="overMsg"></p><button id="btnAgain">Revancha</button><button class="alt" id="btnMenu">Menú</button></div>
+  <div id="loading"><div class="spin"></div><div id="loadMsg">Cargando visión del arma…</div></div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const PREFIX = 'duelo-neon-ar-v1-';
+const MAX_HP = 100, MAG = 8, BODY_DMG = 20, HEAD_DMG = 40, WIN_ROUNDS = 3;
+
+const S = {mode:null, peer:null, conn:null, model:null, stream:null,
+  hp:MAX_HP, foeHp:MAX_HP, me:0, foe:0, ammo:MAG, reloading:false,
+  alive:false, people:[], lock:null, lastShot:0, detecting:false};
+
+/* ---------- pantallas ---------- */
+const show = id => document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+const status = (t, err) => { $('status').textContent = t; $('status').classList.toggle('err', !!err); };
+
+/* ---------- sonido sintetizado ---------- */
+let ac;
+function tone(f1, f2, dur, type='sawtooth', vol=.25){
+  try{
+    ac = ac || new (window.AudioContext||window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+    o.type = type; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t+dur);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t+dur);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t+dur);
+  }catch(e){}
+}
+const sfx = {
+  shot:()=>tone(1400,180,.18),
+  hit:()=>{tone(900,1800,.08,'square',.2);setTimeout(()=>tone(1800,2400,.08,'square',.15),70)},
+  hurt:()=>tone(220,60,.35,'square',.3),
+  empty:()=>tone(300,280,.05,'square',.15),
+  reload:()=>{tone(400,800,.12,'triangle');setTimeout(()=>tone(800,1200,.12,'triangle'),250)},
+  win:()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,f,.18,'triangle',.25),i*130)),
+  lose:()=>[392,330,262].forEach((f,i)=>setTimeout(()=>tone(f,f*.98,.25,'triangle',.25),i*180)),
+};
+const buzz = p => { try{ navigator.vibrate && navigator.vibrate(p); }catch(e){} };
+
+/* ---------- cámara + IA ---------- */
+async function startCamera(){
+  if(S.stream) return;
+  S.stream = await navigator.mediaDevices.getUserMedia({audio:false,
+    video:{facingMode:{ideal:'environment'}, width:{ideal:1280}, height:{ideal:720}}});
+  $('cam').srcObject = S.stream;
+  await $('cam').play().catch(()=>{});
+}
+async function loadModel(){
+  if(S.model) return;
+  if(!window.cocoSsd) throw new Error('No se pudo cargar la IA (¿sin internet?)');
+  try{ await tf.setBackend('webgl'); }catch(e){}
+  S.model = await cocoSsd.load({base:'lite_mobilenet_v2'});
+}
+async function prepare(){
+  status('Pidiendo cámara…');
+  await startCamera();
+  status('Cargando IA…');
+  await loadModel();
+  status('');
+}
+
+/* Mapea un recuadro del vídeo a coordenadas de pantalla (object-fit: cover). */
+function toScreen(b){
+  const v = $('cam'), vw = v.videoWidth, vh = v.videoHeight, W = innerWidth, H = innerHeight;
+  const k = Math.max(W/vw, H/vh), ox = (W - vw*k)/2, oy = (H - vh*k)/2;
+  return {x:b[0]*k+ox, y:b[1]*k+oy, w:b[2]*k, h:b[3]*k};
+}
+function targetAtCenter(){
+  const cx = innerWidth/2, cy = innerHeight/2;
+  let best = null;
+  for(const p of S.people){
+    const r = toScreen(p.bbox);
+    const pad = r.w*.08; // pequeña tolerancia lateral
+    if(cx > r.x-pad && cx < r.x+r.w+pad && cy > r.y && cy < r.y+r.h){
+      const head = cy < r.y + r.h*.22;
+      if(!best || head) best = {r, head};
+    }
+  }
+  return best;
+}
+async function detectLoop(){
+  if(S.mode && S.model && $('cam').readyState >= 2 && !S.detecting){
+    S.detecting = true;
+    try{
+      const res = await S.model.detect($('cam'), 6, .45);
+      S.people = res.filter(d => d.class === 'person');
+    }catch(e){ S.people = []; }
+    S.detecting = false;
+    S.lock = targetAtCenter();
+    $('reticle').classList.toggle('lock', !!S.lock);
+    $('lockTxt').textContent = S.lock ? (S.lock.head ? 'CABEZA' : 'OBJETIVO') : '';
+    $('lockTxt').classList.toggle('on', !!S.lock);
+  }
+  if(S.mode) setTimeout(detectLoop, 60);
+}
+
+/* ---------- efectos ---------- */
+const fx = $('fx'), cx2 = fx.getContext('2d');
+let beams = [], sparks = [];
+function resize(){ fx.width = innerWidth*devicePixelRatio; fx.height = innerHeight*devicePixelRatio; cx2.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); }
+addEventListener('resize', resize); resize();
+function drawFx(){
+  cx2.clearRect(0,0,innerWidth,innerHeight);
+  const now = performance.now();
+  // recuadros de personas detectadas
+  for(const p of S.people){
+    const r = toScreen(p.bbox), c = 14;
+    cx2.strokeStyle = '#ff2bd6aa'; cx2.lineWidth = 3; cx2.shadowColor = '#ff2bd6'; cx2.shadowBlur = 10;
+    cx2.beginPath();
+    for(const [x,y,dx,dy] of [[r.x,r.y,1,1],[r.x+r.w,r.y,-1,1],[r.x,r.y+r.h,1,-1],[r.x+r.w,r.y+r.h,-1,-1]]){
+      cx2.moveTo(x+dx*c,y); cx2.lineTo(x,y); cx2.lineTo(x,y+dy*c);
+    }
+    cx2.stroke();
+  }
+  cx2.shadowBlur = 0;
+  beams = beams.filter(b => now - b.t < 160);
+  for(const b of beams){
+    const a = 1 - (now-b.t)/160;
+    cx2.strokeStyle = `rgba(34,240,255,${a})`; cx2.lineWidth = 7*a+1; cx2.shadowColor = '#22f0ff'; cx2.shadowBlur = 24;
+    cx2.beginPath(); cx2.moveTo(innerWidth*.4, innerHeight*.9); cx2.lineTo(innerWidth/2, innerHeight/2); cx2.stroke();
+  }
+  sparks = sparks.filter(s => now - s.t < 500);
+  for(const s of sparks){
+    const k = (now-s.t)/500;
+    cx2.fillStyle = s.c; cx2.globalAlpha = 1-k;
+    cx2.beginPath(); cx2.arc(innerWidth/2 + s.dx*k*120, innerHeight/2 + s.dy*k*120, 4*(1-k)+1, 0, 7); cx2.fill();
+  }
+  cx2.globalAlpha = 1; cx2.shadowBlur = 0;
+  if(S.mode) requestAnimationFrame(drawFx);
+}
+let toastT;
+function toast(t, color='#fff'){
+  const el = $('toast'); el.textContent = t; el.style.color = color; el.style.textShadow = `0 0 16px ${color}`;
+  el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(()=>el.classList.remove('on'), 900);
+}
+
+/* ---------- HUD ---------- */
+function renderHud(){
+  $('meFill').style.width = Math.max(0,S.hp)/MAX_HP*100 + '%'; $('meHp').textContent = Math.max(0,S.hp);
+  $('foeFill').style.width = Math.max(0,S.foeHp)/MAX_HP*100 + '%'; $('foeHp').textContent = Math.max(0,S.foeHp);
+  $('score').textContent = `${S.me} : ${S.foe}`;
+  $('ammo').innerHTML = Array.from({length:MAG}, (_,i) => `<i class="${i < S.ammo ? '' : 'used'}"></i>`).join('');
+  $('reload').textContent = S.reloading ? 'Recargando…' : 'Recargar';
+}
+
+/* ---------- disparo ---------- */
+function fire(){
+  if(!S.alive) return;
+  const now = performance.now();
+  if(now - S.lastShot < 220) return;
+  if(S.reloading) return;
+  if(S.ammo <= 0){ sfx.empty(); reload(); return; }
+  S.lastShot = now; S.ammo--;
+  sfx.shot(); buzz(20);
+  const g = $('gun'); g.classList.remove('kick'); void g.offsetWidth; g.classList.add('kick');
+  beams.push({t:now});
+  const tgt = targetAtCenter();
+  if(tgt){
+    const dmg = tgt.head ? HEAD_DMG : BODY_DMG;
+    for(let i=0;i<14;i++) sparks.push({t:now, dx:Math.cos(i)*Math.random()*2, dy:Math.sin(i*1.7)*Math.random()*2, c:tgt.head?'#b6ff3b':'#ff2bd6'});
+    sfx.hit();
+    toast(tgt.head ? '¡A LA CABEZA! -'+dmg : '¡IMPACTO! -'+dmg, tgt.head ? '#b6ff3b' : '#ff2bd6');
+    if(S.mode === 'solo'){
+      S.foeHp -= dmg;
+      if(S.foeHp <= 0) roundEnd(true);
+    } else send({t:'hit', d:dmg, head:tgt.head});
+  }
+  if(S.ammo === 0) reload();
+  renderHud();
+}
+function reload(){
+  if(S.reloading || S.ammo === MAG) return;
+  S.reloading = true; renderHud(); sfx.reload();
+  setTimeout(()=>{ S.ammo = MAG; S.reloading = false; renderHud(); }, 1600);
+}
+function takeHit(d, head){
+  if(!S.alive) return;
+  S.hp -= d; buzz(head ? [80,40,120] : 120); sfx.hurt();
+  const f = $('flash'); f.classList.add('on'); setTimeout(()=>f.classList.remove('on'), 60);
+  toast(head ? '¡TE DIERON EN LA CABEZA!' : '¡TE DIERON!', '#ff3355');
+  send({t:'hp', hp:S.hp});
+  if(S.hp <= 0){ send({t:'dead'}); roundEnd(false); }
+  renderHud();
+}
+
+/* ---------- rondas ---------- */
+function newRound(){
+  S.hp = MAX_HP; S.foeHp = MAX_HP; S.ammo = MAG; S.reloading = false; S.alive = true;
+  $('over').classList.remove('on'); renderHud();
+  toast('¡LUCHA!', '#22f0ff');
+}
+function roundEnd(won){
+  if(!S.alive) return;
+  S.alive = false;
+  won ? S.me++ : S.foe++;
+  renderHud();
+  const final = S.me >= WIN_ROUNDS || S.foe >= WIN_ROUNDS;
+  if(final){
+    (S.me > S.foe ? sfx.win : sfx.lose)();
+    $('overTitle').textContent = S.me > S.foe ? '¡VICTORIA!' : 'DERROTA';
+    $('overTitle').style.color = S.me > S.foe ? 'var(--lime)' : 'var(--red)';
+    $('overMsg').textContent = `Resultado final ${S.me} : ${S.foe}`;
+    $('btnAgain').style.display = '';
+    $('over').classList.add('on');
+  } else {
+    (won ? sfx.win : sfx.lose)();
+    toast(won ? 'GANAS LA RONDA' : 'PIERDES LA RONDA', won ? '#b6ff3b' : '#ff3355');
+    setTimeout(()=>{ if(S.mode && S.host !== false) { send({t:'round'}); newRound(); } }, 3000);
+  }
+}
+function rematch(){
+  S.me = 0; S.foe = 0; send({t:'rematch'}); newRound();
+}
+
+/* ---------- red (PeerJS) ---------- */
+function send(m){ if(S.conn && S.conn.open) S.conn.send(m); }
+function onMsg(m){
+  if(!m || typeof m !== 'object') return;
+  if(m.t === 'hit') takeHit(Number(m.d)||0, !!m.head);
+  else if(m.t === 'hp'){ S.foeHp = Number(m.hp); renderHud(); }
+  else if(m.t === 'dead') roundEnd(true);
+  else if(m.t === 'round') newRound();
+  else if(m.t === 'rematch'){ S.me = 0; S.foe = 0; newRound(); }
+  else if(m.t === 'start') enterGame();
+}
+function wire(conn){
+  S.conn = conn;
+  conn.on('data', onMsg);
+  conn.on('close', ()=>{ if(S.mode === 'online'){ S.alive = false; $('overTitle').textContent = 'RIVAL DESCONECTADO'; $('overTitle').style.color = 'var(--pink)'; $('overMsg').textContent = ''; $('btnAgain').style.display = 'none'; $('over').classList.add('on'); } });
+}
+function makePeer(id){
+  return new Promise((res, rej) => {
+    const p = new Peer(id, window.PEER_OPTS || {debug:0});
+    p.on('open', () => res(p));
+    p.on('error', e => rej(e));
+  });
+}
+async function host(){
+  try{
+    await prepare();
+    let code, peer;
+    for(let i=0;i<5 && !peer;i++){
+      code = String(Math.floor(1000 + Math.random()*9000));
+      try{ peer = await makePeer(PREFIX + code); }catch(e){ if(e.type !== 'unavailable-id') throw e; }
+    }
+    if(!peer) throw new Error('No se pudo crear la sala');
+    S.peer = peer; S.host = true;
+    $('code').textContent = code; show('lobby');
+    peer.on('connection', conn => {
+      if(S.conn){ conn.close(); return; }
+      conn.on('open', () => { wire(conn); send({t:'start'}); enterGame(); });
+    });
+  }catch(e){ fail(e); }
+}
+async function join(){
+  const code = $('joinCode').value.replace(/\D/g,'');
+  if(code.length !== 4){ status('Escribe el código de 4 números', true); return; }
+  try{
+    await prepare();
+    status('Conectando…');
+    S.peer = await makePeer(); S.host = false;
+    const conn = S.peer.connect(PREFIX + code, {reliable:true});
+    wire(conn); // escuchar desde ya para no perder el mensaje 'start'
+    const timer = setTimeout(()=>fail(new Error('No se encontró la sala ' + code)), 15000);
+    S.peer.on('error', e => { clearTimeout(timer); fail(e); });
+    conn.on('open', () => { clearTimeout(timer); status('¡Conectado!'); });
+  }catch(e){ fail(e); }
+}
+async function solo(){
+  try{ await prepare(); S.host = true; enterGame('solo'); }catch(e){ fail(e); }
+}
+function fail(e){
+  console.error(e);
+  const msg = e && e.name === 'NotAllowedError' ? 'Necesitas dar permiso a la cámara'
+    : e && e.type === 'peer-unavailable' ? 'Esa sala no existe'
+    : (e && e.message) || 'Error';
+  status(msg, true); cleanup(); show('menu');
+}
+function enterGame(mode='online'){
+  if(S.mode) return;
+  S.mode = mode; S.me = 0; S.foe = 0;
+  $('foeBar').style.visibility = '';
+  show('game'); $('loading').classList.add('off');
+  newRound(); detectLoop(); drawFx();
+  if(mode === 'solo') toast('PRÁCTICA: APUNTA A UNA PERSONA', '#22f0ff');
+}
+function cleanup(){
+  S.mode = null; S.alive = false; S.people = [];
+  try{ S.conn && S.conn.close(); }catch(e){}
+  try{ S.peer && S.peer.destroy(); }catch(e){}
+  S.conn = null; S.peer = null;
+}
+
+/* ---------- controles ---------- */
+const busy = fn => async () => { document.querySelectorAll('#menu button').forEach(b=>b.disabled=true); await fn(); document.querySelectorAll('#menu button').forEach(b=>b.disabled=false); };
+$('btnHost').addEventListener('click', busy(host));
+$('btnJoin').addEventListener('click', busy(join));
+$('btnSolo').addEventListener('click', busy(solo));
+$('joinCode').addEventListener('keydown', e => { if(e.key === 'Enter') $('btnJoin').click(); });
+$('btnCancel').addEventListener('click', ()=>{ cleanup(); show('menu'); status(''); });
+$('fire').addEventListener('pointerdown', e => { e.preventDefault(); fire(); });
+$('cam').addEventListener('pointerdown', fire);
+$('reload').addEventListener('click', reload);
+$('btnAgain').addEventListener('click', rematch);
+$('btnMenu').addEventListener('click', ()=>{ cleanup(); show('menu'); status(''); });
+$('quit').addEventListener('click', ()=>{ cleanup(); show('menu'); status(''); });
+addEventListener('keydown', e => { if(S.mode && e.code === 'Space') fire(); if(S.mode && e.key === 'r') reload(); });
+if(!navigator.mediaDevices || !window.isSecureContext) status('Abre el juego desde un enlace https para usar la cámara', true);
+renderHud();
+window.__S = S; // para pruebas
+}
+</script>
+</body>
+</html>
