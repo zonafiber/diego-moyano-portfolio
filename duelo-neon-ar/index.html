@@ -57,23 +57,44 @@ input:focus{outline:2px solid var(--sand);border-color:transparent}
 #score{font:400 24px "Saira Stencil One",sans-serif;text-shadow:0 2px 4px #000}
 #info{font:700 13px "Barlow Condensed",sans-serif;letter-spacing:.5px;padding:2px 8px;background:#000a;color:var(--dim);border-left:3px solid var(--sand)}
 #info b{color:var(--green);font-weight:700}#info i{font-style:normal;color:var(--red)}
-#reticle{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;pointer-events:none;transition:transform .1s}
-#reticle .brk{opacity:0;transition:opacity .1s}
-#reticle.lock .brk{opacity:1}
-#reticle.lock{transform:scale(.9)}
+/* cruz de cadera */
+#cross{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;--g:10px;transition:opacity .15s}
+#cross i{position:absolute;background:#fff;box-shadow:0 0 2px #000,0 0 1px #000;transition:transform .06s}
+#cross .u,#cross .d{width:2px;height:14px;left:-1px}
+#cross .l,#cross .r{height:2px;width:14px;top:-1px}
+#cross .u{top:calc(-14px - var(--g))}#cross .d{top:var(--g)}
+#cross .l{left:calc(-14px - var(--g))}#cross .r{left:var(--g)}
+#cross b{position:absolute;left:-1.5px;top:-1.5px;width:3px;height:3px;background:#fff;border-radius:50%;box-shadow:0 0 2px #000}
+#cross.lock i,#cross.lock b{background:var(--red)}
+/* mira telescópica (zoom) */
+#scope{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .18s;display:grid;place-items:center;overflow:hidden}
+#scope .hole{position:absolute;width:84vmin;height:84vmin;border-radius:50%;box-shadow:0 0 0 200vmax #0a0b09;background:radial-gradient(circle,transparent 62%,#0007 88%,#000d 100%)}
+#scope svg{position:absolute;width:100vmin;height:100vmin}
+#scope .ret path,#scope .ret line{transition:stroke .1s}
+#scope.lock .ret path,#scope.lock .ret line{stroke:#ff2a1a}
+#game.ads #scope{opacity:1}
+#game.ads #cross{opacity:0}
+#game.ads #cam{transform:scale(2)}
+#hud,#ctrl,#quit,#toast,#dmg,#hitm,#lockTxt,#over{z-index:5}
+#cam{transition:transform .18s ease-out}
+#game.ads #gun{transform:translate(-18%,70%) scale(1.3);opacity:0}
 #hitm{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;pointer-events:none;opacity:0}
 #hitm.on{opacity:1}
 #hitm.head line{stroke:var(--red)}
 #lockTxt{position:absolute;left:0;right:0;top:calc(50% + 66px);text-align:center;font:800 15px "Barlow Condensed",sans-serif;color:var(--red);letter-spacing:4px;opacity:0;text-shadow:0 1px 3px #000}
 #lockTxt.on{opacity:1}
-#gun{position:absolute;right:20%;bottom:-2%;width:min(66vw,360px);pointer-events:none;transform-origin:80% 90%}
-#gun.kick{animation:kick .09s ease-out}
-@keyframes kick{40%{transform:translate(7px,14px) rotate(-2.5deg)}}
+#gun{position:absolute;right:6%;bottom:-4%;width:min(80vw,440px);pointer-events:none;transform-origin:80% 90%;transition:transform .18s ease-out,opacity .15s}
+#gun.kick{animation:kick .08s ease-out}
+@keyframes kick{40%{translate:6px 12px;rotate:-2deg}}
 #ctrl{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;padding:0 14px max(16px,env(safe-area-inset-bottom));pointer-events:none}
 #ctrl>*{pointer-events:auto}
-#fire{width:108px;height:108px;border-radius:50%;clip-path:none;background:radial-gradient(circle,#3a2a18 0 55%,#1c140b 56%);border:4px solid var(--orange);color:var(--orange);font:800 15px "Barlow Condensed",sans-serif;display:grid;place-items:center;padding:0;box-shadow:0 0 0 3px #0008}
+#fire{width:108px;height:108px;border-radius:50%;clip-path:none;background:radial-gradient(circle,#3a2a18cc 0 55%,#1c140bcc 56%);border:4px solid var(--orange);color:var(--orange);font:800 15px "Barlow Condensed",sans-serif;display:grid;place-items:center;padding:0;box-shadow:0 0 0 3px #0008}
 #fire svg{width:46px;height:46px}
 #fire.down{background:radial-gradient(circle,#5a3a18 0 55%,#2c1d0d 56%);transform:scale(.95)}
+#rightBtns{display:flex;flex-direction:column;align-items:center;gap:12px}
+#ads{width:74px;height:74px;min-height:0;border-radius:50%;clip-path:none;padding:0;background:#000a;border:3px solid var(--sand);color:var(--sand);display:grid;place-items:center;font:800 12px "Barlow Condensed",sans-serif}
+#ads svg{width:30px;height:30px;margin-top:-4px}
+#game.ads #ads{background:var(--sand);color:#16180f}
 #ammoBox{display:grid;gap:6px;justify-items:start;text-shadow:0 2px 4px #000}
 #ammo{font:400 44px/1 "Saira Stencil One",sans-serif}
 #ammo small{font-size:20px;color:var(--dim)}
@@ -144,19 +165,8 @@ input:focus{outline:2px solid var(--sand);border-color:transparent}
     <div class="bar"><span>ENEMIGO</span><div class="track"><div class="fill" id="foeFill"></div></div><span id="foeHp">100</span></div>
     <div id="mid"><div id="score">0 - 0</div><div id="info"></div></div>
   </div>
-  <!-- mira holográfica de punto rojo -->
-  <svg id="reticle" viewBox="0 0 120 120" aria-hidden="true">
-    <g fill="none" stroke="#ff3b30" stroke-width="2.5" opacity=".95">
-      <path d="M60 28 A32 32 0 0 1 92 60"/><path d="M92 60 A32 32 0 0 1 60 92"/>
-      <path d="M60 92 A32 32 0 0 1 28 60"/><path d="M28 60 A32 32 0 0 1 60 28"/>
-      <line x1="60" y1="20" x2="60" y2="34"/><line x1="60" y1="86" x2="60" y2="100"/>
-      <line x1="20" y1="60" x2="34" y2="60"/><line x1="86" y1="60" x2="100" y2="60"/>
-    </g>
-    <circle cx="60" cy="60" r="3" fill="#ff3b30"/>
-    <g class="brk" fill="none" stroke="#ff3b30" stroke-width="4">
-      <path d="M4 22 V4 H22"/><path d="M98 4 H116 V22"/><path d="M116 98 V116 H98"/><path d="M22 116 H4 V98"/>
-    </g>
-  </svg>
+  <!-- cruz de cadera -->
+  <div id="cross"><i class="u"></i><i class="d"></i><i class="l"></i><i class="r"></i><b></b></div>
   <svg id="hitm" viewBox="0 0 44 44" aria-hidden="true">
     <g stroke="#fff" stroke-width="4" stroke-linecap="round">
       <line x1="4" y1="4" x2="15" y2="15"/><line x1="40" y1="4" x2="29" y2="15"/>
@@ -164,37 +174,104 @@ input:focus{outline:2px solid var(--sand);border-color:transparent}
     </g>
   </svg>
   <div id="dmg"></div>
+  <!-- mira telescópica al hacer zoom -->
+  <div id="scope" aria-hidden="true">
+    <div class="hole"></div>
+    <svg viewBox="0 0 200 200">
+      <defs>
+        <linearGradient id="hs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4d48"/><stop offset=".5" stop-color="#26282a"/><stop offset="1" stop-color="#121314"/></linearGradient>
+        <linearGradient id="hs2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1c1d1f"/><stop offset="1" stop-color="#55585a"/></linearGradient>
+      </defs>
+      <!-- carcasa -->
+      <path fill-rule="evenodd" fill="url(#hs)" stroke="#050505" stroke-width="1.2"
+        d="M62 6 H138 L170 22 L190 58 L196 100 L190 142 L170 178 L138 194 H62 L30 178 L10 142 L4 100 L10 58 L30 22 Z M100 16 A84 84 0 1 0 100.01 16 Z"/>
+      <path fill="none" stroke="#ffffff22" stroke-width="1" d="M64 9 H136 L166 24 L186 59"/>
+      <!-- torreta superior -->
+      <rect x="82" y="0" width="36" height="9" rx="2" fill="url(#hs2)" stroke="#050505"/>
+      <rect x="92" y="1.5" width="16" height="4" rx="1" fill="#e2641e"/>
+      <!-- pernos y tapas laterales -->
+      <circle cx="22" cy="130" r="3" fill="#1a1b1c" stroke="#5a5d5f"/><circle cx="178" cy="130" r="3" fill="#1a1b1c" stroke="#5a5d5f"/>
+      <rect x="186" y="70" width="6" height="40" rx="2" fill="#1b1c1e" stroke="#58595b"/>
+      <rect x="8" y="70" width="6" height="22" rx="2" fill="#1b1c1e" stroke="#58595b"/>
+      <!-- aros de la lente -->
+      <circle cx="100" cy="100" r="86.5" fill="none" stroke="#0b0b0b" stroke-width="3"/>
+      <circle cx="100" cy="100" r="84.6" fill="none" stroke="#e2641e" stroke-width="1.6"/>
+      <circle cx="100" cy="100" r="83" fill="none" stroke="#00000088" stroke-width="1.5"/>
+      <!-- poste del punto de mira, desenfocado -->
+      <path d="M86 184 L88 170 Q100 164 112 170 L114 184 Z" fill="#141516" opacity=".9"/>
+      <!-- retícula -->
+      <g class="ret" fill="none" stroke="#ff5a2a" stroke-width="1.1" stroke-linecap="round">
+        <path d="M95.5 103.5 L100 98.5 L104.5 103.5"/>
+        <line x1="76" y1="100" x2="89" y2="100"/><line x1="111" y1="100" x2="124" y2="100"/>
+        <path d="M57 97 L53 100 L57 103"/><path d="M143 97 L147 100 L143 103"/>
+        <line x1="100" y1="110" x2="100" y2="116"/><line x1="100" y1="121" x2="100" y2="125"/>
+      </g>
+    </svg>
+  </div>
   <div id="lockTxt">OBJETIVO</div>
-  <!-- fusil en primera persona -->
-  <svg id="gun" viewBox="0 0 400 400" aria-hidden="true">
+  <!-- fusil en primera persona con mira holográfica -->
+  <svg id="gun" viewBox="0 0 500 420" aria-hidden="true">
     <defs>
-      <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3d35"/><stop offset="1" stop-color="#121410"/></linearGradient>
-      <linearGradient id="tan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a7a4c"/><stop offset="1" stop-color="#4f4527"/></linearGradient>
+      <linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4b4e4a"/><stop offset=".45" stop-color="#2a2c2a"/><stop offset="1" stop-color="#0f100f"/></linearGradient>
+      <linearGradient id="gm2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c3f3c"/><stop offset="1" stop-color="#151615"/></linearGradient>
+      <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d9d2" stop-opacity=".75"/><stop offset=".6" stop-color="#d98a7a" stop-opacity=".45"/><stop offset="1" stop-color="#8a3a30" stop-opacity=".6"/></linearGradient>
+      <linearGradient id="glove" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b3a36"/><stop offset="1" stop-color="#181816"/></linearGradient>
+      <pattern id="camo" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)">
+        <rect width="60" height="60" fill="#8f8a72"/>
+        <path d="M4 10 C14 2 26 8 24 18 C22 28 8 28 4 20 Z" fill="#5f5b48"/>
+        <path d="M34 30 C46 24 58 32 54 42 C50 52 36 50 32 42 Z" fill="#6e6a55"/>
+        <path d="M10 40 C18 36 24 44 20 52 C14 58 6 52 10 40 Z" fill="#4a4738"/>
+        <path d="M40 4 C48 2 54 8 50 14 C44 18 38 12 40 4 Z" fill="#b2ac91"/>
+      </pattern>
     </defs>
-    <!-- cañón y bocacha -->
-    <path d="M78 200 L128 180 L140 198 L92 222 Z" fill="#141511" stroke="#000" stroke-width="2"/>
-    <path d="M66 204 L84 196 L94 216 L76 226 Z" fill="#0c0d0a" stroke="#000" stroke-width="2"/>
-    <!-- guardamanos con raíl -->
-    <path d="M120 176 L250 128 L300 206 L160 268 Z" fill="url(#tan)" stroke="#000" stroke-width="3"/>
-    <g stroke="#2b2616" stroke-width="5"><line x1="150" y1="182" x2="168" y2="212"/><line x1="176" y1="172" x2="194" y2="202"/><line x1="202" y1="162" x2="220" y2="192"/><line x1="228" y1="152" x2="246" y2="182"/></g>
-    <!-- mano con guante -->
-    <path d="M150 238 C170 214 214 204 236 222 C252 236 244 266 220 284 C196 300 160 296 148 278 C140 266 140 250 150 238 Z" fill="#2e3320" stroke="#000" stroke-width="3"/>
-    <path d="M178 222 C190 214 206 212 214 220" stroke="#1d2014" stroke-width="5" fill="none"/>
+    <!-- cañón, apagallamas y punto de mira delantero -->
+    <path d="M86 150 L140 128 L150 146 L96 170 Z" fill="#121312" stroke="#000" stroke-width="2"/>
+    <path d="M66 156 L92 145 L102 166 L76 178 Z" fill="#0b0c0b" stroke="#000" stroke-width="2"/>
+    <g stroke="#2a2b2a" stroke-width="2"><line x1="72" y1="158" x2="80" y2="174"/><line x1="80" y1="154" x2="88" y2="170"/><line x1="88" y1="151" x2="95" y2="166"/></g>
+    <path d="M150 112 L166 104 L172 130 L158 136 Z" fill="#161716" stroke="#000" stroke-width="2"/>
+    <path d="M154 98 L164 94 L168 108 L158 112 Z" fill="#202120" stroke="#000" stroke-width="2"/>
+    <!-- guardamanos con raíles -->
+    <path d="M128 132 L262 82 L314 176 L176 238 Z" fill="url(#gm)" stroke="#000" stroke-width="3"/>
+    <g fill="#0d0e0d">
+      <rect x="140" y="122" width="10" height="7" transform="rotate(-20 145 125)"/><rect x="160" y="115" width="10" height="7" transform="rotate(-20 165 118)"/>
+      <rect x="180" y="108" width="10" height="7" transform="rotate(-20 185 111)"/><rect x="200" y="100" width="10" height="7" transform="rotate(-20 205 103)"/>
+      <rect x="220" y="93" width="10" height="7" transform="rotate(-20 225 96)"/><rect x="240" y="86" width="10" height="7" transform="rotate(-20 245 89)"/>
+    </g>
+    <g stroke="#555852" stroke-width="2"><line x1="150" y1="150" x2="270" y2="104"/><line x1="160" y1="170" x2="282" y2="124"/></g>
+    <g stroke="#0c0d0c" stroke-width="4"><line x1="190" y1="160" x2="200" y2="180"/><line x1="214" y1="150" x2="224" y2="170"/><line x1="238" y1="141" x2="248" y2="161"/></g>
+    <!-- manga de camuflaje y guante -->
+    <path d="M0 420 L0 330 C40 300 110 262 170 250 L232 300 C180 340 120 380 80 420 Z" fill="url(#camo)" stroke="#000" stroke-width="3"/>
+    <path d="M150 256 C190 228 238 214 262 230 C284 246 278 280 252 298 C224 316 182 314 164 298 C150 286 142 268 150 256 Z" fill="url(#glove)" stroke="#000" stroke-width="3"/>
+    <path d="M178 238 C198 226 222 222 240 228" stroke="#4a4944" stroke-width="3" fill="none"/>
+    <path d="M196 262 C214 254 236 252 250 258" stroke="#0e0e0d" stroke-width="4" fill="none"/>
+    <path d="M190 284 C206 278 226 278 240 284" stroke="#0e0e0d" stroke-width="4" fill="none"/>
     <!-- cajón de mecanismos -->
-    <path d="M240 124 L340 96 L400 150 L400 330 L300 240 Z" fill="url(#metal)" stroke="#000" stroke-width="3"/>
-    <!-- mira de punto rojo -->
-    <path d="M262 108 L318 88 L338 112 L284 134 Z" fill="#1a1b16" stroke="#000" stroke-width="3"/>
-    <path d="M268 104 L300 74 L330 70 L318 88 Z" fill="#23251e" stroke="#000" stroke-width="3"/>
-    <path d="M276 104 L300 82 L318 80 L306 94 Z" fill="#5a1410" opacity=".85"/>
+    <path d="M252 78 L392 30 L476 110 L500 240 L500 420 L360 420 L312 186 Z" fill="url(#gm)" stroke="#000" stroke-width="3"/>
+    <path d="M262 84 L388 40" stroke="#6a6d68" stroke-width="2"/>
+    <path d="M330 170 L470 120" stroke="#0a0b0a" stroke-width="3"/>
+    <circle cx="420" cy="200" r="9" fill="#151615" stroke="#5a5d58" stroke-width="2"/>
+    <rect x="368" y="214" width="40" height="10" rx="3" fill="#0e0f0e" transform="rotate(-20 388 219)"/>
+    <text x="400" y="290" fill="#6c6f6a" font-size="15" font-family="Barlow Condensed,sans-serif" font-weight="700" transform="rotate(-20 400 290)">CAL 5.56</text>
     <!-- cargador -->
-    <path d="M276 232 L324 214 L350 330 L300 356 Z" fill="#1b1c17" stroke="#000" stroke-width="3"/>
-    <g stroke="#2e302a" stroke-width="3"><line x1="290" y1="262" x2="330" y2="248"/><line x1="296" y1="290" x2="336" y2="276"/><line x1="302" y1="318" x2="342" y2="304"/></g>
+    <path d="M318 214 L372 192 L416 352 L360 384 Z" fill="url(#gm2)" stroke="#000" stroke-width="3"/>
+    <g stroke="#0a0b0a" stroke-width="3"><line x1="336" y1="250" x2="382" y2="232"/><line x1="346" y1="290" x2="394" y2="270"/><line x1="356" y1="330" x2="404" y2="310"/></g>
+    <!-- mira holográfica -->
+    <path d="M300 64 L410 26 L432 52 L322 92 Z" fill="#141514" stroke="#000" stroke-width="3"/>
+    <path d="M318 74 L344 64 L350 82 L324 92 Z" fill="#232423" stroke="#000" stroke-width="2"/>
+    <path d="M286 -10 L410 -48 L452 42 L330 84 Z" fill="url(#gm2)" stroke="#000" stroke-width="3"/>
+    <path d="M302 -2 L404 -34 L434 32 L336 66 Z" fill="#0c0d0c" stroke="#3c3e3b" stroke-width="2"/>
+    <path d="M310 4 L400 -24 L424 28 L340 58 Z" fill="url(#glass)"/>
+    <path d="M318 8 L360 -6 L346 30 Z" fill="#ffffff" opacity=".25"/>
+    <circle cx="372" cy="18" r="3.2" fill="#ff2a1a"/><circle cx="372" cy="18" r="8" fill="#ff2a1a" opacity=".25"/>
+    <circle cx="438" cy="8" r="6" fill="#1b1c1b" stroke="#5d605b" stroke-width="2"/><circle cx="444" cy="26" r="5" fill="#1b1c1b" stroke="#5d605b" stroke-width="2"/>
+    <path d="M286 -10 L410 -48" stroke="#777a75" stroke-width="2"/>
   </svg>
   <div id="toast"></div>
   <button id="quit">Salir</button>
   <div id="ctrl">
     <div id="ammoBox"><div id="ammo"></div><button id="reload">Recargar</button></div>
-    <button id="fire" aria-label="Disparar (mantén pulsado)"><svg viewBox="0 0 46 46"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="23" cy="23" r="14"/><line x1="23" y1="2" x2="23" y2="14"/><line x1="23" y1="32" x2="23" y2="44"/><line x1="2" y1="23" x2="14" y2="23"/><line x1="32" y1="23" x2="44" y2="23"/></g></svg></button>
+    <div id="rightBtns"><button id="ads" aria-label="Apuntar con zoom"><svg viewBox="0 0 30 30"><g fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="15" cy="15" r="11"/><path d="M10 18 L15 12 L20 18"/></g></svg>MIRA</button>
+    <button id="fire" aria-label="Disparar (mantén pulsado)"><svg viewBox="0 0 46 46"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="23" cy="23" r="14"/><line x1="23" y1="2" x2="23" y2="14"/><line x1="23" y1="32" x2="23" y2="44"/><line x1="2" y1="23" x2="14" y2="23"/><line x1="32" y1="23" x2="44" y2="23"/></g></svg></button></div>
   </div>
   <div id="over"><h2 id="overTitle"></h2><p class="hint" id="overMsg"></p><button id="btnAgain">Revancha</button><button class="alt" id="btnMenu">Menú</button></div>
 </section>
@@ -209,52 +286,71 @@ const PREFIX = 'fuego-cruzado-ar-v2-';
 const MAX_HP = 100, MAG = 30, BODY_DMG = 10, HEAD_DMG = 25, WIN_ROUNDS = 3;
 const RPM_MS = 110;      // cadencia de la ráfaga
 const RELOAD_MS = 2000;
-const AIM_R = 50;        // ayuda de puntería en px alrededor del centro de la mira
+const AIM_R = 50;
+const ZOOM = 2;          // aumento de la mira telescópica        // ayuda de puntería en px alrededor del centro de la mira
 
 const S = {mode:null, peer:null, conn:null, model:null, stream:null, host:null,
   hp:MAX_HP, foeHp:MAX_HP, me:0, foe:0, ammo:MAG, reloading:false,
-  alive:false, people:[], history:[], detErr:0, lock:null, lastShot:0, lastDetect:0, detecting:false, trigger:null};
+  alive:false, people:[], history:[], detErr:0, lock:null, lastShot:0, lastDetect:0, detecting:false, trigger:null, ads:false, spread:0};
 
 /* ---------- pantallas ---------- */
 const show = id => document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
 const status = (t, err) => { $('status').textContent = t; $('status').classList.toggle('err', !!err); };
 
 /* ---------- sonido sintetizado ---------- */
-let ac, noise;
+let ac, noise, bus;
 function audio(){
   if(!ac){
     ac = new (window.AudioContext||window.webkitAudioContext)();
-    noise = ac.createBuffer(1, ac.sampleRate*.4, ac.sampleRate);
+    noise = ac.createBuffer(1, ac.sampleRate*.6, ac.sampleRate);
     const d = noise.getChannelData(0); for(let i=0;i<d.length;i++) d[i] = Math.random()*2-1;
+    bus = ac.createDynamicsCompressor(); bus.threshold.value = -14; bus.ratio.value = 6; bus.attack.value = .001; bus.release.value = .12;
+    const g = ac.createGain(); g.gain.value = 1.4; bus.connect(g).connect(ac.destination);
   }
   if(ac.state === 'suspended') ac.resume();
   return ac;
 }
-function burst(dur, freq, vol, q=0.7){
+/* ruido filtrado: type lowpass/highpass/bandpass */
+function nz(dur, freq, vol, {type='lowpass', q=.7, end=180, delay=0, at=0}={}){
   try{
-    const a = audio(), t = a.currentTime, src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
-    src.buffer = noise; f.type = 'lowpass'; f.frequency.setValueAtTime(freq, t); f.frequency.exponentialRampToValueAtTime(200, t+dur); f.Q.value = q;
-    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t+dur);
-    src.connect(f).connect(g).connect(a.destination); src.start(t); src.stop(t+dur);
+    const a = audio(), t = a.currentTime + delay, src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+    src.buffer = noise; f.type = type; f.Q.value = q;
+    f.frequency.setValueAtTime(freq, t); f.frequency.exponentialRampToValueAtTime(Math.max(40,end), t+dur);
+    g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(vol, t+at+.002); g.gain.exponentialRampToValueAtTime(.0001, t+dur);
+    src.connect(f).connect(g).connect(bus); src.start(t, Math.random()*.3); src.stop(t+dur+.02);
   }catch(e){}
 }
-function tone(f1, f2, dur, type='square', vol=.2){
+function tone(f1, f2, dur, type='square', vol=.2, delay=0){
   try{
-    const a = audio(), o = a.createOscillator(), g = a.createGain(), t = a.currentTime;
+    const a = audio(), o = a.createOscillator(), g = a.createGain(), t = a.currentTime + delay;
     o.type = type; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t+dur);
-    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t+dur);
-    o.connect(g).connect(a.destination); o.start(t); o.stop(t+dur);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t+dur);
+    o.connect(g).connect(bus); o.start(t); o.stop(t+dur+.02);
   }catch(e){}
 }
+const rnd = (a,b) => a + Math.random()*(b-a);
 const sfx = {
-  shot:()=>{ burst(.16, 4200, .55); tone(150, 45, .12, 'sine', .5); },
-  hit:()=>tone(1900, 1700, .05, 'square', .12),
-  head:()=>{ tone(2400, 2300, .05, 'square', .14); setTimeout(()=>tone(2400,2300,.05,'square',.12),60); },
-  hurt:()=>{ burst(.3, 700, .6); tone(110, 50, .3, 'sine', .5); },
-  empty:()=>burst(.03, 3000, .25, 4),
-  reload:()=>{ burst(.05, 2500, .4, 3); setTimeout(()=>burst(.06, 1800, .45, 3), 700); setTimeout(()=>burst(.05, 3200, .45, 5), 1500); },
-  win:()=>[392,523,659,784].forEach((f,i)=>setTimeout(()=>tone(f,f,.22,'triangle',.25),i*150)),
-  lose:()=>[330,262,196].forEach((f,i)=>setTimeout(()=>tone(f,f*.98,.3,'triangle',.25),i*200)),
+  shot:()=>{
+    nz(.045, 9000, .9, {type:'highpass', q:.5, end:4000});             // chasquido
+    nz(.16, rnd(2600,3400), 1, {end:300});                              // explosión
+    tone(rnd(110,130), 38, .14, 'sine', .9);                            // golpe grave
+    tone(2600, 1800, .012, 'square', .08);                              // mecanismo
+    nz(.35, 900, .22, {end:120, delay:.05, at:.02});                    // eco
+  },
+  hit:()=>{ tone(1500, 1400, .035, 'square', .14); nz(.03, 5000, .3, {type:'bandpass', q:3, end:5000}); },
+  head:()=>{ tone(2200, 2000, .04, 'square', .16); tone(2600, 2500, .05, 'square', .14, .05); nz(.05, 6000, .35, {type:'bandpass', q:4, end:6000}); },
+  hurt:()=>{ nz(.25, 600, 1, {end:80}); tone(90, 40, .3, 'sine', .9); },
+  empty:()=>{ tone(3200, 3000, .015, 'square', .12); nz(.02, 4000, .3, {type:'bandpass', q:6, end:4000}); },
+  reload:()=>{
+    nz(.06, 2400, .7, {type:'bandpass', q:3, end:1800});                // sale el cargador
+    nz(.08, 1500, .8, {type:'bandpass', q:2, end:900, delay:.75});      // entra el cargador
+    tone(700, 500, .03, 'square', .15, .76);
+    nz(.07, 3500, .7, {type:'bandpass', q:4, end:2500, delay:1.45});    // monta el arma (atrás)
+    nz(.06, 2800, .8, {type:'bandpass', q:4, end:2000, delay:1.6});     // (adelante)
+  },
+  aim:()=>nz(.08, 1800, .25, {type:'bandpass', q:2, end:900}),
+  win:()=>[392,523,659,784].forEach((f,i)=>tone(f,f,.22,'triangle',.25,i*.15)),
+  lose:()=>[330,262,196].forEach((f,i)=>tone(f,f*.98,.3,'triangle',.25,i*.2)),
 };
 const buzz = p => { try{ navigator.vibrate && navigator.vibrate(p); }catch(e){} };
 
@@ -285,7 +381,9 @@ async function prepare(){
 function toScreen(b){
   const v = $('cam'), vw = v.videoWidth || innerWidth, vh = v.videoHeight || innerHeight, W = innerWidth, H = innerHeight;
   const k = Math.max(W/vw, H/vh), ox = (W - vw*k)/2, oy = (H - vh*k)/2;
-  return {x:b[0]*k+ox, y:b[1]*k+oy, w:b[2]*k, h:b[3]*k};
+  let x = b[0]*k+ox, y = b[1]*k+oy, w = b[2]*k, h = b[3]*k;
+  if(S.ads){ const z = ZOOM, cx = W/2, cy = H/2; x = cx + (x-cx)*z; y = cy + (y-cy)*z; w *= z; h *= z; }
+  return {x, y, w, h};
 }
 /* ¿Hay una persona tocando la zona de la mira? */
 function targetAtCenter(list = S.people){
@@ -308,8 +406,17 @@ function recentTarget(){
   for(let i = S.history.length-1; i >= 0; i--){ const t = targetAtCenter(S.history[i].people); if(t) return t; }
   return null;
 }
+const crop = document.createElement('canvas'), cctx = crop.getContext('2d');
 async function runDetect(){
-  const res = await S.model.detect($('cam'), 8, .3);
+  const v = $('cam');
+  let res;
+  if(S.ads && v.videoWidth){
+    // con zoom: recorta el centro del vídeo para ver mejor de lejos
+    const cw = Math.round(v.videoWidth/ZOOM), ch = Math.round(v.videoHeight/ZOOM), sx = (v.videoWidth-cw)/2, sy = (v.videoHeight-ch)/2;
+    if(crop.width !== cw){ crop.width = cw; crop.height = ch; }
+    cctx.drawImage(v, sx, sy, cw, ch, 0, 0, cw, ch);
+    res = (await S.model.detect(crop, 8, .3)).map(d => ({...d, bbox:[d.bbox[0]+sx, d.bbox[1]+sy, d.bbox[2], d.bbox[3]]}));
+  } else res = await S.model.detect(v, 8, .3);
   S.people = res.filter(d => d.class === 'person');
   S.lastDetect = performance.now();
   S.history.push({t:S.lastDetect, people:S.people});
@@ -326,7 +433,8 @@ async function detectLoop(){
     S.detecting = false;
     renderInfo();
     S.lock = targetAtCenter();
-    $('reticle').classList.toggle('lock', !!S.lock);
+    $('cross').classList.toggle('lock', !!S.lock);
+    $('scope').classList.toggle('lock', !!S.lock);
     $('lockTxt').textContent = S.lock ? (S.lock.head ? 'CABEZA' : 'OBJETIVO') : '';
     $('lockTxt').classList.toggle('on', !!S.lock);
   }
@@ -340,7 +448,7 @@ function resize(){ fx.width = innerWidth*devicePixelRatio; fx.height = innerHeig
 addEventListener('resize', resize); resize();
 function muzzle(){
   const r = $('gun').getBoundingClientRect();
-  return {x: r.left + r.width*(70/400), y: r.top + r.height*(212/400)};
+  return {x: r.left + r.width*(72/500), y: r.top + r.height*(164/420)};
 }
 function drawFx(){
   cx2.clearRect(0,0,innerWidth,innerHeight);
@@ -360,12 +468,13 @@ function drawFx(){
   // fogonazo y trazadora
   flashes = flashes.filter(f => now - f.t < 70);
   for(const f of flashes){
-    const m = muzzle(), a = 1 - (now-f.t)/70, s = 34*a + 10;
+    const m = S.ads ? {x:innerWidth/2, y:innerHeight/2 + Math.min(innerWidth,innerHeight)*.44} : muzzle(), a = 1 - (now-f.t)/70, s = 34*a + 10;
     const g = cx2.createRadialGradient(m.x, m.y, 0, m.x, m.y, s*1.6);
     g.addColorStop(0, `rgba(255,250,210,${a})`); g.addColorStop(.35, `rgba(255,170,40,${a*.9})`); g.addColorStop(1, 'rgba(255,90,0,0)');
     cx2.fillStyle = g; cx2.beginPath();
     for(let i=0;i<10;i++){ const ang = f.rot + i*Math.PI/5, rr = i%2 ? s*.45 : s*1.6; cx2.lineTo(m.x+Math.cos(ang)*rr, m.y+Math.sin(ang)*rr); }
     cx2.fill();
+    if(S.ads) continue;
     cx2.strokeStyle = `rgba(255,210,120,${a*.6})`; cx2.lineWidth = 2;
     cx2.beginPath(); cx2.moveTo(m.x, m.y); cx2.lineTo(innerWidth/2 + f.sx, innerHeight/2 + f.sy); cx2.stroke();
   }
@@ -376,6 +485,8 @@ function drawFx(){
     cx2.fillStyle = h.head ? `rgba(224,55,44,${1-k})` : `rgba(255,220,160,${1-k})`;
     for(let i=0;i<8;i++){ const ang = i*.785 + h.rot; cx2.fillRect(innerWidth/2 + Math.cos(ang)*k*60 - 2, innerHeight/2 + Math.sin(ang)*k*60 - 2, 4, 4); }
   }
+  S.spread = Math.max(0, S.spread - 1.2);
+  $('cross').style.setProperty('--g', (10 + S.spread) + 'px');
   if(S.mode) requestAnimationFrame(drawFx);
 }
 let toastT;
@@ -413,7 +524,7 @@ async function fire(first){
   const now = performance.now();
   if(now - S.lastShot < RPM_MS - 10) return;
   if(S.ammo <= 0){ sfx.empty(); reload(); return; }
-  S.lastShot = now; S.ammo--;
+  S.lastShot = now; S.ammo--; S.spread = Math.min(26, S.spread + 7);
   sfx.shot(); buzz(15);
   const g = $('gun'); g.classList.remove('kick'); void g.offsetWidth; g.classList.add('kick');
   flashes.push({t:now, rot:Math.random()*6, sx:(Math.random()-.5)*16, sy:(Math.random()-.5)*16});
@@ -429,6 +540,7 @@ async function fire(first){
     const dmg = tgt.head ? HEAD_DMG : BODY_DMG;
     hits.push({t:now, head:tgt.head, rot:Math.random()});
     (tgt.head ? sfx.head : sfx.hit)();
+    buzz(tgt.head ? [60,30,110] : 70);
     hitmarker(tgt.head, dmg);
     S.foeHp = Math.max(0, S.foeHp - dmg);
     if(S.mode === 'solo'){
@@ -454,6 +566,12 @@ function takeHit(d, head){
   send({t:'hp', hp:S.hp});
   if(S.hp <= 0){ send({t:'dead'}); roundEnd(false); }
   renderHud();
+}
+function setAds(on){
+  if(S.ads === on) return;
+  S.ads = on; S.history = []; S.people = [];
+  $('game').classList.toggle('ads', on);
+  sfx.aim();
 }
 function triggerDown(e){
   if(e) e.preventDefault();
@@ -568,7 +686,7 @@ function enterGame(mode='online'){
   if(mode === 'solo') toast('ENTRENAMIENTO: APUNTA A UNA PERSONA', 'var(--sand)', 2000);
 }
 function cleanup(){
-  S.mode = null; S.alive = false; S.people = []; S.history = []; triggerUp();
+  S.mode = null; S.alive = false; S.people = []; S.history = []; triggerUp(); setAds(false);
   try{ S.conn && S.conn.close(); }catch(e){}
   try{ S.peer && S.peer.destroy(); }catch(e){}
   S.conn = null; S.peer = null;
@@ -588,11 +706,13 @@ $('cam').addEventListener('pointerdown', triggerDown);
 $('cam').addEventListener('pointerup', triggerUp);
 $('cam').addEventListener('pointercancel', triggerUp);
 $('reload').addEventListener('click', reload);
+$('ads').addEventListener('click', () => setAds(!S.ads));
 $('btnAgain').addEventListener('click', rematch);
 $('btnMenu').addEventListener('click', ()=>{ cleanup(); show('menu'); status(''); });
 $('quit').addEventListener('click', ()=>{ cleanup(); show('menu'); status(''); });
 addEventListener('keydown', e => { if(S.mode && e.code === 'Space' && !e.repeat) triggerDown(e); if(S.mode && e.key === 'r') reload(); });
 addEventListener('keyup', e => { if(e.code === 'Space') triggerUp(); });
+addEventListener('keydown', e => { if(S.mode && e.key === 'z') setAds(!S.ads); });
 document.addEventListener('visibilitychange', () => { if(document.hidden) triggerUp(); });
 if(!navigator.mediaDevices || !window.isSecureContext) status('Abre el juego desde un enlace https para usar la cámara', true);
 renderHud();
