@@ -1088,3 +1088,32 @@ Object.assign(BRANDS, {
     }
   }));
 })();
+
+/* ---------- Navbar: indicador que se desliza a la sección activa ---------- */
+(() => {
+  const nav = document.querySelector(".nav nav");
+  const pill = nav?.querySelector(".nav__pill");
+  if (!nav || !pill) return;
+  const links = [...nav.querySelectorAll("a")];
+  const mlinks = [...document.querySelectorAll(".mnav a")];
+  let active = links[0];
+  const move = (a) => { if (!a) return; pill.style.width = a.offsetWidth + "px"; pill.style.transform = `translateX(${a.offsetLeft}px)`; };
+  const setActive = (id) => {
+    const a = links.find((l) => l.getAttribute("href") === "#" + id);
+    if (!a || a === active) return;
+    links.forEach((l) => l.classList.toggle("is-active", l === a));
+    mlinks.forEach((l) => l.classList.toggle("is-active", l.getAttribute("href") === "#" + id));
+    active = a; move(a);
+  };
+  links.forEach((a) => {
+    a.addEventListener("mouseenter", () => move(a));
+    const id = a.getAttribute("href").slice(1);
+    const sec = id === "top" ? document.querySelector(".hero") : document.getElementById(id);
+    if (sec) ScrollTrigger.create({ trigger: sec, start: "top 45%", end: "bottom 45%", onToggle: (s) => s.isActive && setActive(id) });
+  });
+  nav.addEventListener("mouseleave", () => move(active));
+  const place = () => move(active);
+  addEventListener("resize", place);
+  (document.fonts?.ready || Promise.resolve()).then(() => setTimeout(place, 100));
+  setTimeout(place, 1500);
+})();
