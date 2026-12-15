@@ -670,28 +670,50 @@ const SERVICES = [
   gsap.from(".svc__top, .svc__side a", { y: -20, opacity: 0, stagger: 0.05, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: svc, start: "top 70%" } });
 })();
 
-/* ---------- Brasas de fondo en Servicios (igual que el inicio) ---------- */
+/* ---------- Brasas en toda la página (capa fija, pasa por todas las secciones) ---------- */
 (() => {
-  const cv = document.querySelector(".svc-sec__embers");
+  if (reduce) return;
+  const cv = document.createElement("canvas");
+  cv.className = "page-embers"; cv.setAttribute("aria-hidden", "true");
+  document.body.appendChild(cv);
   const ctx = cv.getContext("2d");
-  let W, H, on = false;
-  const resize = () => { W = cv.width = cv.offsetWidth * DPR; H = cv.height = cv.offsetHeight * DPR; };
+  let W, H, vel = 0, lastY = window.scrollY;
+  const resize = () => { W = cv.width = innerWidth * DPR; H = cv.height = innerHeight * DPR; };
   resize(); addEventListener("resize", resize);
-  const spawn = (init) => ({ x: Math.random() * W, y: init ? Math.random() * H : H + 10, r: (Math.random() * 2 + 0.4) * DPR,
-    vy: -(Math.random() * 0.7 + 0.2) * DPR, life: Math.random() * 6 });
-  const parts = Array.from({ length: reduce ? 0 : mobile ? 30 : 70 }, () => spawn(true));
+  const spawn = (init) => ({
+    x: Math.random() * W, y: init ? Math.random() * H : H + 10, r: (Math.random() * 2.1 + 0.4) * DPR,
+    vy: -(Math.random() * 0.8 + 0.25) * DPR, vx: (Math.random() - 0.5) * 0.4, life: Math.random() * 6, shard: Math.random() < 0.1,
+  });
+  const parts = Array.from({ length: mobile ? 34 : 80 }, () => spawn(true));
+  // En el inicio ya hay brasas propias: esta capa se apaga ahí para no duplicar
+  const hero = document.querySelector(".hero");
+  let inHero = true;
+  if (hero) new IntersectionObserver(([e]) => { inHero = e.intersectionRatio > 0.55; cv.classList.toggle("is-off", inHero); },
+    { threshold: [0, 0.55, 1] }).observe(hero);
   const tick = () => {
+    if (inHero) return;
+    // al hacer scroll las brasas se arrastran un poco (sensación de profundidad)
+    const y = window.scrollY; vel += ((y - lastY) * DPR * 0.25 - vel) * 0.2; lastY = y;
     ctx.clearRect(0, 0, W, H);
     for (const p of parts) {
-      p.y += p.vy; p.x += Math.sin(p.life) * 0.3; p.life += 0.02;
-      const s = p.r * 7;
-      ctx.globalAlpha = Math.max(0, 0.45 + Math.sin(p.life * 2) * 0.35);
-      ctx.drawImage(emberSprite, p.x - s / 2, p.y - s / 2, s, s);
-      if (p.y < -20) Object.assign(p, spawn(false));
+      p.y += p.vy - vel * (0.4 + p.r / (3 * DPR)); p.x += p.vx + Math.sin(p.life) * 0.3; p.life += 0.02;
+      const a = Math.max(0, 0.5 + Math.sin(p.life * 2) * 0.38);
+      if (p.shard) {
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.life);
+        ctx.fillStyle = `rgba(255,90,30,${a * 0.75})`;
+        ctx.beginPath(); ctx.moveTo(0, -p.r * 3); ctx.lineTo(p.r * 2, 0); ctx.lineTo(0, p.r * 3); ctx.lineTo(-p.r * 1.5, 0); ctx.fill(); ctx.restore();
+      } else {
+        const s = p.r * 7;
+        ctx.globalAlpha = a;
+        ctx.drawImage(emberSprite, p.x - s / 2, p.y - s / 2, s, s);
+        ctx.globalAlpha = 1;
+      }
+      if (p.y < -30) Object.assign(p, spawn(false));
+      else if (p.y > H + 40) Object.assign(p, spawn(false), { y: -20 });
     }
-    ctx.globalAlpha = 1;
   };
-  whenVisible(cv, tick);
+  gsap.ticker.add(tick);
+  document.addEventListener("visibilitychange", () => (document.hidden ? gsap.ticker.remove(tick) : gsap.ticker.add(tick)));
 })();
 
 /* Counters */
