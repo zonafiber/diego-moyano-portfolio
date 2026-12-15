@@ -1,0 +1,5 @@
+Sonidos de armas: "The Free Firearm Sound Library" (Still North Media, Kickstarter 2014),
+copia en https://github.com/buddingmonkey/FreeFirearmsSFXLibrary — licencia CC0 1.0 (dominio público).
+shot1-4: AK-47, disparo suelto, cerca del tirador. shot5-6: AR-15/M4, disparo suelto.
+reload: AR-15 (sacar cargador + meter cargador + montar el arma). dry: AR-15 disparo en seco.
+Recortados y normalizados para este juego.

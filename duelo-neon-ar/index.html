@@ -329,19 +329,44 @@ function tone(f1, f2, dur, type='square', vol=.2, delay=0){
   }catch(e){}
 }
 const rnd = (a,b) => a + Math.random()*(b-a);
+/* Grabaciones reales (Free Firearm Sound Library, CC0) */
+const SND = {shot:[], reload:null, dry:null};
+async function loadSounds(){
+  if(SND.shot.length) return;
+  const a = audio();
+  const get = async u => {
+    const r = await fetch(u); if(!r.ok) throw new Error(u);
+    const data = await r.arrayBuffer();
+    return await new Promise((ok, ko) => a.decodeAudioData(data, ok, ko));
+  };
+  const timeout = new Promise((_, ko) => setTimeout(() => ko(new Error('tiempo agotado')), 10000));
+  try{
+    const all = await Promise.race([Promise.all(['shot1','shot2','shot3','shot4','shot5','shot6','reload','dry'].map(n => get(`sounds/${n}.mp3`))), timeout]);
+    SND.shot = all.slice(0, 6); SND.reload = all[6]; SND.dry = all[7];
+  }catch(e){ console.warn('Sin sonidos grabados, uso sintetizados', e); }
+}
+function play(buf, vol=1, rate=1){
+  try{
+    const a = audio(), src = a.createBufferSource(), g = a.createGain();
+    src.buffer = buf; src.playbackRate.value = rate; g.gain.value = vol;
+    src.connect(g).connect(bus); src.start();
+  }catch(e){}
+}
 const sfx = {
   shot:()=>{
+    if(SND.shot.length){ play(SND.shot[Math.floor(Math.random()*SND.shot.length)], .95, rnd(.96,1.04)); return; }
     nz(.045, 9000, .9, {type:'highpass', q:.5, end:4000});             // chasquido
     nz(.16, rnd(2600,3400), 1, {end:300});                              // explosión
     tone(rnd(110,130), 38, .14, 'sine', .9);                            // golpe grave
     tone(2600, 1800, .012, 'square', .08);                              // mecanismo
     nz(.35, 900, .22, {end:120, delay:.05, at:.02});                    // eco
   },
-  hit:()=>{ tone(1500, 1400, .035, 'square', .14); nz(.03, 5000, .3, {type:'bandpass', q:3, end:5000}); },
-  head:()=>{ tone(2200, 2000, .04, 'square', .16); tone(2600, 2500, .05, 'square', .14, .05); nz(.05, 6000, .35, {type:'bandpass', q:4, end:6000}); },
+  hit:()=>{ nz(.035, 4200, .5, {type:'bandpass', q:6, end:3800, delay:.03}); nz(.08, 900, .35, {end:200, delay:.03}); },
+  head:()=>{ nz(.04, 6500, .6, {type:'bandpass', q:9, end:6000, delay:.03}); nz(.03, 5200, .45, {type:'bandpass', q:9, end:5000, delay:.09}); nz(.1, 1000, .4, {end:200, delay:.03}); },
   hurt:()=>{ nz(.25, 600, 1, {end:80}); tone(90, 40, .3, 'sine', .9); },
-  empty:()=>{ tone(3200, 3000, .015, 'square', .12); nz(.02, 4000, .3, {type:'bandpass', q:6, end:4000}); },
+  empty:()=>{ if(SND.dry){ play(SND.dry, .8); return; } tone(3200, 3000, .015, 'square', .12); nz(.02, 4000, .3, {type:'bandpass', q:6, end:4000}); },
   reload:()=>{
+    if(SND.reload){ play(SND.reload, .9); return; }
     nz(.06, 2400, .7, {type:'bandpass', q:3, end:1800});                // sale el cargador
     nz(.08, 1500, .8, {type:'bandpass', q:2, end:900, delay:.75});      // entra el cargador
     tone(700, 500, .03, 'square', .15, .76);
@@ -349,8 +374,8 @@ const sfx = {
     nz(.06, 2800, .8, {type:'bandpass', q:4, end:2000, delay:1.6});     // (adelante)
   },
   aim:()=>nz(.08, 1800, .25, {type:'bandpass', q:2, end:900}),
-  win:()=>[392,523,659,784].forEach((f,i)=>tone(f,f,.22,'triangle',.25,i*.15)),
-  lose:()=>[330,262,196].forEach((f,i)=>tone(f,f*.98,.3,'triangle',.25,i*.2)),
+  win:()=>{ tone(70, 45, .7, 'sine', .9); nz(.9, 400, .5, {end:60, at:.05}); tone(70, 45, .7, 'sine', .7, .35); },
+  lose:()=>{ tone(60, 30, 1.2, 'sine', .9); nz(1.2, 300, .6, {end:40, at:.08}); },
 };
 const buzz = p => { try{ navigator.vibrate && navigator.vibrate(p); }catch(e){} };
 
@@ -372,6 +397,8 @@ async function prepare(){
   audio();
   status('Pidiendo cámara…');
   await startCamera();
+  status('Cargando sonidos…');
+  await loadSounds();
   status('Cargando IA…');
   await loadModel();
   status('');
@@ -716,7 +743,7 @@ addEventListener('keydown', e => { if(S.mode && e.key === 'z') setAds(!S.ads); }
 document.addEventListener('visibilitychange', () => { if(document.hidden) triggerUp(); });
 if(!navigator.mediaDevices || !window.isSecureContext) status('Abre el juego desde un enlace https para usar la cámara', true);
 renderHud();
-window.__S = S; // para pruebas
+window.__S = S; window.__SND = SND; // para pruebas
 }
 </script>
 </body>
