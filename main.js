@@ -16,8 +16,8 @@ const whenVisible = (el, fn) => {
 const emberSprite = (() => {
   const c = document.createElement("canvas"); c.width = c.height = 64;
   const g = c.getContext("2d"), grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-  grd.addColorStop(0, "rgba(255,220,150,1)"); grd.addColorStop(0.18, "rgba(255,140,50,.95)");
-  grd.addColorStop(0.45, "rgba(255,74,18,.35)"); grd.addColorStop(1, "rgba(255,74,18,0)");
+  grd.addColorStop(0, "rgba(155,196,250,1)"); grd.addColorStop(0.18, "rgba(60,140,245,.95)");
+  grd.addColorStop(0.45, "rgba(47,123,255,.35)"); grd.addColorStop(1, "rgba(47,123,255,0)");
   g.fillStyle = grd; g.fillRect(0, 0, 64, 64);
   return c;
 })();
@@ -83,6 +83,7 @@ document.querySelectorAll(".magnetic").forEach((el) => {
 /* ---------- Preloader + hero intro ---------- */
 const counter = { v: 0 };
 const countEl = document.querySelector(".loader__count");
+gsap.set(".hero__photo", { xPercent: matchMedia("(max-width: 900px)").matches ? -38 : -47, x: 0 });
 const intro = gsap.timeline();
 intro
   .to(counter, { v: 100, duration: reduce ? 0.2 : mobile ? 0.6 : 0.9, ease: "power2.inOut", onUpdate: () => (countEl.textContent = Math.round(counter.v)) })
@@ -92,11 +93,12 @@ intro
   .from(".hero__title .split", { yPercent: 110, duration: 0.8, stagger: 0.08, ease: "power4.out" }, "<0.05")
   .from(".hero .reveal-up", { y: 30, opacity: 0, duration: 0.6, stagger: 0.05 }, "-=0.55")
   .from(".nav > *", { y: -30, opacity: 0, duration: 0.6, stagger: 0.06 }, "<")
-  .from(".hero__side", { opacity: 0, x: 30, duration: 0.7 }, "<");
+  .from(".hero__aside", { opacity: 0, x: 30, duration: 0.7 }, "<")
+  .from(".hero__bigword", { yPercent: 30, opacity: 0, duration: 1.4, ease: "expo.out" }, "<-0.6");
 
 /* Ring breathes + glow pulses (en celular: solo escala, sin repintar la sombra gigante) */
 if (mobile) intro.add(() => gsap.fromTo(".ring", { scale: 1 }, { scale: 1.03, duration: 2.4, repeat: -1, yoyo: true, ease: "sine.inOut" }));
-else gsap.to(".ring", { boxShadow: "0 0 30px #ff6a2a, 0 0 90px #ff4a12, 0 0 200px rgba(255,74,18,.85), inset 0 0 60px rgba(255,74,18,.8)", duration: 2.4, repeat: -1, yoyo: true, ease: "sine.inOut" });
+else gsap.to(".ring", { boxShadow: "0 0 30px #4a90ff, 0 0 90px #2f7bff, 0 0 200px rgba(47,123,255,.85), inset 0 0 60px rgba(47,123,255,.8)", duration: 2.4, repeat: -1, yoyo: true, ease: "sine.inOut" });
 gsap.to(".orb", { scale: 1.3, opacity: 0.7, duration: 1.6, repeat: -1, yoyo: true, ease: "sine.inOut", stagger: 0.5 });
 
 /* Mouse parallax on the visual */
@@ -107,9 +109,23 @@ window.addEventListener("mousemove", (e) => {
   gsap.to(".hero__glow", { x: dx * 60, y: dy * 40, duration: 1.6 });
 });
 
+/* Con el dedo en el celular: el anillo y la foto siguen el dedo como con el mouse */
+const heroEl = document.querySelector(".hero");
+const heroTouch = (e) => {
+  const t = e.touches[0]; if (!t) return;
+  const dx = t.clientX / innerWidth - 0.5, dy = t.clientY / innerHeight - 0.5;
+  gsap.to(".ring", { x: dx * 30, y: dy * 20, duration: 1.2 });
+  gsap.to(".hero__photo", { x: dx * -15, duration: 1.2 });
+  gsap.to(".hero__glow", { x: dx * 60, y: dy * 40, duration: 1.6 });
+  gsap.to(".hero__bigword", { x: dx * -20, duration: 1.4 });
+};
+heroEl?.addEventListener("touchstart", heroTouch, { passive: true });
+heroEl?.addEventListener("touchmove", heroTouch, { passive: true });
+heroEl?.addEventListener("touchend", () => gsap.to(".ring, .hero__photo, .hero__glow, .hero__bigword", { x: 0, y: 0, duration: 1.4, ease: "power2.out" }), { passive: true });
+
 /* Parallax on scroll */
-gsap.to(".hero__visual", { yPercent: 18, scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
-gsap.to(".hero__content", { yPercent: -20, opacity: 0.2, scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+if (!matchMedia("(max-width: 900px)").matches) gsap.to(".hero__visual", { yPercent: 18, scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+if (!matchMedia("(max-width: 900px)").matches) gsap.to(".hero__content", { yPercent: -20, opacity: 0.2, scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
 
 /* Nav background after scrolling */
 ScrollTrigger.create({ start: 80, onToggle: (s) => document.querySelector(".nav").classList.toggle("is-scrolled", s.isActive) });
@@ -134,7 +150,7 @@ ScrollTrigger.create({ start: 80, onToggle: (s) => document.querySelector(".nav"
       const a = 0.5 + Math.sin(p.life * 2) * 0.4;
       if (p.shard) {
         ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.life);
-        ctx.fillStyle = `rgba(255,90,30,${a * 0.8})`;
+        ctx.fillStyle = `rgba(47,123,255,${a * 0.8})`;
         ctx.beginPath(); ctx.moveTo(0, -p.r * 3); ctx.lineTo(p.r * 2, 0); ctx.lineTo(0, p.r * 3); ctx.lineTo(-p.r * 1.5, 0); ctx.fill(); ctx.restore();
       } else {
         const s = p.r * 7;
@@ -152,13 +168,16 @@ ScrollTrigger.create({ start: 80, onToggle: (s) => document.querySelector(".nav"
    Para usar tus imágenes, añade  img: "assets/proyecto1.png"  a cada slide. */
 // Todas las variantes salen de la paleta del inicio: negro + fuego (naranja, ámbar, carmesí, magma)
 const SPOT_SLIDES = [
-  { title: "Marca<br><b>ZonaFiber</b>", desc: "Mi propia empresa de internet por fibra óptica: logo, colores e imagen de marca diseñados por mí.", metric: "2025", old: "fundación", cat: 0, caption: "Internet por fibra, con identidad propia", s: ["#ff4a12", "#ff9a3c"], f: ["#ff4a12", "#0d0605"], tint: "#ff5a1a" },
-  { title: "Red<br><b>FTTH</b>", desc: "Diseño e implementación de la red: OLT GPON, MikroTik, CTOs y cajas de distribución.", metric: "GPON", old: "tecnología", cat: 1, caption: "Del diseño de red a la casa del cliente", s: ["#ff8a2a", "#ffc070"], f: ["#ff7a1f", "#120805"], tint: "#3a2014" },
-  { title: "Flyers<br><b>Publicidad</b>", desc: "Flyers, carteles y piezas para promocionar los planes de internet en el barrio.", metric: "Ps", old: "Photoshop", cat: 2, caption: "Diseño que se ve desde la calle", s: ["#d4180c", "#ff4a12"], f: ["#c4140a", "#100404"], tint: "#b3160b" },
-  { title: "Logos<br><b>Vectoriales</b>", desc: "Logotipos y manuales de identidad corporativa hechos en Illustrator.", metric: "Ai", old: "Illustrator", cat: 0, caption: "Marcas simples, fuertes y claras", s: ["#ffb02e", "#ff6a1f"], f: ["#e0701c", "#0e0b0a"], tint: "#2a2522" },
-  { title: "Instalaciones<br><b>en campo</b>", desc: "Desde 2019 instalando fibra óptica y HFC para Sitem, Movistar y Osiris Group.", metric: "2019", old: "desde", cat: 3, caption: "Experiencia real, cable por cable", s: ["#ff3d00", "#ff8a3c"], f: ["#ff3d00", "#0a0403"], tint: "#ff7a2e" },
+  { brand: "brasa", title: "BRASA<br><b>Burgers</b>", img: "assets/conceptos/brasa.webp", desc: "Póster de campaña para una hamburguesería: fotografía gastronómica con fuego, tipografía condensada y una línea de marca corta. Concepto.", metric: "4:5", old: "póster", cat: 2, caption: "Fuego lento. Sabor real.", s: ["#ff5a1f", "#ffb070"], f: ["#ff5a1f", "#0d0605"], tint: "#2a1208" },
+  { brand: "ceniza", title: "CENIZA<br><b>café</b>", img: "assets/conceptos/ceniza.webp", desc: "Identidad visual completa para una cafetería de especialidad: logo, vaso, packaging, tarjetas y sticker. Paleta negra, gris cálido y acento brasa. Concepto.", metric: "6", old: "piezas", cat: 1, caption: "Una marca que se siente tibia", s: ["#d08a4a", "#f0d2a8"], f: ["#a0612c", "#0e0b0a"], tint: "#2a2522" },
+  { brand: "noir", title: "Noir<br><b>Élixir</b>", img: "assets/conceptos/noir.webp", desc: "Anuncio de alta perfumería: dirección de arte, fotografía de producto con agua y luz dorada, tipografía serif espaciada. Concepto.", metric: "4:5", old: "anuncio", cat: 2, caption: "Lujo en una sola imagen", s: ["#d4a24a", "#ffcf7a"], f: ["#b8862e", "#0a0806"], tint: "#1a140c" },
+  { brand: "volta", title: "VOLTA<br><b>Energy</b>", img: "assets/conceptos/volta.webp", desc: "Sistema de packaging para una bebida energética: tres sabores, gráfica geométrica y un color por variedad. Render 3D de producto. Concepto.", metric: "3", old: "sabores", cat: 3, caption: "Una marca, tres voltajes", s: ["#7dff3a", "#d4ff9c"], f: ["#4fbf1c", "#070a05"], tint: "#10180a" },
+  { brand: "nomade", title: "NÓMADE<br><b>Invierno 26</b>", img: "assets/conceptos/nomade.webp", desc: "Póster editorial de moda urbana: la tipografía gigante pasa por detrás de la modelo para dar profundidad. Concepto.", metric: "4:5", old: "editorial", cat: 2, caption: "Abrigo que dura", s: ["#e8e2d6", "#ff7a3c"], f: ["#8a8278", "#0a0908"], tint: "#1c1a18" },
+  { brand: "brasa", title: "BRASA<br><b>Instagram</b>", img: "assets/conceptos/brasa-redes.webp", desc: "Línea visual para redes: grilla de 9 publicaciones coherentes, historias destacadas y posts sueltos. Concepto.", metric: "9", old: "posts", cat: 0, caption: "Un feed que da hambre", s: ["#ff7a1f", "#ffd08a"], f: ["#e0601c", "#0b0806"], tint: "#2a1a10" },
+  { brand: "alma", title: "Alma<br><b>Andina</b>", img: "assets/conceptos/alma-andina.webp", desc: "Logotipo para una bodega de Mendoza: montañas y hoja de vid en un solo trazo, aplicado en hot stamping dorado. Concepto.", metric: "Ai", old: "Illustrator", cat: 1, caption: "Un logo que se toca", s: ["#c9a24a", "#f2dca0"], f: ["#8a6d2e", "#0a0806"], tint: "#1a1712" },
+  { brand: "ceniza", title: "CENIZA<br><b>Spot 30s</b>", img: "assets/conceptos/ceniza-spot.webp", desc: "Comercial para la cafetería: guion, dirección de arte y color de cine. Hecho con inteligencia artificial. Concepto.", metric: "0:30", old: "comercial", cat: 0, caption: "El ritual del primer café", s: ["#ffb02e", "#ffe0a8"], f: ["#c07a2a", "#0e0b0a"], tint: "#2a1d12" },
 ];
-const SPOT_CATS = ["Branding", "Redes", "Publicidad", "Fibra óptica"];
+const SPOT_CATS = ["Video y redes", "Branding", "Publicidad", "Packaging"];
 
 (() => {
   const sec = document.querySelector(".spot");
@@ -167,6 +186,10 @@ const SPOT_CATS = ["Branding", "Redes", "Publicidad", "Fibra óptica"];
   const n = SPOT_SLIDES.length;
   const DUR = 4.5;
   let idx = 0, busy = false, hover = false;
+  // Filtros de la barra: Destacados (todo), Conceptos (campañas y redes), Branding (identidad y packaging)
+  const FILTERS = [() => true, (x) => x.cat === 0 || x.cat === 2, (x) => x.cat === 1 || x.cat === 3];
+  let list = SPOT_SLIDES.map((_, i) => i);
+  const pills = [...sec.querySelectorAll(".spot__pills span")];
 
   chips.innerHTML = SPOT_CATS.map((c) => `<span>${c}</span>`).join("");
   sec.querySelector(".spot__counter").lastChild.textContent = " / " + String(n).padStart(2, "0");
@@ -174,7 +197,7 @@ const SPOT_CATS = ["Branding", "Redes", "Publicidad", "Fibra óptica"];
   const makeItem = (s) => {
     const el = document.createElement("div");
     el.className = "spot__item";
-    el.innerHTML = `<figure class="media" data-label="${s.title.replace(/<[^>]+>/g, " ")}"></figure>`;
+    el.innerHTML = `<figure class="media" data-label="${s.img ? "" : s.title.replace(/<[^>]+>/g, " ")}"></figure>`;
     const m = el.firstChild;
     m.style.setProperty("--tint", s.tint);
     if (s.img) m.style.setProperty("--img", `url(${s.img})`);
@@ -185,11 +208,15 @@ const SPOT_CATS = ["Branding", "Redes", "Publicidad", "Fibra óptica"];
     const sw = sec.querySelectorAll(".spot__swap");
     sw[0].innerHTML = s.title; sw[1].textContent = s.desc; sw[2].textContent = s.metric; sw[3].textContent = s.old; sw[4].textContent = s.caption;
     [...chips.children].forEach((c, k) => c.classList.toggle("is-on", k === s.cat));
-    sec.querySelector(".spot__counter b").textContent = String(i + 1).padStart(2, "0");
-    const nx = SPOT_SLIDES[(i + 1) % n];
+    const p = Math.max(0, list.indexOf(i));
+    sec.querySelector(".spot__counter b").textContent = String(p + 1).padStart(2, "0");
+    sec.querySelector(".spot__counter").lastChild.textContent = " / " + String(list.length).padStart(2, "0");
+    const nx = SPOT_SLIDES[list[(p + 1) % list.length]];
     sec.querySelector(".spot__next .media").style.setProperty("--tint", nx.tint);
   };
-  const colors = (s, d = 1) => gsap.to(sec, { "--s1": s.s[0], "--s2": s.s[1], "--f1": s.f[0], "--f2": s.f[1], duration: d, ease: "power2.inOut" });
+  // texto oscuro sobre colores claros (ej. Nómade, Volta) para que se lea el chip marcado
+  const lum = (h) => { const n = parseInt(h.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+  const colors = (s, d = 1) => (sec.style.setProperty("--on-s1", lum(s.s[0]) > 0.4 ? "#0b0d12" : "#fff"), gsap.to(sec, { "--s1": s.s[0], "--s2": s.s[1], "--f1": s.f[0], "--f2": s.f[1], duration: d, ease: "power2.inOut" }));
 
   // estado inicial
   let current = makeItem(SPOT_SLIDES[0]);
@@ -200,24 +227,48 @@ const SPOT_CATS = ["Branding", "Redes", "Publicidad", "Fibra óptica"];
   const bar = sec.querySelector(".spot__progress i");
   const timer = gsap.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: DUR, ease: "none", paused: true, onComplete: () => go(1) });
 
-  function go(dir) {
+  function go(dir, flick = false, to = null) {
     if (busy) return;
     busy = true;
-    idx = (idx + dir + n) % n;
+    if (to === null) { const p = Math.max(0, list.indexOf(idx)); idx = list[(p + dir + list.length) % list.length]; }
+    else idx = to;
     const s = SPOT_SLIDES[idx];
     const old = current;
     current = makeItem(s);
     stage.appendChild(current);
     const swaps = sec.querySelectorAll(".spot__swap");
+    const outX = flick ? gsap.getProperty(old, "x") - dir * innerWidth * 0.6 : -dir * innerWidth * 0.45;
     gsap.timeline({ onComplete: () => { old.remove(); busy = false; timer.restart(); if (hover) timer.pause(); } })
-      .to(old, { xPercent: -50 - 90 * dir, rotate: -18 * dir, scale: 0.75, opacity: 0, duration: 0.8, ease: "power3.in" }, 0)
-      .add(colors(s, 1.1), 0.1)
-      .to(swaps, { yPercent: -110, opacity: 0, duration: 0.35, stagger: 0.03, ease: "power2.in" }, 0)
-      .add(() => fill(s, idx), 0.45)
-      .fromTo(swaps, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, stagger: 0.05, ease: "power3.out" }, 0.48)
-      .fromTo(current, { xPercent: -50 + 90 * dir, rotate: 20 * dir, scale: 0.7, opacity: 0 },
-        { xPercent: -50, rotate: 0, scale: 1, opacity: 1, duration: 1.1, ease: "expo.out" }, 0.5);
+      .to(old, { x: outX, rotate: -14 * dir, scale: 0.8, opacity: 0, duration: flick ? 0.35 : 0.5, ease: flick ? "power2.out" : "power3.in" }, 0)
+      .add(colors(s, 0.6), 0)
+      .to(swaps, { yPercent: -110, opacity: 0, duration: 0.22, stagger: 0.02, ease: "power2.in" }, 0)
+      .add(() => fill(s, idx), 0.24)
+      .fromTo(swaps, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.45, stagger: 0.035, ease: "power3.out" }, 0.26)
+      .fromTo(current, { x: dir * innerWidth * 0.45, rotate: 14 * dir, scale: 0.85, opacity: 0 },
+        { x: 0, rotate: 0, scale: 1, opacity: 1, duration: 0.7, ease: "expo.out" }, flick ? 0.05 : 0.18);
   }
+  [...chips.children].forEach((c, k) => {
+    c.style.cursor = "pointer";
+    c.addEventListener("click", () => {
+      const t = SPOT_SLIDES.findIndex((x) => x.cat === k);
+      if (t < 0 || t === idx) return;
+      if (!list.includes(t)) setFilter(0, false);
+      go(t > idx ? 1 : -1, false, t);
+    });
+  });
+
+  function setFilter(f, move = true) {
+    pills.forEach((p, k) => p.classList.toggle("is-on", k === f));
+    list = SPOT_SLIDES.map((_, i) => i).filter((i) => FILTERS[f](SPOT_SLIDES[i]));
+    if (!move) return;
+    if (list.includes(idx)) { fill(SPOT_SLIDES[idx], idx); return; }
+    go(1, false, list[0]);
+  }
+  pills.forEach((p, k) => {
+    p.setAttribute("role", "button"); p.tabIndex = 0;
+    p.addEventListener("click", () => setFilter(k));
+    p.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setFilter(k); } });
+  });
 
   sec.querySelectorAll(".spot__arrows button").forEach((b) => b.addEventListener("click", () => go(+b.dataset.dir)));
   sec.querySelector(".spot__next").addEventListener("click", () => go(1));
@@ -228,7 +279,7 @@ const SPOT_CATS = ["Branding", "Redes", "Publicidad", "Fibra óptica"];
   const frame = sec.querySelector(".spot__frame");
   let sx = 0, sy = 0, dx = 0, drag = false, locked = null;
   frame.addEventListener("pointerdown", (e) => {
-    if (busy || e.button > 0 || e.target.closest("a, button")) return;
+    if (busy || e.button > 0 || e.target.closest("a, button, .spot__pills, .spot__chips")) return;
     drag = true; locked = null; sx = e.clientX; sy = e.clientY; dx = 0;
     timer.pause();
   });
@@ -240,13 +291,14 @@ const SPOT_CATS = ["Branding", "Redes", "Publicidad", "Fibra óptica"];
     if (locked !== "x") return;
     frame.setPointerCapture?.(e.pointerId);
     frame.classList.add("is-dragging");
-    gsap.set(current, { x: dx * 0.6, rotate: dx * 0.04 });
+    gsap.set(current, { x: dx, rotate: dx * 0.03 });
   });
-  const end = () => {
+  const end = (e) => {
     if (!drag) return;
     drag = false; frame.classList.remove("is-dragging");
-    gsap.to(current, { x: 0, rotate: 0, duration: 0.5, ease: "power3.out" });
-    if (locked === "x" && Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+    if (locked === "x" && Math.abs(dx) > 40) { go(dx < 0 ? 1 : -1, true); return; }
+    gsap.to(current, { x: 0, rotate: 0, duration: 0.4, ease: "power3.out" });
+    if (locked === null && e && e.target.closest(".spot__item") && SPOT_SLIDES[idx].brand) openCase(SPOT_SLIDES[idx].brand);
     else if (!hover) timer.resume();
   };
   frame.addEventListener("pointerup", end);
@@ -295,20 +347,31 @@ const SPOT_CATS = ["Branding", "Redes", "Publicidad", "Fibra óptica"];
   whenVisible(wrap, render);
   document.querySelector(".reel__count").lastChild.textContent = " / " + String(n).padStart(2, "0");
 
-  wrap.addEventListener("pointerdown", (e) => { dragging = true; moved = 0; startX = e.clientX; startT = target; wrap.setPointerCapture(e.pointerId); });
+  wrap.addEventListener("pointerdown", (e) => { dragging = true; moved = 0; startX = e.clientX; startT = target; });
   wrap.addEventListener("pointermove", (e) => {
     if (!dragging) return;
     moved = e.clientX - startX;
+    if (Math.abs(moved) > 5 && !wrap.hasPointerCapture?.(e.pointerId)) wrap.setPointerCapture(e.pointerId);
     target = startT - moved / step();
   });
   const end = () => { if (!dragging) return; dragging = false; target = Math.round(target); };
+  // clic: la tarjeta del centro abre su caso; a los costados, la trae al centro
+  wrap.addEventListener("click", (e) => {
+    if (Math.abs(moved) > 5) return;
+    const r = wrap.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width / 2);
+    const half = cards[0].offsetWidth / 2;
+    if (Math.abs(dx) <= half) {
+      const active = ((Math.round(target) % n) + n) % n;
+      const c = cards[active];
+      if (c.dataset.brand) openCase(c.dataset.brand);
+    } else {
+      target = Math.round(target) + Math.max(-3, Math.min(3, Math.round(dx / step())));
+    }
+  });
   wrap.addEventListener("pointerup", end);
   wrap.addEventListener("pointercancel", end);
-  cards.forEach((c, i) => c.addEventListener("click", () => {
-    if (Math.abs(moved) > 5) return;
-    let o = i - Math.round(target); o = ((o % n) + n + n / 2) % n - n / 2;
-    target = Math.round(target) + Math.round(o);
-  }));
+
   wrap.addEventListener("mouseenter", () => (hover = true));
   wrap.addEventListener("mouseleave", () => (hover = false));
   document.querySelectorAll(".reel__btn").forEach((b) => b.addEventListener("click", () => (target = Math.round(target) + +b.dataset.dir)));
@@ -339,9 +402,9 @@ document.querySelectorAll(".strip").forEach((strip) => {
 (() => {
   const cine = document.querySelector(".cine");
   const portrait = cine.querySelector(".cine__portrait");
-  const img = new Image();
-  img.onload = () => { portrait.style.backgroundImage = `url(${portrait.dataset.src})`; portrait.classList.add("has-img"); };
-  img.src = portrait.dataset.src;
+  // la imagen se pide apenas carga la página (y está precargada en el <head>), así no aparece de golpe a mitad de la animación
+  portrait.style.backgroundImage = `url(${portrait.dataset.src})`;
+  portrait.classList.add("has-img");
 
   // chispas que suben
   const sp = cine.querySelector(".cine__sparks");
@@ -359,12 +422,12 @@ document.querySelectorAll(".strip").forEach((strip) => {
   // entrada tipo tráiler
   const tl = gsap.timeline({ scrollTrigger: { trigger: cine, start: "top 75%" } });
   tl.from(cine, { clipPath: "inset(50% 0 50% 0)", duration: 1.2, ease: "power4.inOut" })
-    .from(portrait, mobile ? { scale: 1.15, opacity: 0, duration: 1, ease: "power2.out" } : { scale: 1.25, filter: "brightness(0)", duration: 1.8, ease: "power2.out" }, "-=0.6")
+    .from(portrait, { scale: 1.12, opacity: 0, duration: mobile ? 1 : 1.4, ease: "power2.out", force3D: true }, "-=0.6")
     .from(".cine__logo, .cine__menu a, .cine__social a", { x: -30, opacity: 0, stagger: 0.06, duration: 0.6 }, "-=1.3")
     .from(".cine__play", { scale: 0, duration: 0.8, ease: "back.out(2)" }, "-=0.8")
     .from(".cine__bottom > *, .cine__thumb", { y: 30, opacity: 0, stagger: 0.08, duration: 0.7 }, "-=0.6");
   // zoom lento del retrato con el scroll
-  gsap.to(portrait, { scale: 1.08, yPercent: -4, ease: "none", scrollTrigger: { trigger: cine, start: "top bottom", end: "bottom top", scrub: true } });
+  gsap.to(portrait, { yPercent: -4, ease: "none", scrollTrigger: { trigger: cine, start: "top bottom", end: "bottom top", scrub: true } });
 })();
 
 /* ---------- Intro "Ver más": persona quieta, herramientas volando ---------- */
@@ -377,15 +440,22 @@ document.querySelectorAll(".strip").forEach((strip) => {
 
   const curve = `<svg class="fly fly--curve" viewBox="0 0 220 120"><path d="M10 100 C 60 -20, 160 140, 210 20"/><circle cx="10" cy="100" r="6"/><circle cx="210" cy="20" r="6"/><circle cx="60" cy="-20" r="0"/></svg>`;
   const TEMPLATES = [
-    `<div class="fly fly--app" style="--c:#ff4a12">Ps</div>`,
-    `<div class="fly fly--app" style="--c:#ff9a3c">Ai</div>`,
-    `<div class="fly fly--app" style="--c:#ffc070">Ae</div>`,
-    `<div class="fly fly--app" style="--c:#d4180c">Pr</div>`,
-    `<div class="fly fly--app" style="--c:#ff6a2a">Fg</div>`,
-    `<div class="fly fly--app" style="--c:#ffb02e">Bl</div>`,
+    `<div class="fly fly--app" style="--c:#2f7bff">Ps</div>`,
+    `<div class="fly fly--app" style="--c:#a8d8ff">Ai</div>`,
+    `<div class="fly fly--app" style="--c:#77aff8">Ae</div>`,
+    `<div class="fly fly--app" style="--c:#1664ca">Pr</div>`,
+    `<div class="fly fly--app" style="--c:#4a90ff">Fg</div>`,
+    `<div class="fly fly--app" style="--c:#388af5">Bl</div>`,
+    `<div class="fly fly--app fly--sm" style="--c:#10a37f">GPT</div>`,
+    `<div class="fly fly--app" style="--c:#d97757">✳</div>`,
+    `<div class="fly fly--app" style="--c:#8e5cf7">✦</div>`,
+    `<div class="fly fly--app" style="--c:#34a853">Fl</div>`,
+    `<div class="fly fly--app" style="--c:#ffd23f">Bz</div>`,
+    `<div class="fly fly--app" style="--c:#00c4cc">Ca</div>`,
+    `<div class="fly fly--app" style="--c:#e07aff">▶</div>`,
     `<div class="fly fly--panel"><b>Capas</b><p>Capa 1</p><p>Grupo 1</p><p>Rectángulo</p><p>Efectos</p></div>`,
     `<div class="fly fly--panel"><b>Propiedades</b><p>Opacidad 100%</p><p>Relleno</p><p>Trazo 2px</p></div>`,
-    `<div class="fly fly--swatch"><i style="background:#ff2a00"></i><i style="background:#ff7a1f"></i><i style="background:#ffc070"></i><i style="background:#5e0904"></i><i style="background:#f5f1ec"></i></div>`,
+    `<div class="fly fly--swatch"><i style="background:#0d70f2"></i><i style="background:#2a82f4"></i><i style="background:#77aff8"></i><i style="background:#0a1a3f"></i><i style="background:#ecf0f5"></i></div>`,
     `<div class="fly fly--wheel"></div>`,
     `<div class="fly fly--tablet"></div>`,
     `<div class="fly fly--pen"></div>`,
@@ -422,6 +492,11 @@ document.querySelectorAll(".strip").forEach((strip) => {
   const state = { speed: 5 };
   let mx = 0, my = 0, running = false;
   intro.addEventListener("mousemove", (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; });
+  // con el dedo: las luces y los logos siguen el dedo igual que con el mouse
+  const touchMove = (e) => { const t = e.touches[0]; if (!t) return; mx = t.clientX / innerWidth - 0.5; my = t.clientY / innerHeight - 0.5; };
+  intro.addEventListener("touchstart", touchMove, { passive: true });
+  intro.addEventListener("touchmove", touchMove, { passive: true });
+  intro.addEventListener("touchend", () => gsap.to({ x: mx, y: my }, { x: 0, y: 0, duration: 1.2, ease: "power2.out", onUpdate() { mx = this.targets()[0].x; my = this.targets()[0].y; } }), { passive: true });
 
   const frame = (t, dt) => {
     const k = dt / 16.7;
@@ -437,7 +512,7 @@ document.querySelectorAll(".strip").forEach((strip) => {
     const po = `${50 + mx * 12}% ${45 + my * 10}%`;
     back.style.perspectiveOrigin = front.style.perspectiveOrigin = po;
     // líneas de velocidad
-    ctx.fillStyle = "rgba(5,3,2,0.35)"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "rgba(2,3,5,0.35)"; ctx.fillRect(0, 0, W, H);
     const cx = W * (0.5 - mx * 0.1), cy = H * (0.45 - my * 0.1);
     for (const s of stars) {
       const z0 = s.z;
@@ -445,7 +520,7 @@ document.querySelectorAll(".strip").forEach((strip) => {
       if (s.z <= 0.02) { s.z = 1; s.a = Math.random() * Math.PI * 2; s.r = Math.random(); }
       const p = (z) => { const d = (0.15 + s.r) / z * Math.min(W, H) * 0.25; return [cx + Math.cos(s.a) * d, cy + Math.sin(s.a) * d]; };
       const [x1, y1] = p(z0), [x2, y2] = p(s.z);
-      ctx.strokeStyle = s.r > 0.7 ? "rgba(255,240,220,.8)" : `rgba(255,${90 + s.r * 120 | 0},30,${0.35 + (1 - s.z) * 0.6})`;
+      ctx.strokeStyle = s.r > 0.7 ? "rgba(222,235,253,.8)" : `rgba(${40 + s.r * 120 | 0},${110 + s.r * 110 | 0},255,${0.35 + (1 - s.z) * 0.6})`;
       ctx.lineWidth = (1 - s.z) * 2.5 * DPR;
       ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
     }
@@ -460,7 +535,7 @@ document.querySelectorAll(".strip").forEach((strip) => {
     gsap.timeline()
       .fromTo(intro, { clipPath: `circle(0% at ${at})` }, { clipPath: `circle(150% at ${at})`, duration: 1.1, ease: "power3.inOut" })
       .fromTo(state, { speed: 90 }, { speed: reduce ? 0 : 5, duration: 2.6, ease: "power3.out" }, 0)
-      .from(".intro__person", { scale: 1.12, opacity: 0, filter: "brightness(3) blur(8px)", duration: 1.6, ease: "power3.out" }, 0.3)
+      .from(".intro__person", { scale: 1.12, opacity: 0, filter: "brightness(1.6) blur(6px)", duration: 1.6, ease: "power3.out" }, 0.3)
       .from(".intro__text > *", { y: 40, opacity: 0, stagger: 0.1, duration: 0.8, ease: "power3.out" }, 1.1)
       .from(".intro__close, .intro__hint", { opacity: 0, duration: 0.5 }, 1.4);
     intro.querySelector(".intro__close").focus({ preventScroll: true });
@@ -481,34 +556,39 @@ document.querySelectorAll(".strip").forEach((strip) => {
    Edita aquí tus servicios. Para poner imágenes:
    img: "assets/web.jpg" (tira y portada)  ·  gallery: ["assets/web1.jpg", ...] (ejemplos) */
 const SERVICES = [
-  { name: "Logotipos", tag: "Branding", short: "Logos vectoriales claros y fuertes.", tint: "#ff4a12",
-    desc: "Diseño tu logo en Illustrator, en vector, listo para usar en cualquier tamaño.",
-    includes: ["Bocetos y propuestas", "Logo vectorial y variantes", "Versiones en color y blanco y negro", "Archivos para web e imprenta"] },
-  { name: "Identidad visual", tag: "Branding", short: "Colores, tipografías y manual de marca.", tint: "#d4180c",
-    desc: "Le doy a tu marca una imagen coherente: logo, paleta, tipografías y un manual para usarlas.",
-    includes: ["Logotipo", "Paleta y tipografías", "Manual de identidad corporativa", "Papelería básica"] },
-  { name: "Flyers y carteles", tag: "Publicidad", short: "Piezas que se ven desde la calle.", tint: "#ff7a1f",
-    desc: "Flyers, carteles y posters publicitarios hechos en Photoshop para promocionar tu negocio.",
-    includes: ["Flyers impresos y digitales", "Carteles y banners", "Posters", "Archivos listos para imprenta"] },
-  { name: "Redes sociales", tag: "Contenido", short: "Posts, historias y portadas.", tint: "#8e0f0a",
-    desc: "Diseño de publicaciones e historias con la misma línea visual de tu marca.",
-    includes: ["Posts y carruseles", "Historias", "Portadas y fotos de perfil", "Plantillas editables"] },
-  { name: "Infografías", tag: "Diseño", short: "Información clara y visual.", tint: "#ffb02e",
-    desc: "Convierto planes, precios o procesos en gráficos fáciles de entender.",
-    includes: ["Tablas de planes y precios", "Infografías", "Gráficos para redes", "Material para clientes"] },
-  { name: "Internet por fibra", tag: "ZonaFiber", short: "Fibra óptica al hogar (FTTH).", tint: "#ff6a2a",
-    desc: "Con ZonaFiber llevo internet por fibra óptica hasta tu casa, con instalación y soporte propios.",
-    includes: ["Instalación FTTH", "Configuración de ONT y WiFi", "Soporte técnico y postventa", "Mantenimiento preventivo"] },
-  { name: "Redes MikroTik", tag: "Redes", short: "Configuración y administración.", tint: "#c4140a",
-    desc: "Configuro y administro redes con MikroTik y equipos GPON para que funcionen estables.",
-    includes: ["Routers MikroTik", "VLAN, PPPoE y DHCP", "OLT GPON, ONT y VSOL", "Diagnóstico de incidencias"] },
-  { name: "Diseño de red FTTH", tag: "Fibra óptica", short: "Planificación y medición.", tint: "#ff9a3c",
-    desc: "Planifico la red de fibra: distribución con CTOs, medición de potencia y certificación de enlaces.",
-    includes: ["Diseño de la red", "CTOs y cajas de distribución", "Medición de potencia óptica", "Certificación de enlaces"] },
+  { name: "Comerciales con IA", tag: "Video", short: "Reels que frenan el scroll.", tint: "#0d70f2", img: "assets/conceptos/ceniza-spot.webp",
+    gallery: ["assets/conceptos/brasa-redes.webp", "assets/conceptos/volta.webp", "assets/conceptos/ceniza-spot.webp", "assets/conceptos/noir.webp", "assets/conceptos/brasa.webp", "assets/conceptos/volta.webp", "assets/conceptos/noir.webp", "assets/conceptos/nomade.webp"],
+    desc: "Reels y comerciales verticales con guion, ritmo y edición pensados para redes. Hechos con inteligencia artificial y la identidad de cada marca.",
+    includes: ["Idea y guion", "Reel vertical 9:16 con música y textos", "Versión de muestra con marca de agua", "Listo para Instagram, TikTok y estados"] },
+  { name: "Logotipos", tag: "Branding", short: "Logos vectoriales claros y fuertes.", tint: "#2f7bff", img: "assets/conceptos/alma-andina.webp",
+    gallery: ["assets/conceptos/alma-andina.webp", "assets/conceptos/ceniza.webp", "assets/conceptos/brasa.webp", "assets/conceptos/alma-andina.webp", "assets/conceptos/ceniza.webp", "assets/conceptos/brasa.webp", "assets/conceptos/alma-andina.webp", "assets/conceptos/ceniza.webp"],
+    desc: "Diseño tu logo en Illustrator, en vector, listo para usar en cualquier tamaño y soporte.",
+    includes: ["Bocetos y propuestas", "Logo vectorial y variantes", "Versiones para fondo claro y oscuro", "Archivos para web e imprenta"] },
+  { name: "Identidad visual", tag: "Branding", short: "Colores, tipografías y manual.", tint: "#1664ca", img: "assets/conceptos/ceniza.webp",
+    gallery: ["assets/conceptos/brasa.webp", "assets/conceptos/nomade.webp", "assets/conceptos/noir.webp", "assets/conceptos/volta.webp", "assets/conceptos/alma-andina.webp", "assets/conceptos/brasa.webp", "assets/conceptos/nomade.webp", "assets/conceptos/noir.webp"],
+    desc: "Le doy a tu marca una imagen coherente: logo, paleta, tipografías y un manual para usarlas en todo.",
+    includes: ["Logotipo", "Paleta y tipografías", "Manual de identidad", "Plantillas para redes"] },
+  { name: "Flyers y publicidad", tag: "Publicidad", short: "Piezas que se ven desde la calle.", tint: "#2a82f4", img: "assets/conceptos/noir.webp",
+    gallery: ["assets/conceptos/noir.webp", "assets/conceptos/brasa.webp", "assets/conceptos/nomade.webp", "assets/conceptos/volta.webp", "assets/conceptos/noir.webp", "assets/conceptos/brasa.webp", "assets/conceptos/nomade.webp", "assets/conceptos/volta.webp"],
+    desc: "Flyers, carteles y posts publicitarios en Photoshop, con dirección de arte y fotos de producto.",
+    includes: ["Flyers digitales e impresos", "Posts y carruseles", "Carteles y banners", "Archivos listos para imprenta"] },
+  { name: "Redes sociales", tag: "Contenido", short: "Posts, historias y catálogos.", tint: "#112d87", img: "assets/conceptos/brasa-redes.webp",
+    gallery: ["assets/conceptos/volta.webp", "assets/conceptos/nomade.webp", "assets/conceptos/noir.webp", "assets/conceptos/brasa.webp", "assets/conceptos/brasa-redes.webp", "assets/conceptos/volta.webp", "assets/conceptos/ceniza-spot.webp", "assets/conceptos/noir.webp"],
+    desc: "Publicaciones, historias y catálogos con la misma línea visual de tu marca, listos para publicar todas las semanas.",
+    includes: ["Posts y carruseles", "Historias 9:16", "Catálogos de producto", "Calendario de contenido"] },
+  { name: "Fotos de producto con IA", tag: "Fotografía", short: "De foto de celu a catálogo.", tint: "#388af5", img: "assets/conceptos/volta.webp",
+    gallery: ["assets/conceptos/volta.webp", "assets/conceptos/noir.webp", "assets/conceptos/nomade.webp", "assets/conceptos/volta.webp", "assets/conceptos/noir.webp", "assets/conceptos/nomade.webp", "assets/conceptos/volta.webp", "assets/conceptos/noir.webp"],
+    desc: "Transformo una foto simple de tu producto en una imagen de estudio: fondo, luz y escena pensadas para vender.",
+    includes: ["Retoque y recorte", "Escenas de estudio con IA", "Formatos para redes y tienda", "Versiones para catálogo"] },
+  { name: "Diseño web y UX", tag: "Digital", short: "Páginas simples que convierten.", tint: "#135cbb", img: "assets/conceptos/nomade.webp",
+    gallery: ["assets/conceptos/brasa.webp", "assets/conceptos/brasa-redes.webp", "assets/conceptos/volta.webp", "assets/conceptos/noir.webp", "assets/conceptos/brasa.webp", "assets/conceptos/brasa-redes.webp", "assets/conceptos/volta.webp", "assets/conceptos/noir.webp"],
+    desc: "Landing pages y portfolios en HTML, CSS y JavaScript, con foco en la experiencia de usuario y en que te escriban por WhatsApp.",
+    includes: ["Diseño de la página", "Versión para celular", "Botón directo a WhatsApp", "Publicación en la web"] },
 ];
 
 (() => {
   const svc = document.querySelector(".svc");
+  if (!svc) return; // la sección Servicios se reemplazó por "Cómo trabajo"
   const list = svc.querySelector(".svc__strips");
   const detail = svc.querySelector(".svc__detail");
   const cursorEl = document.querySelector(".cursor");
@@ -598,26 +678,26 @@ const SERVICES = [
     const gal = PICS.map((p, k) => {
       const src = s.gallery && s.gallery[k];
       return `<figure class="svd__pic" data-speed="${p[4]}" style="left:${p[0]}%;top:${p[1]}%;width:${p[2]}%;height:${p[3]}%">
-        <div class="media" data-label="Ejemplo ${k + 1}" style="--tint:${s.tint};${src ? `--img:url(${src})` : ""}"></div></figure>`;
+        <div class="media" data-label="${src ? "" : "Ejemplo " + (k + 1)}" style="--tint:${s.tint};${src ? `--img:url(${src})` : ""}"></div></figure>`;
     }).join("");
     detail.style.setProperty("--tint", s.tint);
     detail.innerHTML = `
       <button class="svd__back">← Volver</button>
       <section class="svd__hero">
-        <div class="svd__cover" data-label="Portada de ejemplo · ${s.name}" style="${s.img ? `--img:url(${s.img})` : ""}"></div>
+        <div class="svd__cover" data-label="${s.img ? "" : "Portada de ejemplo · " + s.name}" style="${s.img ? `--img:url(${s.img})` : ""}"></div>
         <div class="svd__heroText">
           <p class="svd__tag">${String(i + 1).padStart(2, "0")} · ${s.tag}</p>
           <h3 class="svd__title">${s.name}</h3>
           <p class="svd__desc">${s.desc}</p>
           <div class="svd__actions">
             <a href="#contact" class="pill svd__quote"><span>Cotizar</span><i></i></a>
-            <a href="#" class="svd__add"><b>+</b>Ver ejemplos</a>
+            <a href="#" class="svd__add"><b>+</b>Ver trabajos</a>
           </div>
         </div>
         <p class="svd__scroll"><i></i>Desliza</p>
       </section>
       <section class="svd__gallery">
-        <h4 class="svd__gtitle"><small>Ejemplos</small>Galería</h4>
+        <h4 class="svd__gtitle"><small>Trabajos</small>Galería</h4>
         ${gal}
       </section>
       <section class="svd__info">
@@ -700,7 +780,7 @@ const SERVICES = [
       const a = Math.max(0, 0.5 + Math.sin(p.life * 2) * 0.38);
       if (p.shard) {
         ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.life);
-        ctx.fillStyle = `rgba(255,90,30,${a * 0.75})`;
+        ctx.fillStyle = `rgba(47,123,255,${a * 0.75})`;
         ctx.beginPath(); ctx.moveTo(0, -p.r * 3); ctx.lineTo(p.r * 2, 0); ctx.lineTo(0, p.r * 3); ctx.lineTo(-p.r * 1.5, 0); ctx.fill(); ctx.restore();
       } else {
         const s = p.r * 7;
@@ -742,3 +822,269 @@ gsap.utils.toArray(".tagrow").forEach((el) => {
 });
 
 gsap.from(".contact__big", { y: 100, opacity: 0, duration: 1.2, ease: "power4.out", scrollTrigger: { trigger: ".contact", start: "top 70%" } });
+
+/* ---------- Casos de marca: se abren al hacer clic en la galería o en Proyectos ---------- */
+const BRANDS = {
+  brasa: { name: "BRASA", sub: "Burgers", rubro: "Hamburguesería · Concepto de marca",
+    desc: "Identidad completa para una hamburguesería a la brasa: logo con llama integrada, paleta carbón y fuego, packaging, menú iluminado, campaña y redes.",
+    palette: [["#141414", "Negro carbón"], ["#FF5A1F", "Naranja fuego"], ["#F5EFE6", "Crema"], ["#C49A6C", "Kraft"]],
+    tags: ["Logotipo", "Packaging", "Señalética", "Póster", "Redes"],
+    pieces: [["brasa-logo", "Logo y paleta"], ["brasa", "Póster de campaña", "conceptos"], ["brasa-packaging", "Packaging take away"], ["brasa-local", "Menú y cartel de neón"], ["brasa-redes", "Feed de Instagram", "conceptos"]] },
+  ceniza: { name: "CENIZA", sub: "café", rubro: "Cafetería de especialidad · Concepto de marca",
+    desc: "Marca tibia y minimalista para una cafetería de especialidad: logo de grano lineal, serif fina, papelería, packaging por origen, fachada, redes y un spot de 30 segundos.",
+    palette: [["#1A1817", "Negro tostado"], ["#8C857D", "Gris cálido"], ["#E07A3A", "Acento brasa"], ["#D9C3A0", "Kraft"]],
+    tags: ["Identidad", "Packaging", "Fachada", "Redes", "Comercial"],
+    pieces: [["ceniza", "Sistema de identidad", "conceptos"], ["ceniza-fachada", "Fachada y cartelería"], ["ceniza-bolsas", "Packaging por origen"], ["ceniza-redes", "Historias y tarjeta de fidelidad"], ["ceniza-spot", "Spot 30s", "conceptos"]] },
+  noir: { name: "Noir", sub: "Élixir", rubro: "Alta perfumería · Concepto de campaña",
+    desc: "Campaña de lanzamiento para un perfume de lujo: dirección de arte con agua negra y luz dorada, packaging rígido y aviso para revista.",
+    palette: [["#0B0908", "Negro profundo"], ["#C9A24A", "Dorado"], ["#6B1420", "Borgoña"], ["#F2E6CF", "Marfil"]],
+    tags: ["Dirección de arte", "Packaging", "Aviso gráfico"],
+    pieces: [["noir", "Key visual", "conceptos"], ["noir-caja", "Packaging"], ["noir-revista", "Aviso en revista"]] },
+  volta: { name: "VOLTA", sub: "Energy", rubro: "Bebida energética · Concepto de marca",
+    desc: "Sistema de packaging de alto impacto: un color por sabor, gráfica geométrica, vía pública, punto de venta y lanzamiento en redes.",
+    palette: [["#0A0C08", "Negro"], ["#7DFF3A", "Lima eléctrico"], ["#FF6A1F", "Naranja fuego"], ["#E3263B", "Rojo"]],
+    tags: ["Packaging", "Vía pública", "Punto de venta", "Redes"],
+    pieces: [["volta", "Línea de sabores", "conceptos"], ["volta-billboard", "Campaña en vía pública"], ["volta-heladera", "Punto de venta"], ["volta-post", "Lanzamiento en redes"]] },
+  nomade: { name: "NÓMADE", sub: "Indumentaria", rubro: "Moda urbana · Concepto de marca",
+    desc: "Marca de ropa urbana con tipografía condensada protagonista: campaña editorial, etiquetas y bolsas, vidriera y lookbook impreso.",
+    palette: [["#0E0E0E", "Negro"], ["#8A8278", "Gris piedra"], ["#EDE6DA", "Crema"], ["#FF7A3C", "Acento"]],
+    tags: ["Campaña", "Branding", "Retail", "Editorial"],
+    pieces: [["nomade", "Póster de campaña", "conceptos"], ["nomade-branding", "Etiquetas y bolsas"], ["nomade-vidriera", "Vidriera"], ["nomade-lookbook", "Lookbook"]] },
+  alma: { name: "Alma", sub: "Andina", rubro: "Bodega de Mendoza · Concepto de marca",
+    desc: "Identidad de lujo para una bodega: montañas y hoja de vid en un solo trazo, hot stamping dorado, etiqueta, estuche de regalo y papelería.",
+    palette: [["#121110", "Negro algodón"], ["#C9A24A", "Dorado"], ["#EFE6D2", "Crema"], ["#5A1A22", "Malbec"]],
+    tags: ["Logotipo", "Etiqueta", "Packaging", "Papelería"],
+    pieces: [["alma-andina", "Logotipo en hot stamping", "conceptos"], ["alma-botella", "Etiqueta Malbec"], ["alma-estuche", "Estuche de regalo"], ["alma-papeleria", "Papelería"]] },
+};
+
+const caseEl = document.createElement("div");
+caseEl.className = "case";
+caseEl.setAttribute("role", "dialog");
+caseEl.setAttribute("aria-modal", "true");
+caseEl.innerHTML = `<button class="case__close" aria-label="Cerrar">✕</button><div class="case__scroll" data-lenis-prevent><div class="case__inner"></div></div>`;
+document.body.appendChild(caseEl);
+const caseInner = caseEl.querySelector(".case__inner");
+
+function openCase(key) {
+  const b = BRANDS[key];
+  if (!b) return;
+  const src = (p) => `assets/${p[2] || "marcas"}/${p[0]}.webp`;
+  caseInner.innerHTML = `
+    <header class="case__head">
+      <p class="case__rubro">${b.rubro}</p>
+      <h2 class="case__title">${b.name} <b>${b.sub}</b></h2>
+      <p class="case__desc">${b.desc}</p>
+      <div class="case__meta">
+        <div class="case__palette">${b.palette.map(([c, n]) => `<span><i style="background:${c}"></i><small>${n}<br>${c}</small></span>`).join("")}</div>
+        <div class="case__tags">${b.tags.map((t) => `<span>${t}</span>`).join("")}</div>
+      </div>
+    </header>
+    ${b.video ? `<figure class="case__piece case__video is-hero"><video src="assets/reales/${b.video}-hd.mp4" poster="assets/reales/${b.video}-reel.webp" controls playsinline autoplay muted loop></video><figcaption>Reel · tocá el parlante para escuchar el audio</figcaption></figure>` : ""}
+    <div class="case__grid${b.real ? " case__grid--wall" : ""}">${b.pieces.map((p, k) => `<figure class="case__piece${k === 0 && !b.video ? " is-hero" : ""}"><img src="${src(p)}" alt="${b.name} — ${p[1]}" loading="lazy"><figcaption>${String(k + (b.video ? 2 : 1)).padStart(2, "0")} · ${p[1]}</figcaption></figure>`).join("")}</div>
+    <p class="case__note">${b.real ? "Trabajo real para cliente · Diego Moyano · TOMA1 Estudio IA" : "Concepto de marca desarrollado por Diego Moyano · TOMA1 Estudio IA"}</p>
+    <a href="#contact" class="case__cta">Quiero algo así →</a>`;
+  caseEl.querySelector(".case__scroll").scrollTop = 0;
+  caseEl.classList.add("is-open");
+  document.documentElement.classList.add("case-open");
+  lenis.stop();
+  gsap.fromTo(caseEl, { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(150% at 50% 50%)", duration: 0.8, ease: "power3.inOut" });
+  gsap.from(".case__head > *", { y: 40, opacity: 0, stagger: 0.06, duration: 0.7, delay: 0.3, ease: "power3.out" });
+  gsap.from(".case__piece", { y: 80, opacity: 0, stagger: 0.08, duration: 0.8, delay: 0.45, ease: "power3.out" });
+}
+function closeCase() {
+  if (!caseEl.classList.contains("is-open")) return;
+  caseEl.querySelectorAll("video").forEach((v) => v.pause());
+  gsap.to(caseEl, { clipPath: "circle(0% at 50% 50%)", duration: 0.55, ease: "power3.in", onComplete: () => {
+    caseEl.classList.remove("is-open"); document.documentElement.classList.remove("case-open"); lenis.start();
+  } });
+}
+caseEl.querySelector(".case__close").addEventListener("click", closeCase);
+caseEl.addEventListener("click", (e) => { if (e.target.closest(".case__cta")) closeCase(); });
+addEventListener("keydown", (e) => { if (e.key === "Escape") closeCase(); });
+
+/* ---------- Trabajos reales para clientes (TOMA1 Estudio IA) ---------- */
+Object.assign(BRANDS, {
+  leo: { real: true, video: "leo", name: "Remises", sub: "LEO", rubro: "Remisería · Reel y flyer",
+    desc: "Reel para WhatsApp y redes que muestra lo fácil que es pedir un remís en un par de mensajes, y un flyer para difundir el servicio en el barrio.",
+    palette: [["#FFC400", "Amarillo"], ["#111111", "Negro"], ["#F4F4F4", "Blanco"], ["#25D366", "WhatsApp"]],
+    tags: ["Reel 21s", "Motion", "Flyer"],
+    pieces: [["leo-flyer", "Flyer del servicio", "reales"]] },
+  avalian: { real: true, video: "avalian", name: "Avalian", sub: "Albert Rincón", rubro: "Asesor de obra social · Reel y piezas para redes",
+    desc: "Reel de 19 segundos que explica cómo sumarse a la obra social con los aportes del recibo de sueldo, y una línea de piezas para redes: cotización, planes familiares, prestadores y pasos para afiliarse.",
+    palette: [["#00A160", "Verde Avalian"], ["#0E3B2A", "Verde oscuro"], ["#FFFFFF", "Blanco"], ["#1E2A44", "Azul texto"]],
+    tags: ["Reel 19s", "Motion", "Redes", "Historias"],
+    pieces: [["avalian-cotiza", "Post · Cotizá tu plan", "reales"], ["avalian-familias", "Post · Grupos familiares", "reales"], ["avalian-prestadores", "Red de prestadores", "reales"], ["avalian-pasos", "Historia · Cómo sumarte", "reales"], ["avalian-cobertura", "Historia · Cobertura", "reales"]] },
+  puma: { real: true, video: "puma", name: "Puma", sub: "Seguridad", rubro: "Seguridad privada · Reel y flyer",
+    desc: "Reel nocturno de 22 segundos, “Mientras dormís”: tensión de cine para mostrar por qué un comercio necesita custodia, con un flyer a juego.",
+    palette: [["#0B1530", "Azul noche"], ["#111111", "Negro"], ["#E8E8E8", "Blanco"], ["#F2B705", "Acento alerta"]],
+    tags: ["Reel 22s", "Dirección de arte", "Flyer"],
+    pieces: [["puma-flyer", "Flyer de servicio", "reales"]] },
+  barber: { real: true, video: "barber", name: "Barber Studio", sub: "AG", rubro: "Barbería · Reel, logo y línea de redes",
+    desc: "Reel de 16 segundos con estética de barbería clásica, el logo y una línea de seis piezas para Instagram en verde oliva y dorado.",
+    palette: [["#1D2620", "Verde oliva"], ["#C8B98A", "Dorado"], ["#0E0E0E", "Negro"], ["#ECE5D2", "Crema"]],
+    tags: ["Reel 16s", "Logo", "Posts", "Historias"],
+    pieces: [["barber-logo", "Logo", "reales"], ["barber-historia", "Historia · Reservá tu turno", "reales"], ["barber-post1", "Post · Barber Studio", "reales"], ["barber-post2", "Post · Hecho con precisión", "reales"], ["barber-post3", "Post · Más que tijeras", "reales"], ["barber-post4", "Post · No es solo un corte", "reales"], ["barber-post5", "Post · Precisión en cada corte", "reales"]] },
+  balconcito: { real: true, video: "balconcito", name: "El Balconcito", sub: "Pizzería artesanal", rubro: "Pizzería · Reel, carta 3D, redes y web",
+    desc: "Reel de 25 segundos sobre el oficio de la pizza artesanal, carta 3D, piezas para redes, ilustraciones 3D del local y una propuesta de sitio web.",
+    palette: [["#1A0F0A", "Horno"], ["#E8632B", "Fuego"], ["#F3D9A4", "Masa"], ["#FFFFFF", "Blanco"]],
+    tags: ["Reel 25s", "Carta 3D", "Redes", "Ilustración 3D", "Web"],
+    pieces: [["balconcito-web", "Propuesta de sitio web", "reales"], ["balconcito-carta", "Carta 3D", "reales"], ["balconcito-historia", "Historia · Armá tu pizzeada", "reales"], ["balconcito-post", "Post · Fugazzeta rellena", "reales"], ["balconcito-diorama", "El local en 3D", "reales"], ["balconcito-napolitana", "Napolitana 3D", "reales"]] },
+  masterpesca: { real: true, video: "masterpesca", name: "Máster", sub: "Pesca", rubro: "Plataforma de torneos de pesca · Reel de lanzamiento",
+    desc: "Reel de 35 segundos para lanzar la plataforma: inscripción de equipos en un minuto, mapa de zonas, botón SOS y modo sin señal, contado con escenas de río al atardecer.",
+    palette: [["#08203A", "Azul río"], ["#19D3C5", "Turquesa"], ["#F5A623", "Atardecer"], ["#FFFFFF", "Blanco"]],
+    tags: ["Reel 35s", "Motion", "Interfaz"],
+    pieces: [["masterpesca-dorado", "Escena · El dorado", "reales"], ["masterpesca-mapa", "Mapa de zonas", "reales"], ["masterpesca-sos", "Botón SOS", "reales"]] },
+});
+
+(() => {
+  const sec = document.querySelector(".real");
+  if (!sec) return;
+  const grid = sec.querySelector(".real__grid");
+  const cards = [...sec.querySelectorAll(".real__card")];
+  const dotsEl = sec.querySelector(".real__dots");
+  const load = (v) => { if (!v.src) v.src = v.dataset.src; };
+  const play = (c) => { const v = c.querySelector("video"); load(v); v.play().catch(() => {}); c.classList.add("is-playing"); };
+  const stop = (c) => { const v = c.querySelector("video"); v.pause(); c.classList.remove("is-playing"); };
+  const cur = document.querySelector(".cursor");
+  const mq = matchMedia("(max-width: 900px)");
+  let moved = false;
+
+  cards.forEach((c) => {
+    c.addEventListener("click", (e) => { if (moved) { e.preventDefault(); return; } cards.forEach(stop); openCase(c.dataset.case); });
+    c.addEventListener("mouseenter", () => { if (mq.matches) return; play(c); cur?.classList.add("is-view"); });
+    c.addEventListener("mouseleave", () => { if (mq.matches) return; stop(c); cur?.classList.remove("is-view"); });
+  });
+
+  // ---- Celular: carrusel propio que se desliza con el dedo, con flechas y puntitos ----
+  dotsEl.innerHTML = cards.map((_, k) => `<i data-k="${k}"></i>`).join("");
+  const dots = [...dotsEl.children];
+  let idx = 0, x = 0;
+  const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
+  const target = (k) => grid.parentElement.clientWidth / 2 - (cards[k].offsetLeft + cards[k].offsetWidth / 2);
+  const go = (k, d = 0.6) => {
+    idx = Math.max(0, Math.min(cards.length - 1, k));
+    x = target(idx);
+    gsap.to(grid, { x, duration: d, ease: "power3.out" });
+    dots.forEach((dt, n) => dt.classList.toggle("is-on", n === idx));
+    cards.forEach((c, n) => { c.classList.toggle("is-current", n === idx); n === idx ? play(c) : stop(c); });
+  };
+  sec.querySelectorAll(".real__arrow").forEach((b) => b.addEventListener("click", () => go(idx + +b.dataset.dir)));
+  dots.forEach((dt, n) => dt.addEventListener("click", () => go(n)));
+
+  let sx = 0, sy = 0, dx = 0, lock = null, down = false;
+  grid.addEventListener("pointerdown", (e) => { if (!mq.matches) return; down = true; moved = false; lock = null; sx = e.clientX; sy = e.clientY; dx = 0; gsap.killTweensOf(grid); });
+  grid.addEventListener("pointermove", (e) => {
+    if (!down) return;
+    dx = e.clientX - sx; const dy = e.clientY - sy;
+    if (lock === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) lock = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+    if (lock !== "x") return;
+    moved = true;
+    gsap.set(grid, { x: x + dx });
+  });
+  const end = () => {
+    if (!down) return; down = false;
+    if (lock === "x") {
+      const n = Math.round(-dx / step());
+      go(idx + (n !== 0 ? n : Math.abs(dx) > 40 ? (dx < 0 ? 1 : -1) : 0));
+    }
+    setTimeout(() => (moved = false), 50);
+  };
+  grid.addEventListener("pointerup", end);
+  grid.addEventListener("pointercancel", end);
+  grid.addEventListener("pointerleave", end);
+
+  const setup = () => {
+    if (mq.matches) {
+      go(idx, 0);
+      // reproduce solo cuando la sección está a la vista
+      new IntersectionObserver(([e]) => { if (!mq.matches) return; e.isIntersecting ? play(cards[idx]) : cards.forEach(stop); }, { threshold: 0.35 }).observe(grid);
+    } else { gsap.set(grid, { x: 0 }); cards.forEach(stop); }
+  };
+  setup();
+  mq.addEventListener("change", setup);
+  addEventListener("resize", () => { if (mq.matches) go(idx, 0); });
+
+  gsap.from(".real__head > *", { y: 40, opacity: 0, stagger: 0.1, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: sec, start: "top 75%" } });
+  if (!mq.matches) gsap.from(cards, { y: 60, opacity: 0, stagger: 0.08, duration: 0.9, ease: "power3.out", clearProps: "opacity,transform", scrollTrigger: { trigger: grid, start: "top 85%" } });
+})();
+
+
+/* Cursor sobre la galería, proyectos y casos */
+(() => {
+  const cur = document.querySelector(".cursor");
+  if (!cur) return;
+  const wrap = document.querySelector(".coverflow");
+  wrap?.addEventListener("mousemove", (e) => {
+    const r = wrap.getBoundingClientRect();
+    const half = wrap.querySelector(".cf-card").offsetWidth / 2;
+    const center = Math.abs(e.clientX - (r.left + r.width / 2)) <= half;
+    cur.classList.toggle("is-view", center);
+    cur.classList.toggle("is-hover", !center);
+  });
+  wrap?.addEventListener("mouseleave", () => cur.classList.remove("is-view", "is-hover"));
+  const stage = document.querySelector(".spot__stage");
+  stage?.addEventListener("mouseover", (e) => cur.classList.toggle("is-view", !!e.target.closest(".spot__item")));
+  stage?.addEventListener("mouseleave", () => cur.classList.remove("is-view"));
+  document.querySelectorAll(".spot__pills span, .spot__chips span, .hero__tools li").forEach((el) => {
+    el.addEventListener("mouseenter", () => cur.classList.add("is-hover"));
+    el.addEventListener("mouseleave", () => cur.classList.remove("is-hover"));
+  });
+  caseEl.addEventListener("mouseover", (e) => {
+    cur.classList.remove("is-view");
+    cur.classList.toggle("is-hover", !!e.target.closest(".case__close, .case__cta"));
+  });
+})();
+
+/* ---------- Cómo trabajo ---------- */
+(() => {
+  const sec = document.querySelector(".proc");
+  if (!sec) return;
+  gsap.from(".proc__head > *", { y: 40, opacity: 0, stagger: 0.1, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: sec, start: "top 75%" } });
+  gsap.from(".proc__step", { y: 60, opacity: 0, stagger: 0.12, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: ".proc__steps", start: "top 80%" } });
+  gsap.from(".proc__quote", { y: 30, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".proc__steps", start: "top 75%" } });
+  gsap.fromTo(".proc__line i", { scaleX: 0, scaleY: 0 }, { scaleX: 1, scaleY: 1, ease: "none", scrollTrigger: { trigger: ".proc__steps", start: "top 75%", end: "bottom 55%", scrub: true } });
+  const cur = document.querySelector(".cursor");
+  sec.querySelectorAll(".proc__step, .proc__cta").forEach((el) => {
+    el.addEventListener("mouseenter", () => cur?.classList.add("is-hover"));
+    el.addEventListener("mouseleave", () => cur?.classList.remove("is-hover"));
+  });
+})();
+
+/* Ver una pieza en grande al tocarla */
+(() => {
+  const lb = document.createElement("div");
+  lb.className = "lightbox";
+  lb.innerHTML = `<button class="lightbox__close" aria-label="Cerrar">✕</button><img alt=""><p></p>`;
+  document.body.appendChild(lb);
+  const img = lb.querySelector("img"), cap = lb.querySelector("p");
+  const close = () => gsap.to(lb, { autoAlpha: 0, duration: 0.3, onComplete: () => lb.classList.remove("is-open") });
+  document.addEventListener("click", (e) => {
+    const f = e.target.closest(".case__piece:not(.case__video)");
+    if (!f) return;
+    const i = f.querySelector("img"); if (!i) return;
+    img.src = i.src; img.alt = i.alt; cap.textContent = f.querySelector("figcaption")?.textContent || "";
+    lb.classList.add("is-open");
+    gsap.fromTo(lb, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 });
+    gsap.fromTo(img, { scale: 0.92 }, { scale: 1, duration: 0.45, ease: "power3.out" });
+  });
+  lb.addEventListener("click", close);
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && lb.classList.contains("is-open")) close(); });
+})();
+
+/* Descargar CV: dentro de Claude usa el permiso de descargas; en una web normal funciona como link */
+(() => {
+  const links = document.querySelectorAll('a[href$="cv-diego-moyano.pdf"]');
+  if (!links.length || !window.claude?.use) return;
+  let dl = null;
+  window.claude.use("downloads").then((d) => { dl = d; }).catch(() => {});
+  links.forEach((a) => a.addEventListener("click", async (e) => {
+    if (!dl) return; // sin permiso: dejamos que el link abra el PDF
+    e.preventDefault();
+    try {
+      const blob = await fetch(a.getAttribute("href")).then((r) => r.blob());
+      await dl.save({ filename: "CV Diego Moyano.pdf", data: blob });
+    } catch (err) {
+      if (err && err.code !== "declined" && err.code !== "rate_limited") window.open(a.href, "_blank", "noopener");
+    }
+  }));
+})();

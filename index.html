@@ -3,12 +3,24 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Diego Moyano — Portfolio</title>
-<meta name="claude:search" content="Portfolio de Diego Moyano, diseñador gráfico y técnico en telecomunicaciones, fundador de ZonaFiber. Fondo negro con brillo de fuego naranja, portada tipo póster de película, galería 3D, carrusel de proyectos deslizable y servicios de diseño y fibra óptica con interfaz tipo streaming. Sitio de una página con animaciones y versión para celular." />
+<title>Diego Moyano — Portfolio de diseño</title>
+<meta name="description" content="Portfolio de Diego Moyano, diseñador gráfico y director creativo de TOMA1 Estudio IA: branding, flyers, reels y comerciales con inteligencia artificial." />
+<meta name="claude:search" content="Portfolio de Diego Moyano, diseñador gráfico y director creativo de TOMA1 Estudio IA, Guernica, Buenos Aires. Branding, logotipos, flyers, reels y comerciales con IA para marcas como Remises LEO, Avalian, Puma Seguridad y MasterPesca. Estética negra con fuego naranja, portada tipo póster de cine, galería 3D y trayectoria." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Diego Moyano — Portfolio de diseño" />
+<meta property="og:description" content="Diseñador gráfico y director creativo. Branding, reels con IA y diseño para redes." />
+<meta property="og:url" content="https://zonafiber.github.io/diego-moyano-portfolio/" />
+<meta property="og:image" content="https://zonafiber.github.io/diego-moyano-portfolio/assets/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#05060a" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305060a'/%3E%3Ctext x='32' y='43' font-family='Arial Black,Arial' font-weight='900' font-size='28' text-anchor='middle' fill='%232f7bff'%3EDM%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Oswald:wght@500;600&family=Cinzel:wght@400;600&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="styles.css?v=68" />
+<link rel="preload" as="image" href="assets/sobre-mi.jpg?v=5" />
 </head>
 <body>
   <!-- Filtros SVG para el efecto tinta -->
@@ -32,13 +44,15 @@
   <div class="cursor"></div>
 
   <header class="nav">
-    <a href="#top" class="nav__logo"><span class="nav__mark">DM</span><small>DISEÑO &amp; FIBRA</small></a>
+    <a href="#top" class="nav__logo"><span class="nav__mark">DM</span><small>DISEÑO &amp; DIRECCIÓN CREATIVA</small></a>
     <nav>
       <a href="#top" class="is-active">Inicio</a>
       <a href="#about">Sobre mí</a>
+      <a href="#trabajos">Clientes</a>
       <a href="#gallery">Galería</a>
       <a href="#projects">Proyectos</a>
-      <a href="#services">Servicios</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#trayectoria">Trayectoria</a>
       <a href="#contact">Contacto</a>
     </nav>
     <a href="#contact" class="nav__cta magnetic">Hablemos</a>
@@ -49,77 +63,94 @@
   <div class="mnav" hidden>
     <a href="#top">Inicio</a>
     <a href="#about">Sobre mí</a>
+    <a href="#trabajos">Clientes</a>
     <a href="#gallery">Galería</a>
     <a href="#projects">Proyectos</a>
-    <a href="#services">Servicios</a>
+    <a href="#proceso">Proceso</a>
+    <a href="#trayectoria">Trayectoria</a>
     <a href="#contact">Contacto</a>
   </div>
 
   <main id="top">
     <!-- ============ 1. INICIO ============ -->
-    <section class="hero">
+    <section class="hero hero--folio">
       <canvas class="hero__embers"></canvas>
       <div class="hero__glow"></div>
 
+      <!-- Palabra gigante de fondo -->
+      <div class="hero__bigword" aria-hidden="true"><span>Portfolio</span></div>
+
       <!-- Anillo + foto -->
       <div class="hero__visual">
-        <div class="ring"></div>
-        <!-- Pon tu foto recortada (PNG sin fondo) en assets/foto.png -->
-        <img class="hero__photo" src="assets/foto.webp?v=2" width="1050" height="1400" fetchpriority="high" alt="Diego Moyano"
+        <div class="ring-wrap"><div class="ring"></div></div>
+        <img class="hero__photo" src="assets/foto.webp?v=7" width="815" height="1025" fetchpriority="high" alt="Diego Moyano"
              onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'hero__photo hero__photo--placeholder',textContent:'Tu foto aquí (PNG sin fondo)'}))" />
       </div>
 
       <div class="hero__content">
-        <p class="hero__eyebrow reveal-up"><i class="dot"></i>Hola, soy <span>Diego Moyano</span></p>
+        <p class="hero__hello reveal-up">Hola, soy</p>
         <h1 class="hero__title">
-          <span class="line"><span class="split">Diseño</span></span>
-          <span class="line"><span class="split">marcas que</span></span>
-          <span class="line"><span class="split"><b>conectan</b></span></span>
+          <span class="line"><span class="split">Diego</span></span>
+          <span class="line"><span class="split">Moyano</span></span>
         </h1>
-        <p class="hero__desc reveal-up">Diseñador gráfico y técnico en telecomunicaciones. Fundador de ZonaFiber: creo identidades visuales y llevo internet por fibra óptica a los hogares de Buenos Aires.</p>
-
+        <p class="hero__role reveal-up">Diseñador gráfico &amp;<br />director creativo</p>
+        <p class="hero__desc reveal-up">Creo marcas, packaging, publicidad y contenido para redes, combinando diseño e inteligencia artificial. Busco sumarme a un equipo de diseño.</p>
         <div class="hero__actions reveal-up">
-          <a href="#projects" class="pill magnetic"><span>Ver proyectos</span><i></i></a>
-          <a href="#" class="play"><span class="play__icon">▶</span>Ver showreel</a>
+          <a href="#trabajos" class="pill magnetic"><span>Ver trabajos</span><i></i></a>
+          <a href="https://www.facebook.com/profile.php?id=61597652931018&amp;sk=reels_tab" class="play" target="_blank" rel="noopener"><span class="play__icon">▶</span>Ver reels</a>
+          <a href="assets/cv-diego-moyano.pdf" download="CV Diego Moyano.pdf" target="_blank" rel="noopener" class="cvbtn">CV <span>↓</span></a>
         </div>
+        <p class="hero__avail reveal-up"><i class="dot"></i>Disponible para trabajar · Buenos Aires</p>
+      </div>
 
+      <aside class="hero__aside">
+        <p class="hero__quote reveal-up"><span class="hero__star">✦</span>Convierto ideas en marcas que se ven profesionales.</p>
         <div class="hero__stats reveal-up">
-          <div><strong data-count="7">0</strong><small>Años en telecom</small></div>
-          <div><strong data-count="8" data-suffix="">0</strong><small>Certificaciones</small></div>
+          <div><strong data-count="8" data-suffix="">0</strong><small>Proyectos<br />en el portfolio</small></div>
+          <div><strong data-count="6" data-suffix="+">0</strong><small>Marcas<br />cliente</small></div>
+          <div><strong data-count="7" data-suffix="">0</strong><small>Certificaciones<br />en diseño</small></div>
         </div>
+      </aside>
 
-        <p class="hero__trusted reveal-up">Encuéntrame en</p>
-        <div class="hero__social reveal-up">
+      <div class="hero__bar reveal-up">
+        <div class="hero__toolset">
+          <span class="hero__label">Herramientas</span>
+          <ul class="hero__tools" aria-label="Herramientas que uso">
+            <li title="Adobe Photoshop"><b class="t-ps">Ps</b><span>Photoshop</span></li>
+            <li title="Adobe Illustrator"><b class="t-ai">Ai</b><span>Illustrator</span></li>
+            <li title="Canva"><b class="t-ca">Ca</b><span>Canva</span></li>
+            <li title="ChatGPT"><b class="t-gpt">GPT</b><span>ChatGPT</span></li>
+            <li title="Claude"><b class="t-cl">✳</b><span>Claude</span></li>
+            <li title="Gemini"><b class="t-ge">✦</b><span>Gemini</span></li>
+            <li title="Google Flow"><b class="t-fl">Fl</b><span>Flow</span></li>
+            <li title="Buzzy"><b class="t-bz">Bz</b><span>Buzzy</span></li>
+            <li title="Edición de video"><b class="t-vi">▶</b><span>Video</span></li>
+          </ul>
+        </div>
+        <div class="hero__social">
           <a href="https://www.linkedin.com/in/diego-moyano-77a6211b2" aria-label="LinkedIn" target="_blank" rel="noopener">in</a>
-          <a href="#" aria-label="Instagram">IG</a>
-          <a href="#" aria-label="Behance">Bē</a>
-          <a href="#" aria-label="Dribbble">Dr</a>
+          <a href="https://www.facebook.com/profile.php?id=61597652931018" aria-label="Facebook de TOMA1" target="_blank" rel="noopener">fb</a>
+          <a href="https://wa.me/5491137802845" aria-label="WhatsApp" target="_blank" rel="noopener">wa</a>
+          <a href="https://toma1estudio.netlify.app/" aria-label="Web de TOMA1" target="_blank" rel="noopener">T1</a>
         </div>
       </div>
-
-      <div class="hero__side">
-        <span class="orb"></span>
-        <span class="hero__vertical">Diseño + fibra óptica</span>
-        <span class="orb orb--sm"></span>
-      </div>
-      <p class="hero__tagline reveal-up"><span>Conectando</span><br />ideas, marcas<br />y hogares</p>
     </section>
 
     <!-- ============ 2. SOBRE MÍ: portada de película ============ -->
     <section class="about-sec">
       <section class="cine" id="about" aria-label="Sobre mí">
         <!-- Pon tu retrato en assets/sobre-mi.jpg (horizontal, fondo oscuro) -->
-        <div class="cine__portrait" data-src="assets/sobre-mi.jpg"><span>Tu retrato aquí<br /><small>assets/sobre-mi.jpg</small></span></div>
+        <div class="cine__portrait" data-src="assets/sobre-mi.jpg?v=5"><span>Tu retrato aquí<br /><small>assets/sobre-mi.jpg</small></span></div>
         <div class="cine__shade"></div>
         <div class="cine__sparks" aria-hidden="true"></div>
 
         <div class="cine__logo"><b>DM</b><span>Sobre mí</span></div>
 
         <nav class="cine__menu" aria-label="Secciones de sobre mí">
-          <a href="#" class="is-on">Mi historia</a>
-          <a href="#services">Servicios</a>
-          <a href="#gallery">Galería</a>
-          <a href="#">Certificaciones</a>
+          <a href="#about" class="is-on">Mi historia</a>
+          <a href="#projects">Proyectos</a>
+          <a href="#proceso">Proceso</a>
+          <a href="#trayectoria">Certificaciones</a>
           <a href="#contact">Contacto</a>
         </nav>
 
@@ -129,29 +160,77 @@
           <em>Ver más</em>
         </button>
 
-        <div class="cine__social"><a href="#" aria-label="YouTube">▶</a><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="Behance">Bē</a><a href="https://www.linkedin.com/in/diego-moyano-77a6211b2" aria-label="LinkedIn" target="_blank" rel="noopener">in</a></div>
+        <div class="cine__social"><a href="https://www.facebook.com/profile.php?id=61597652931018&amp;sk=reels_tab" aria-label="Reels de TOMA1" target="_blank" rel="noopener">▶</a><a href="https://www.facebook.com/profile.php?id=61597652931018" aria-label="Facebook de TOMA1" target="_blank" rel="noopener">fb</a><a href="https://wa.me/5491137802845" aria-label="WhatsApp" target="_blank" rel="noopener">wa</a><a href="https://www.linkedin.com/in/diego-moyano-77a6211b2" aria-label="LinkedIn" target="_blank" rel="noopener">in</a></div>
 
         <div class="cine__bottom">
-          <a href="#" class="cine__cta">Descargar CV</a>
-          <p class="cine__desc">Empecé en 2019 instalando fibra óptica casa por casa. Hoy dirijo ZonaFiber, mi propia empresa de internet FTTH, y uso el diseño gráfico para darle imagen a las marcas, empezando por la mía.</p>
+          <a href="#trayectoria" class="cine__cta">Ver trayectoria</a>
+          <p class="cine__desc">Soy diseñador gráfico de Guernica, Buenos Aires. Me formé en Photoshop, Illustrator y diseño UX, y hoy dirijo TOMA1 Estudio IA: marcas, flyers y comerciales con inteligencia artificial para negocios reales.</p>
           <div class="cine__thumbs">
-            <a href="#" class="cine__thumb"><small>ZonaFiber</small><figure class="media"></figure><i>▶</i></a>
-            <a href="#" class="cine__thumb"><small>Mi proceso</small><figure class="media"></figure><i>▶</i></a>
-            <a href="#" class="cine__thumb"><small>En el campo</small><figure class="media"></figure><i>▶</i></a>
+            <a href="#projects" class="cine__thumb"><small>BRASA</small><figure class="media" style="--img:url(assets/conceptos/brasa.webp)"></figure><i>▶</i></a>
+            <a href="#projects" class="cine__thumb"><small>CENIZA</small><figure class="media" style="--img:url(assets/conceptos/ceniza-spot.webp)"></figure><i>▶</i></a>
+            <a href="#projects" class="cine__thumb"><small>NÓMADE</small><figure class="media" style="--img:url(assets/conceptos/nomade.webp)"></figure><i>▶</i></a>
             <span class="cine__arrows"><i></i><i></i></span>
           </div>
         </div>
       </section>
     </section>
 
+    <!-- ============ TRABAJOS REALES PARA CLIENTES ============ -->
+    <section class="real" id="trabajos">
+      <div class="real__head">
+        <div>
+          <p class="real__eyebrow"><i class="dot"></i>Trabajos para clientes</p>
+          <h2>Marcas <b>reales</b></h2>
+        </div>
+        <p class="real__lead">Reels, flyers y piezas que hice en TOMA1 Estudio IA para negocios de verdad. Tocá uno para verlo completo.</p>
+      </div>
+      <div class="real__grid" data-lenis-prevent>
+        <button class="real__card" data-case="leo" aria-label="Ver el trabajo para Remises LEO">
+          <video muted loop playsinline preload="none" poster="assets/reales/leo-reel.webp" data-src="assets/reales/leo-reel.mp4"></video>
+          <i class="real__play" aria-hidden="true">▶</i>
+          <span class="real__info"><small>Remisería</small><b>Remises LEO</b><em>Reel · Flyer</em></span>
+        </button>
+        <button class="real__card" data-case="avalian" aria-label="Ver el trabajo para Avalian · Albert Rincón">
+          <video muted loop playsinline preload="none" poster="assets/reales/avalian-reel.webp" data-src="assets/reales/avalian-reel.mp4"></video>
+          <i class="real__play" aria-hidden="true">▶</i>
+          <span class="real__info"><small>Obra social</small><b>Avalian · Albert Rincón</b><em>Reel · 5 piezas</em></span>
+        </button>
+        <button class="real__card" data-case="puma" aria-label="Ver el trabajo para Puma Seguridad">
+          <video muted loop playsinline preload="none" poster="assets/reales/puma-reel.webp" data-src="assets/reales/puma-reel.mp4"></video>
+          <i class="real__play" aria-hidden="true">▶</i>
+          <span class="real__info"><small>Seguridad privada</small><b>Puma Seguridad</b><em>Reel · Flyer</em></span>
+        </button>
+        <button class="real__card" data-case="barber" aria-label="Ver el trabajo para Barber Studio AG">
+          <video muted loop playsinline preload="none" poster="assets/reales/barber-reel.webp" data-src="assets/reales/barber-reel.mp4"></video>
+          <i class="real__play" aria-hidden="true">▶</i>
+          <span class="real__info"><small>Barbería</small><b>Barber Studio AG</b><em>Reel · Logo · Redes</em></span>
+        </button>
+        <button class="real__card" data-case="balconcito" aria-label="Ver el trabajo para El Balconcito">
+          <video muted loop playsinline preload="none" poster="assets/reales/balconcito-reel.webp" data-src="assets/reales/balconcito-reel.mp4"></video>
+          <i class="real__play" aria-hidden="true">▶</i>
+          <span class="real__info"><small>Pizzería</small><b>El Balconcito</b><em>Reel · Carta 3D · Web</em></span>
+        </button>
+        <button class="real__card" data-case="masterpesca" aria-label="Ver el trabajo para Máster Pesca">
+          <video muted loop playsinline preload="none" poster="assets/reales/masterpesca-reel.webp" data-src="assets/reales/masterpesca-reel.mp4"></video>
+          <i class="real__play" aria-hidden="true">▶</i>
+          <span class="real__info"><small>Torneos de pesca</small><b>Máster Pesca</b><em>Reel de lanzamiento</em></span>
+        </button>
+      </div>
+      <div class="real__nav" aria-label="Navegar trabajos">
+        <button class="real__arrow" data-dir="-1" aria-label="Trabajo anterior">←</button>
+        <span class="real__dots"></span>
+        <button class="real__arrow" data-dir="1" aria-label="Trabajo siguiente">→</button>
+      </div>
+    </section>
+
     <!-- ============ 3. MI GALERÍA EN LLAMAS ============ -->
     <section class="reel" id="gallery">
       <div class="reel__head">
-        <p class="reel__eyebrow"><i class="dot"></i>Trabajos recientes</p>
+        <p class="reel__eyebrow"><i class="dot"></i>Conceptos de marca</p>
         <h2 class="reel__title">Mi <b>galería</b> en llamas</h2>
         <div class="reel__nav">
           <button class="reel__btn" data-dir="-1" aria-label="Anterior">←</button>
-          <span class="reel__count"><b>01</b> / 07</span>
+          <span class="reel__count"><b>01</b> / 08</span>
           <button class="reel__btn" data-dir="1" aria-label="Siguiente">→</button>
         </div>
       </div>
@@ -159,13 +238,14 @@
       <!-- Carrusel 3D (arrastrable) -->
       <div class="coverflow" aria-roledescription="carrusel">
         <div class="coverflow__stage">
-          <article class="cf-card"><figure class="media" data-label="Proyecto 1"></figure><div class="cf-card__info"><span>Branding</span><h3>Identidad ZonaFiber</h3></div></article>
-          <article class="cf-card"><figure class="media" data-label="Proyecto 2"></figure><div class="cf-card__info"><span>Publicidad</span><h3>Flyers ZonaFiber</h3></div></article>
-          <article class="cf-card"><figure class="media" data-label="Proyecto 3"></figure><div class="cf-card__info"><span>Póster</span><h3>Cartel publicitario</h3></div></article>
-          <article class="cf-card"><figure class="media" data-label="Proyecto 4"></figure><div class="cf-card__info"><span>Redes</span><h3>Posts para Instagram</h3></div></article>
-          <article class="cf-card"><figure class="media" data-label="Proyecto 5"></figure><div class="cf-card__info"><span>Logotipos</span><h3>Logos vectoriales</h3></div></article>
-          <article class="cf-card"><figure class="media" data-label="Proyecto 6"></figure><div class="cf-card__info"><span>Infografía</span><h3>Planes de internet</h3></div></article>
-          <article class="cf-card"><figure class="media" data-label="Proyecto 7"></figure><div class="cf-card__info"><span>Manual</span><h3>Manual de marca</h3></div></article>
+          <article class="cf-card" data-brand="brasa"><figure class="media" data-label="" style="--img:url(assets/conceptos/brasa.webp)"></figure><div class="cf-card__info"><em class="cf-card__open">Ver caso completo →</em><span>Póster publicitario</span><h3>BRASA Burgers</h3></div></article>
+          <article class="cf-card" data-brand="ceniza"><figure class="media" data-label="" style="--img:url(assets/conceptos/ceniza.webp)"></figure><div class="cf-card__info"><em class="cf-card__open">Ver caso completo →</em><span>Identidad visual</span><h3>CENIZA café</h3></div></article>
+          <article class="cf-card" data-brand="noir"><figure class="media" data-label="" style="--img:url(assets/conceptos/noir.webp)"></figure><div class="cf-card__info"><em class="cf-card__open">Ver caso completo →</em><span>Publicidad</span><h3>Noir Élixir</h3></div></article>
+          <article class="cf-card" data-brand="volta"><figure class="media" data-label="" style="--img:url(assets/conceptos/volta.webp)"></figure><div class="cf-card__info"><em class="cf-card__open">Ver caso completo →</em><span>Packaging</span><h3>VOLTA Energy</h3></div></article>
+          <article class="cf-card" data-brand="nomade"><figure class="media" data-label="" style="--img:url(assets/conceptos/nomade.webp)"></figure><div class="cf-card__info"><em class="cf-card__open">Ver caso completo →</em><span>Campaña de moda</span><h3>NÓMADE</h3></div></article>
+          <article class="cf-card" data-brand="brasa"><figure class="media" data-label="" style="--img:url(assets/conceptos/brasa-redes.webp)"></figure><div class="cf-card__info"><em class="cf-card__open">Ver caso completo →</em><span>Redes sociales</span><h3>BRASA · Instagram</h3></div></article>
+          <article class="cf-card" data-brand="alma"><figure class="media" data-label="" style="--img:url(assets/conceptos/alma-andina.webp)"></figure><div class="cf-card__info"><em class="cf-card__open">Ver caso completo →</em><span>Logotipo</span><h3>Alma Andina</h3></div></article>
+          <article class="cf-card" data-brand="ceniza"><figure class="media" data-label="" style="--img:url(assets/conceptos/ceniza-spot.webp)"></figure><div class="cf-card__info"><em class="cf-card__open">Ver caso completo →</em><span>Comercial</span><h3>CENIZA · Spot 30s</h3></div></article>
         </div>
         <div class="coverflow__floor"></div>
       </div>
@@ -174,12 +254,12 @@
       <div class="strips">
         <div class="strip" data-speed="1">
           <div class="strip__track">
-            <figure class="media" data-label="Pieza"></figure><figure class="media" data-label="Pieza"></figure><figure class="media" data-label="Pieza"></figure><figure class="media" data-label="Pieza"></figure><figure class="media" data-label="Pieza"></figure><figure class="media" data-label="Pieza"></figure>
+            <figure class="media" data-label="" style="--img:url(assets/conceptos/noir.webp)"></figure><figure class="media" data-label="" style="--img:url(assets/conceptos/brasa.webp)"></figure><figure class="media" data-label="" style="--img:url(assets/conceptos/alma-andina.webp)"></figure><figure class="media" data-label="" style="--img:url(assets/conceptos/nomade.webp)"></figure><figure class="media" data-label="" style="--img:url(assets/conceptos/volta.webp)"></figure><figure class="media" data-label="" style="--img:url(assets/conceptos/ceniza.webp)"></figure><figure class="media" data-label="" style="--img:url(assets/conceptos/brasa-redes.webp)"></figure><figure class="media" data-label="" style="--img:url(assets/conceptos/ceniza-spot.webp)"></figure>
           </div>
         </div>
         <div class="strip strip--text" data-speed="-1">
           <div class="strip__track">
-            <span>Branding <i>✦</i> Logotipos <i>✦</i> Flyers <i>✦</i> Redes sociales <i>✦</i> Fibra óptica FTTH <i>✦</i> MikroTik <i>✦</i></span>
+            <span>Branding <i>✦</i> Logotipos <i>✦</i> Flyers <i>✦</i> Redes sociales <i>✦</i> Reels con IA <i>✦</i> Motion graphics <i>✦</i> Fotografía de producto <i>✦</i> Dirección de arte <i>✦</i></span>
           </div>
         </div>
       </div>
@@ -190,8 +270,8 @@
       <div class="spot__frame">
         <div class="spot__bar">
           <span class="spot__brand"><b>DM</b> Proyectos</span>
-          <div class="spot__pills"><span class="is-on">Destacados</span><span>Todos</span><span>Sobre mí</span></div>
-          <span class="spot__counter"><b>01</b> / 05</span>
+          <div class="spot__pills"><span class="is-on">Destacados</span><span>Conceptos</span><span>Branding</span></div>
+          <span class="spot__counter"><b>01</b> / 08</span>
         </div>
 
         <div class="spot__left">
@@ -201,7 +281,7 @@
           </div>
           <h2 class="spot__title"><span class="spot__swap">Nombre del<br />proyecto</span></h2>
           <p class="spot__desc"><span class="spot__swap">Descripción</span></p>
-          <a href="#" class="spot__cta">Ver caso <span>→</span></a>
+          <a href="#contact" class="spot__cta">Quiero algo así <span>→</span></a>
         </div>
 
         <div class="spot__stage"><div class="spot__ring"></div></div>
@@ -213,44 +293,112 @@
           <div class="spot__chips"></div>
         </div>
 
-        <div class="spot__social"><a href="https://www.linkedin.com/in/diego-moyano-77a6211b2" target="_blank" rel="noopener">in</a><a href="#">IG</a><a href="#">Bē</a></div>
+        <div class="spot__social"><a href="https://www.linkedin.com/in/diego-moyano-77a6211b2" target="_blank" rel="noopener">in</a><a href="https://www.facebook.com/profile.php?id=61597652931018" target="_blank" rel="noopener">fb</a><a href="https://wa.me/5491137802845" target="_blank" rel="noopener">wa</a></div>
         <p class="spot__caption"><span class="spot__swap">Frase</span></p>
         <button class="spot__next" aria-label="Ver siguiente proyecto"><figure class="media"></figure><span>Siguiente</span></button>
         <div class="spot__progress"><i></i></div>
       </div>
     </section>
 
-    <!-- ============ 5. SERVICIOS: interfaz tipo plataforma de streaming ============ -->
-    <section class="svc-sec">
-        <div class="svc" id="services">
-          <header class="svc__top">
-            <span class="svc__search">Buscar <i>⌕</i></span>
-            <span class="svc__brand">DM <b>Servicios</b></span>
-            <span class="svc__user"><i></i>Diego Moyano</span>
-          </header>
-          <nav class="svc__side" aria-label="Menú de servicios">
-            <a href="#" class="is-on" data-close>Todos</a>
-            <a href="#">Proceso</a>
-            <a href="#">Precios</a>
-            <a href="#">Preguntas</a>
-            <a href="#contact">Contacto</a>
-          </nav>
-          <div class="svc__grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <div class="svc__body">
-            <ul class="svc__strips"></ul>
-            <p class="svc__hint">Pasa el ratón y haz clic en un servicio</p>
+    <!-- ============ 5. CÓMO TRABAJO ============ -->
+    <section class="proc" id="proceso">
+      <div class="proc__head">
+        <p class="proc__eyebrow"><i class="dot"></i>Cómo trabajo</p>
+        <h2>De la idea <b>a la marca</b></h2>
+      </div>
+      <div class="proc__wrap">
+        <ol class="proc__steps">
+          <span class="proc__line" aria-hidden="true"><i></i></span>
+          <li class="proc__step">
+            <span class="proc__num">01</span>
+            <span class="proc__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span>
+            <h3>Investigo</h3>
+            <p>Entiendo la marca, su público y qué tiene que lograr cada pieza antes de diseñar.</p>
+          </li>
+          <li class="proc__step">
+            <span class="proc__num">02</span>
+            <span class="proc__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg></span>
+            <h3>Ideo</h3>
+            <p>Referencias, bocetos y un concepto claro. Primero la idea, después las herramientas.</p>
+          </li>
+          <li class="proc__step">
+            <span class="proc__num">03</span>
+            <span class="proc__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 20 4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z"/><path d="m14 7 3 3"/></svg></span>
+            <h3>Diseño</h3>
+            <p>Identidad, piezas y variantes. Uso IA cuando suma velocidad, no para reemplazar criterio.</p>
+          </li>
+          <li class="proc__step">
+            <span class="proc__num">04</span>
+            <span class="proc__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 3 10 14"/><path d="m21 3-7 18-4-7-7-4 18-7Z"/></svg></span>
+            <h3>Entrego</h3>
+            <p>Archivos listos para imprimir, publicar y usar, con los ajustes que hagan falta.</p>
+          </li>
+        </ol>
+        <aside class="proc__quote">
+          <span class="proc__mark" aria-hidden="true">“</span>
+          <div class="proc__left"><p>“El buen diseño no solo se ve bien: <b>funciona.</b>”</p><span class="proc__sign">— Diego Moyano</span></div>
+          <a href="#contact" class="proc__cta">Trabajemos juntos <span>→</span></a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ 6. TRAYECTORIA ============ -->
+    <section class="career" id="trayectoria">
+      <header class="career__head">
+        <p class="reel__eyebrow"><i class="dot"></i>Trayectoria</p>
+        <h2 class="career__title">Del oficio <b>al estudio</b></h2>
+        <a href="assets/cv-diego-moyano.pdf" download="CV Diego Moyano.pdf" target="_blank" rel="noopener" class="cvbtn cvbtn--big">Descargar CV en PDF <span>↓</span></a>
+      </header>
+
+      <ol class="career__list">
+        <li class="career__item">
+          <span class="career__when">2026 — hoy</span>
+          <div>
+            <h3>Fundador y director creativo · <b>TOMA1 Estudio IA</b></h3>
+            <p>Estudio creativo propio. Dirijo cada pieza de punta a punta: idea, guion, dirección de arte, diseño y edición final.</p>
+            <ul><li>Reels y comerciales con IA para Remises LEO, Avalian, Puma Seguridad y MasterPesca</li><li>Flyers, historias y catálogos para redes sociales</li><li>Identidad de marca del estudio: logo, paleta y sistema visual</li></ul>
           </div>
-          <!-- portada + galería del servicio (se rellena con JS) -->
-          <div class="svc__detail" data-lenis-prevent hidden></div>
-        </div>
+        </li>
+        <li class="career__item">
+          <span class="career__when">2024 — hoy</span>
+          <div>
+            <h3>Diseñador gráfico <b>freelance</b></h3>
+            <p>Logotipos vectoriales, flyers y piezas publicitarias para emprendimientos y comercios locales.</p>
+            <ul><li>Logotipo Subliboom (lettering y versiones claro/oscuro)</li><li>Logo vectorizado para Salud &amp; Bienestar María Inés</li><li>Diseño de identidad y piezas para mi propia empresa</li></ul>
+          </div>
+        </li>
+        <li class="career__item">
+          <span class="career__when">2021 — 2026</span>
+          <div>
+            <h3>Técnico en <b>telecomunicaciones</b></h3>
+            <p>Instalación y soporte de fibra óptica FTTH y HFC para Movistar (SurTecma y Gasto), Telecentro (Osiris Group) e IPLAN (Mobisond). De esos años me quedaron el trato directo con clientes, el trabajo en equipo y la capacitación de técnicos nuevos: lo que hoy aplico en cada proyecto.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="career__certs">
+        <h3 class="career__sub">Formación y certificaciones</h3>
+        <ul>
+          <li><b>Diseño Gráfico Avanzado</b><span>Claseflix · 2024</span><small>Photoshop, Illustrator, logotipos y manual de identidad</small></li>
+          <li><b>Adobe Photoshop</b><span>Claseflix · 2024</span><small>Capas, recorte, publicidad, vectores y pinceles</small></li>
+          <li><b>Diseño UX: Experiencia de usuario</b><span>Gobierno de la Ciudad de Buenos Aires · 2023</span></li>
+          <li><b>HTML y CSS</b><span>TodoCode · 2023</span></li>
+          <li><b>Programación en JavaScript</b><span>Gobierno de la Ciudad de Buenos Aires · 2023</span></li>
+          <li><b>Programación en PHP</b><span>Gobierno de la Ciudad de Buenos Aires · 2023</span></li>
+          <li><b>Bases de datos con MySQL</b><span>TodoCode · 2023</span></li>
+        </ul>
+        <h3 class="career__sub">Herramientas</h3>
+        <p class="career__tools"><span>Photoshop</span><span>Illustrator</span><span>Canva</span><span>Edición de video</span><span>IA generativa</span><span>Gemini</span><span>Google Flow</span><span>Buzzy</span><span>Claude</span><span>HTML · CSS · JS</span><span>WordPress</span></p>
+      </div>
     </section>
 
     <!-- CONTACT -->
     <section class="contact" id="contact">
       <p class="section-label">( ¿Hablamos? )</p>
-      <a href="mailto:hola@tudominio.com" class="contact__big magnetic">hola@tudominio.com</a>
+      <a href="https://wa.me/5491137802845" class="contact__big magnetic" target="_blank" rel="noopener">11 3780-2845</a>
+      <p class="contact__note">Escribime por WhatsApp o a <a href="mailto:diegomoyanollgc@gmail.com">diegomoyanollgc@gmail.com</a></p>
       <div class="contact__links">
-        <a href="#">Instagram</a><a href="https://www.linkedin.com/in/diego-moyano-77a6211b2" target="_blank" rel="noopener">LinkedIn</a><a href="#">Facebook</a><a href="#">WhatsApp</a>
+        <a href="https://wa.me/5491137802845" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.linkedin.com/in/diego-moyano-77a6211b2" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/profile.php?id=61597652931018" target="_blank" rel="noopener">Facebook TOMA1</a><a href="https://toma1estudio.netlify.app/" target="_blank" rel="noopener">Web TOMA1</a><a href="assets/cv-diego-moyano.pdf" download="CV Diego Moyano.pdf" target="_blank" rel="noopener">Descargar CV</a>
       </div>
     </section>
   </main>
@@ -261,18 +409,20 @@
     <div class="intro__space"></div>
     <!-- Pon tu foto recortada (PNG sin fondo, de cuerpo) en assets/intro.png -->
     <div class="intro__person">
-      <img src="assets/intro.png" alt="Tu foto"
-           onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'intro__ph',innerHTML:'Tu foto aquí<br><small>assets/intro.png · PNG sin fondo</small>'}))" />
+      <picture>
+        <source media="(max-width: 900px)" srcset="assets/foto.webp?v=7" />
+        <img src="assets/intro.webp?v=4" alt="Diego Moyano a contraluz" />
+      </picture>
     </div>
     <div class="intro__space intro__space--front"></div>
     <div class="intro__text">
       <p class="intro__eyebrow"><i class="dot"></i>02 — Sobre mí</p>
       <h2>Diego <b>Moyano</b></h2>
-      <p class="intro__bio">Técnico en telecomunicaciones, fundador de ZonaFiber y diseñador gráfico certificado en Photoshop e Illustrator. Guernica, Buenos Aires.</p>
+      <p class="intro__bio">Diseñador gráfico y director creativo de TOMA1 Estudio IA. Certificado en Diseño Gráfico Avanzado, Photoshop y Diseño UX. Guernica, Buenos Aires.</p>
       <div class="intro__stats">
-        <div><strong>7</strong><small>Años en telecom</small></div>
-        <div><strong>4</strong><small>Empresas</small></div>
-        <div><strong>8</strong><small>Certificaciones</small></div>
+        <div><strong>6+</strong><small>Marcas cliente</small></div>
+        <div><strong>14+</strong><small>Reels</small></div>
+        <div><strong>7</strong><small>Certificaciones</small></div>
       </div>
     </div>
     <button class="intro__close" aria-label="Cerrar">✕</button>
@@ -284,6 +434,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="main.js"></script>
+  <script src="main.js?v=48"></script>
 </body>
 </html>
