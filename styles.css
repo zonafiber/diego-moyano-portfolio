@@ -1272,3 +1272,17 @@ body { overflow-x: clip; }
 }
 @media (max-width: 900px) { .nav__pill { display: none; } }
 .mnav a.is-active { color: var(--accent); }
+
+/* Celular en "modo escritorio" (pantalla angosta y alta): la portada mantiene proporción de compu */
+@media (min-width: 901px) and (max-aspect-ratio: 4/5) {
+  .hero--folio { min-height: 0; height: 80vw; padding-top: calc(var(--navh, 90px) + 9vw); }
+  .hero--folio .hero__glow { top: 8vw; }
+  .hero__aside { top: calc(var(--navh, 90px) + 13vw); }
+}
+@media (min-width: 901px) and (max-width: 1180px) {
+  .hero--folio .hero__content { max-width: 31vw; }
+  .hero--folio .hero__desc { font-size: .85rem; max-width: 29vw; }
+  .hero--folio .pill, .hero--folio .play { font-size: .92rem; white-space: nowrap; }
+  .hero--folio .pill { gap: .9rem; }
+  .hero--folio .hero__actions { gap: .9rem; flex-wrap: wrap; }
+}
