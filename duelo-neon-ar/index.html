@@ -6,40 +6,53 @@
 <meta name="theme-color" content="#14170f">
 <title>Fuego Cruzado AR</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Barlow+Condensed:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Barlow+Condensed:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#14170f;--ink:#ece6d3;--olive:#4b5a26;--olive2:#6b7d34;--sand:#c8b27a;--orange:#ff8a1f;--red:#e0372c;--green:#8fc23f;--dim:#9a9a82}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:500 18px/1.35 "Barlow Condensed",system-ui,sans-serif;overflow:hidden;touch-action:manipulation}
-h1,h2,.st{font-family:"Saira Stencil One","Barlow Condensed",sans-serif;font-weight:400}
+h1,h2,.st{font-family:Oswald,"Barlow Condensed",sans-serif;font-weight:700}
 button{font:800 19px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:1.5px;border:0;border-radius:4px;min-height:54px;padding:0 22px;cursor:pointer;color:#16180f;background:var(--sand);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
 button.olive{background:var(--olive2);color:#fff}
 button.alt{background:#262a1c;color:var(--ink)}
 button:disabled{opacity:.45}
-input{font:400 26px "Saira Stencil One",sans-serif;width:100%;min-height:54px;border-radius:4px;border:2px solid #3d4428;background:#1d2116;color:var(--ink);padding:0 12px;text-align:center;letter-spacing:8px}
+input{font:600 26px Oswald,sans-serif;width:100%;min-height:54px;border-radius:4px;border:2px solid #3d4428;background:#1d2116;color:var(--ink);padding:0 12px;text-align:center;letter-spacing:8px}
 input:focus{outline:2px solid var(--sand);border-color:transparent}
 .screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:max(24px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom))}
 .screen.on{display:flex}
 
 /* menú */
-#menu{background:
-  radial-gradient(40% 25% at 15% 20%,#2c3418 0 60%,transparent 61%),
-  radial-gradient(35% 22% at 85% 35%,#232a13 0 60%,transparent 61%),
-  radial-gradient(45% 20% at 30% 80%,#2a2f1a 0 60%,transparent 61%),
-  radial-gradient(30% 18% at 80% 88%,#1b2010 0 60%,transparent 61%),
-  linear-gradient(180deg,#191d12,#101209)}
-#menu h1{font-size:clamp(44px,14vw,70px);line-height:.92;margin:0;text-align:center;color:var(--ink);text-shadow:0 3px 0 #000}
-#menu h1 span{display:block;color:var(--orange);font-size:.42em;letter-spacing:6px;margin-top:8px}
-.rifle{width:min(88vw,380px);height:auto;margin:2px 0;filter:drop-shadow(0 8px 10px #000a)}
-.card{width:100%;max-width:380px;display:grid;gap:12px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#menu{background:#07080a;justify-content:flex-end;align-items:center;gap:0}
+.bgfx{position:absolute;inset:0;overflow:hidden}
+.glow{position:absolute;inset:0;background:radial-gradient(70% 42% at 72% 58%,#c2521a99 0%,#6a240c66 38%,transparent 72%),linear-gradient(180deg,#0a0b0d 0%,#171210 55%,#090706 100%)}
+.smoke{position:absolute;width:170vmax;height:55vmax;left:-35vmax;border-radius:50%;background:radial-gradient(closest-side,#4a403a99,transparent);filter:blur(28px);animation:drift 45s ease-in-out infinite alternate}
+.s1{top:38%;opacity:.55}.s2{top:58%;opacity:.4;animation-duration:65s;animation-direction:alternate-reverse}.s3{top:8%;opacity:.3;animation-duration:85s}
+@keyframes drift{from{transform:translateX(-12%)}to{transform:translateX(12%)}}
+.soldier{position:absolute;right:-24%;bottom:6%;height:70%;opacity:.9;max-height:640px;filter:drop-shadow(0 0 26px #e06a2266)}
+#embers{position:absolute;inset:0;width:100%;height:100%}
+.vig{position:absolute;inset:0;background:radial-gradient(120% 85% at 50% 45%,transparent 45%,#000d 100%),linear-gradient(0deg,#000f 0%,#000a 30%,transparent 60%)}
+.mcontent{position:relative;display:grid;gap:12px;width:100%;max-width:460px}
+.brand small{font:700 13px "Barlow Condensed",sans-serif;letter-spacing:4px;color:#e0a66a}
+#menu h1{font:700 clamp(54px,17vw,88px)/.86 Oswald,sans-serif;margin:8px 0 0;letter-spacing:1px;color:#f3efe6;text-shadow:0 6px 24px #000}
+.rule{width:72px;height:3px;background:var(--red);margin-top:14px}
+.mlist{display:grid;gap:8px;margin-top:6px}
+.mi{all:unset;box-sizing:border-box;display:grid;gap:1px;padding:12px 16px;background:linear-gradient(90deg,#000b,#0005);border-left:3px solid #ffffff35;cursor:pointer;color:var(--ink);min-height:62px;align-content:center}
+.mi b,.mi span{display:block}
+.mi b{font:600 22px Oswald,sans-serif;letter-spacing:1.5px;font-weight:600}
+.mi span{font:500 15px "Barlow Condensed",sans-serif;color:#aaa59b}
+.mi:active,.mi:focus-visible,button.mi:hover{border-left-color:var(--red);background:linear-gradient(90deg,#e0372c40,#0005)}
+.mi.join{display:grid;grid-template-columns:minmax(0,1fr) 96px 86px;align-items:center;gap:8px;cursor:default}
+.mi.join input{font:600 22px Oswald,sans-serif;letter-spacing:5px;min-height:46px;padding:0 4px;background:#000a;border:1px solid #ffffff35;border-radius:2px}
+#btnJoin{min-height:46px;padding:0;font:600 16px Oswald,sans-serif;background:var(--red);color:#fff;clip-path:none;border-radius:2px}
+#menu .hint{text-align:left;font-size:14px;color:#8f8a80;max-width:none}
+#status{min-height:22px;color:var(--green);font-weight:700}
+#status.err{color:#ff6a5e}
 .hint{color:var(--dim);font-size:16px;text-align:center;max-width:380px;margin:0}
-#status{min-height:22px;color:var(--green);text-align:center;font-weight:700}
-#status.err{color:var(--red)}
+@media(prefers-reduced-motion:reduce){.smoke{animation:none}}
 
 /* sala */
-#lobby{background:linear-gradient(180deg,#191d12,#101209)}
-#code{font-size:72px;letter-spacing:12px;color:var(--sand)}
+#lobby{background:radial-gradient(70% 45% at 50% 60%,#5a200c66,transparent 70%),#07080a}
+#code{font:700 76px Oswald,sans-serif;letter-spacing:12px;color:#f3efe6}
 .spin{width:46px;height:46px;border-radius:50%;border:4px solid #c8b27a33;border-top-color:var(--sand);animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 
@@ -54,7 +67,7 @@ input:focus{outline:2px solid var(--sand);border-color:transparent}
 #meFill{background:var(--green)}
 #foeFill{background:var(--red)}
 #mid{display:flex;justify-content:center;gap:10px;align-items:center}
-#score{font:400 24px "Saira Stencil One",sans-serif;text-shadow:0 2px 4px #000}
+#score{font:600 24px Oswald,sans-serif;text-shadow:0 2px 4px #000}
 #info{font:700 13px "Barlow Condensed",sans-serif;letter-spacing:.5px;padding:2px 8px;background:#000a;color:var(--dim);border-left:3px solid var(--sand)}
 #info b{color:var(--green);font-weight:700}#info i{font-style:normal;color:var(--red)}
 /* cruz de cadera */
@@ -75,7 +88,7 @@ input:focus{outline:2px solid var(--sand);border-color:transparent}
 #game.ads #scope{opacity:1}
 #game.ads #cross{opacity:0}
 #game.ads #cam{transform:scale(2)}
-#hud,#ctrl,#quit,#toast,#dmg,#hitm,#lockTxt,#over{z-index:5}
+#hud,#ctrl,#quit,#toast,#dmg,#hitm,#lockTxt,#over,#banner,#flash,#low{z-index:5}
 #cam{transition:transform .18s ease-out}
 #game.ads #gun{transform:translate(-18%,70%) scale(1.3);opacity:0}
 #hitm{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;pointer-events:none;opacity:0}
@@ -96,13 +109,20 @@ input:focus{outline:2px solid var(--sand);border-color:transparent}
 #ads svg{width:30px;height:30px;margin-top:-4px}
 #game.ads #ads{background:var(--sand);color:#16180f}
 #ammoBox{display:grid;gap:6px;justify-items:start;text-shadow:0 2px 4px #000}
-#ammo{font:400 44px/1 "Saira Stencil One",sans-serif}
+#ammo{font:600 44px/1 Oswald,sans-serif}
 #ammo small{font-size:20px;color:var(--dim)}
 #ammo.low{color:var(--red)}
 #reload{min-height:44px;font-size:16px;background:#000a;color:var(--ink);border:1px solid #ffffff40}
-#flash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,transparent 35%,#b0000099 75%,#600000ee 100%);opacity:0;transition:opacity .5s}
-#flash.on{opacity:1;transition:none}
-#toast{position:absolute;left:50%;top:24%;transform:translateX(-50%);width:92vw;text-align:center;line-height:1.05;font:400 clamp(24px,8vw,40px) "Saira Stencil One",sans-serif;pointer-events:none;opacity:0;transition:opacity .3s;text-shadow:0 3px 6px #000}
+#flash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,#ff000030 15%,#b00000b0 60%,#5a0000f5 100%);opacity:0}
+#low{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,transparent 38%,#8a0000 100%);opacity:0;transition:opacity .4s}
+#low.crit{animation:beat 1s ease-in-out infinite}
+@keyframes beat{0%,100%{filter:brightness(1)}45%{filter:brightness(1.8)}}
+#game.shake{animation:shake .28s}
+@keyframes shake{20%{transform:translate(7px,-5px)}40%{transform:translate(-6px,4px)}60%{transform:translate(5px,3px)}80%{transform:translate(-3px,-2px)}}
+#banner{position:absolute;left:50%;top:calc(50% + 92px);transform:translateX(-50%);font:600 17px Oswald,sans-serif;letter-spacing:3px;color:#fff;background:#d0281ee0;padding:3px 14px;opacity:0;pointer-events:none;white-space:nowrap}
+#banner.on{opacity:1}
+#banner.kill{background:#fff;color:#b0140c;font-size:22px}
+#toast{position:absolute;left:50%;top:24%;transform:translateX(-50%);width:92vw;text-align:center;line-height:1.05;font:700 clamp(24px,8vw,40px) Oswald,sans-serif;pointer-events:none;opacity:0;transition:opacity .3s;text-shadow:0 3px 6px #000}
 #toast.on{opacity:1}
 #dmg{position:absolute;left:calc(50% + 34px);top:calc(50% - 46px);font:800 22px "Barlow Condensed",sans-serif;color:#fff;text-shadow:0 2px 3px #000;pointer-events:none;opacity:0}
 #dmg.on{animation:up .5s ease-out}
@@ -118,32 +138,38 @@ input:focus{outline:2px solid var(--sand);border-color:transparent}
 
 <!-- MENÚ -->
 <section id="menu" class="screen on">
-  <h1>FUEGO<br>CRUZADO<span>AR · DUELO TÁCTICO</span></h1>
-  <svg class="rifle" viewBox="0 0 400 130" aria-hidden="true">
-    <g fill="#23261b" stroke="#0b0c08" stroke-width="2">
-      <rect x="4" y="50" width="70" height="7" rx="2"/>
-      <rect x="60" y="44" width="110" height="22" rx="3" fill="#4b5a26"/>
-      <rect x="168" y="38" width="120" height="30" rx="4"/>
-      <rect x="196" y="20" width="44" height="18" rx="3"/>
-      <circle cx="232" cy="29" r="5" fill="#e0372c" stroke="none"/>
-      <path d="M210 68 L240 68 L232 122 L204 116 Z" fill="#1a1c14"/>
-      <path d="M252 68 L272 68 L280 106 L262 108 Z" fill="#4b5a26"/>
-      <path d="M288 42 L370 46 L392 88 L370 96 L300 70 Z" fill="#4b5a26"/>
-    </g>
-    <g stroke="#0b0c08" stroke-width="2">
-      <line x1="72" y1="50" x2="72" y2="60"/><line x1="90" y1="50" x2="90" y2="60"/><line x1="108" y1="50" x2="108" y2="60"/><line x1="126" y1="50" x2="126" y2="60"/><line x1="144" y1="50" x2="144" y2="60"/>
-    </g>
-  </svg>
-  <div class="card">
-    <button id="btnHost">Crear partida</button>
-    <div class="row">
-      <input id="joinCode" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="Código de partida">
-      <button id="btnJoin" class="olive">Unirse</button>
-    </div>
-    <button id="btnSolo" class="alt">Entrenamiento (solo)</button>
-    <p id="status" role="status"></p>
+  <div class="bgfx" aria-hidden="true">
+    <div class="glow"></div>
+    <div class="smoke s3"></div>
+    <svg class="soldier" viewBox="0 0 300 520">
+      <g fill="#040404" stroke="#d2692a" stroke-opacity=".45" stroke-width="1.6">
+        <path d="M112 50 C110 20 186 16 190 46 L194 62 L108 64 Z"/>
+        <path d="M124 60 H178 L174 92 C160 100 142 100 128 92 Z"/>
+        <path d="M90 100 C112 84 192 84 214 100 L226 262 L76 262 Z"/>
+        <rect x="104" y="104" width="96" height="124" rx="16"/>
+        <path d="M92 104 L58 214 L78 224 L112 126 Z"/>
+        <path d="M212 104 L242 200 L222 210 L194 126 Z"/>
+        <path d="M84 262 L76 400 L70 512 L120 512 L128 404 L148 286 L156 286 L174 404 L180 512 L230 512 L224 400 L218 262 Z"/>
+        <path d="M24 272 L252 176 L260 192 L32 290 Z"/>
+        <path d="M150 226 L164 220 L178 260 L163 266 Z"/>
+        <path d="M60 256 L74 250 L80 266 L66 272 Z"/>
+      </g>
+    </svg>
+    <div class="smoke s1"></div>
+    <div class="smoke s2"></div>
+    <canvas id="embers"></canvas>
+    <div class="vig"></div>
   </div>
-  <p class="hint">2 jugadores con Android. Mantén pulsado FUEGO para disparar en ráfaga. Apunta a la cabeza para más daño. Gana quien se lleve 3 rondas.</p>
+  <div class="mcontent">
+    <div class="brand"><small>OPERACIONES EN REALIDAD AUMENTADA</small><h1>FUEGO<br>CRUZADO</h1><div class="rule"></div></div>
+    <div class="mlist">
+      <button id="btnHost" class="mi"><b>CREAR PARTIDA</b><span>Duelo 1 contra 1 · recibirás un código</span></button>
+      <div class="mi join"><div><b>UNIRSE</b><span>Código del rival</span></div><input id="joinCode" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="Código de partida"><button id="btnJoin">ENTRAR</button></div>
+      <button id="btnSolo" class="mi"><b>ENTRENAMIENTO</b><span>Practica la puntería tú solo</span></button>
+    </div>
+    <p id="status" role="status"></p>
+    <p class="hint">Mantén FUEGO para ráfaga · MIRA para apuntar con zoom · disparos a la cabeza hacen más daño · gana quien se lleve 3 rondas.</p>
+  </div>
 </section>
 
 <!-- SALA DE ESPERA -->
@@ -159,7 +185,9 @@ input:focus{outline:2px solid var(--sand);border-color:transparent}
 <section id="game" class="screen">
   <video id="cam" playsinline muted autoplay></video>
   <canvas id="fx"></canvas>
+  <div id="low"></div>
   <div id="flash"></div>
+  <div id="banner"></div>
   <div id="hud">
     <div class="bar"><span>TÚ</span><div class="track"><div class="fill" id="meFill"></div></div><span id="meHp">100</span></div>
     <div class="bar"><span>ENEMIGO</span><div class="track"><div class="fill" id="foeFill"></div></div><span id="foeHp">100</span></div>
@@ -291,7 +319,7 @@ const ZOOM = 2;          // aumento de la mira telescópica        // ayuda de p
 
 const S = {mode:null, peer:null, conn:null, model:null, stream:null, host:null,
   hp:MAX_HP, foeHp:MAX_HP, me:0, foe:0, ammo:MAG, reloading:false,
-  alive:false, people:[], history:[], detErr:0, lock:null, lastShot:0, lastDetect:0, detecting:false, trigger:null, ads:false, spread:0};
+  alive:false, people:[], history:[], detErr:0, lock:null, lastShot:0, lastDetect:0, detecting:false, trigger:null, ads:false, spread:0, segFlash:0};
 
 /* ---------- pantallas ---------- */
 const show = id => document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
@@ -401,7 +429,95 @@ async function prepare(){
   await loadSounds();
   status('Cargando IA…');
   await loadModel();
+  loadSeg(); // la silueta carga en segundo plano
   status('');
+}
+
+/* ---------- silueta de la persona (MediaPipe, segmentación) ---------- */
+const SEG_LIB = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21';
+const SEG_MODEL = 'https://storage.googleapis.com/mediapipe-models/image_segmenter/deeplab_v3/float32/1/deeplab_v3.tflite';
+const PERSON = 15; // clase "persona" del modelo DeepLab
+const M = {seg:null, busy:false, data:null, w:0, h:0, rect:null, t:0, fail:0, cv:document.createElement('canvas'), crop:document.createElement('canvas')};
+M.ctx = M.cv.getContext('2d'); M.cctx = M.crop.getContext('2d');
+async function loadSeg(){
+  if(M.seg) return;
+  try{
+    const mp = await import(SEG_LIB + '/vision_bundle.mjs');
+    const files = await mp.FilesetResolver.forVisionTasks(SEG_LIB + '/wasm');
+    const make = delegate => mp.ImageSegmenter.createFromOptions(files, {baseOptions:{modelAssetPath:SEG_MODEL, delegate},
+      runningMode:'VIDEO', outputCategoryMask:true, outputConfidenceMasks:false});
+    try{ M.seg = await make('GPU'); }catch(e){ M.seg = await make('CPU'); }
+  }catch(e){ console.warn('Sin siluetas', e); }
+}
+function paintMask(){
+  if(M.cv.width !== M.w || M.cv.height !== M.h){ M.cv.width = M.w; M.cv.height = M.h; M.img = M.ctx.createImageData(M.w, M.h); }
+  const px = M.img.data, d = M.data;
+  for(let i=0, j=0; i<d.length; i++, j+=4){
+    if(d[i] === PERSON){ px[j]=255; px[j+1]=34; px[j+2]=24; px[j+3]=255; } else px[j+3]=0;
+  }
+  M.ctx.putImageData(M.img, 0, 0);
+}
+let segTs = 0;
+function segStep(){
+  if(!M.seg || M.busy || !S.mode) return;
+  const v = $('cam'); if(v.readyState < 2 || !v.videoWidth) return;
+  M.busy = true;
+  try{
+    // imagen reducida (320 px de ancho): basta para la silueta y va rápido en el móvil
+    let rect = [0, 0, v.videoWidth, v.videoHeight];
+    if(S.ads){
+      const cw = v.videoWidth/ZOOM, ch = v.videoHeight/ZOOM;
+      rect = [(v.videoWidth-cw)/2, (v.videoHeight-ch)/2, cw, ch];
+    }
+    const tw = 320, th = Math.round(320*rect[3]/rect[2]);
+    if(M.crop.width !== tw || M.crop.height !== th){ M.crop.width = tw; M.crop.height = th; }
+    M.cctx.drawImage(v, rect[0], rect[1], rect[2], rect[3], 0, 0, tw, th);
+    const src = M.crop;
+    segTs = Math.max(segTs + 1, performance.now());
+    M.seg.segmentForVideo(src, segTs, res => {
+      const m = res.categoryMask; if(!m) return;
+      M.w = m.width; M.h = m.height; M.data = new Uint8Array(m.getAsUint8Array()); M.rect = rect; M.t = performance.now();
+      paintMask();
+      if(m.close) m.close();
+    });
+    M.fail = 0;
+  }catch(e){ console.warn(e); if(++M.fail > 5) M.seg = null; }
+  M.busy = false;
+}
+function segLoop(){
+  segStep(); updateLock();
+  if(S.mode) setTimeout(segLoop, 100);
+}
+/* ¿Qué hay en este punto de la pantalla según la silueta? 1 persona, 0 nada, -1 sin datos */
+function maskAt(x, y){
+  if(!M.data || performance.now() - M.t > 600) return -1;
+  const v = $('cam'), vw = v.videoWidth, vh = v.videoHeight, W = innerWidth, H = innerHeight;
+  if(S.ads){ x = W/2 + (x-W/2)/ZOOM; y = H/2 + (y-H/2)/ZOOM; }
+  const k = Math.max(W/vw, H/vh), ox = (W - vw*k)/2, oy = (H - vh*k)/2;
+  const [rx, ry, rw, rh] = M.rect;
+  const mx = Math.floor(((x-ox)/k - rx)/rw*M.w), my = Math.floor(((y-oy)/k - ry)/rh*M.h);
+  if(mx < 0 || my < 0 || mx >= M.w || my >= M.h) return 0;
+  return M.data[my*M.w + mx] === PERSON ? 1 : 0;
+}
+function maskTarget(){
+  const cx = innerWidth/2, cy = innerHeight/2, R = AIM_R*.6, q = R*.7;
+  for(const [dx,dy] of [[0,0],[0,-R],[0,R],[R,0],[-R,0],[q,q],[-q,q],[q,-q],[-q,-q]]){
+    const x = cx+dx, y = cy+dy;
+    if(maskAt(x, y) !== 1) continue;
+    let top = y; while(top > 0 && maskAt(x, top-4) === 1) top -= 4;
+    let bot = y; while(bot < innerHeight && maskAt(x, bot+4) === 1) bot += 4;
+    const h = bot - top;
+    return {head: h > 40 && (y - top) < h*.2, mask:true};
+  }
+  return null;
+}
+function updateLock(){
+  if(!S.mode) return;
+  S.lock = targetAtCenter();
+  $('cross').classList.toggle('lock', !!S.lock);
+  $('scope').classList.toggle('lock', !!S.lock);
+  $('lockTxt').textContent = S.lock ? (S.lock.head ? 'CABEZA' : 'OBJETIVO') : '';
+  $('lockTxt').classList.toggle('on', !!S.lock);
 }
 
 /* Mapea un recuadro del vídeo a coordenadas de pantalla (object-fit: cover). */
@@ -414,6 +530,13 @@ function toScreen(b){
 }
 /* ¿Hay una persona tocando la zona de la mira? */
 function targetAtCenter(list = S.people){
+  const b = boxTarget(list);
+  if(list !== S.people) return b;
+  const m = maskTarget();
+  if(m && b) return {r:b.r, head:b.head || m.head};
+  return m || b;
+}
+function boxTarget(list){
   const cx = innerWidth/2, cy = innerHeight/2;
   let best = null;
   for(const p of list){
@@ -459,11 +582,7 @@ async function detectLoop(){
     }
     S.detecting = false;
     renderInfo();
-    S.lock = targetAtCenter();
-    $('cross').classList.toggle('lock', !!S.lock);
-    $('scope').classList.toggle('lock', !!S.lock);
-    $('lockTxt').textContent = S.lock ? (S.lock.head ? 'CABEZA' : 'OBJETIVO') : '';
-    $('lockTxt').classList.toggle('on', !!S.lock);
+    updateLock();
   }
   if(S.mode) setTimeout(detectLoop, 50);
 }
@@ -480,6 +599,16 @@ function muzzle(){
 function drawFx(){
   cx2.clearRect(0,0,innerWidth,innerHeight);
   const now = performance.now();
+  // silueta roja del rival
+  const segOk = M.data && now - M.t < 600;
+  if(segOk){
+    const r = toScreen(M.rect), hitNow = now - S.segFlash < 160;
+    cx2.save();
+    cx2.globalAlpha = hitNow ? .8 : (S.lock ? .5 : .3);
+    cx2.shadowColor = '#ff2a1a'; cx2.shadowBlur = hitNow ? 30 : 16;
+    cx2.drawImage(M.cv, r.x, r.y, r.w, r.h);
+    cx2.restore();
+  }
   // marcadores de objetivo sobre las personas detectadas
   cx2.lineWidth = 2; cx2.strokeStyle = '#e0372ccc'; cx2.fillStyle = '#e0372c';
   cx2.font = '700 13px "Barlow Condensed",sans-serif';
@@ -489,7 +618,7 @@ function drawFx(){
     for(const [x,y,dx,dy] of [[r.x,r.y,1,1],[r.x+r.w,r.y,-1,1],[r.x,r.y+r.h,1,-1],[r.x+r.w,r.y+r.h,-1,-1]]){
       cx2.moveTo(x+dx*c,y); cx2.lineTo(x,y); cx2.lineTo(x,y+dy*c);
     }
-    cx2.stroke();
+    if(!segOk) cx2.stroke();
     cx2.fillText('HOSTIL', r.x+4, r.y-6);
   }
   // fogonazo y trazadora
@@ -521,6 +650,16 @@ function toast(t, color='#ece6d3', ms=1000){
   const el = $('toast'); el.textContent = t; el.style.color = color;
   el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(()=>el.classList.remove('on'), ms);
 }
+let bnT;
+function banner(t, kill){
+  const b = $('banner'); b.textContent = t; b.classList.toggle('kill', !!kill); b.classList.add('on');
+  clearTimeout(bnT); bnT = setTimeout(() => b.classList.remove('on'), kill ? 1600 : 350);
+}
+function redFlash(strength){
+  const f = $('flash'); f.style.transition = 'none'; f.style.opacity = Math.min(1, strength);
+  requestAnimationFrame(() => requestAnimationFrame(() => { f.style.transition = 'opacity .8s'; f.style.opacity = 0; }));
+  const g = $('game'); g.classList.remove('shake'); void g.offsetWidth; g.classList.add('shake');
+}
 let hmT;
 function hitmarker(head, dmg){
   const h = $('hitm'); h.classList.toggle('head', head); h.classList.add('on');
@@ -543,6 +682,9 @@ function renderHud(){
   $('ammo').innerHTML = `${S.ammo}<small> / ${MAG}</small>`;
   $('ammo').classList.toggle('low', S.ammo <= 5);
   $('reload').textContent = S.reloading ? 'Recargando…' : 'Recargar';
+  const hp = Math.max(0, S.hp);
+  $('low').style.opacity = S.alive && hp < 60 ? ((60-hp)/60*.9).toFixed(2) : 0;
+  $('low').classList.toggle('crit', S.alive && hp <= 30);
 }
 
 /* ---------- disparo ---------- */
@@ -567,9 +709,12 @@ async function fire(first){
     const dmg = tgt.head ? HEAD_DMG : BODY_DMG;
     hits.push({t:now, head:tgt.head, rot:Math.random()});
     (tgt.head ? sfx.head : sfx.hit)();
-    buzz(tgt.head ? [60,30,110] : 70);
+    buzz(tgt.head ? [80,40,140] : 90);
     hitmarker(tgt.head, dmg);
+    S.segFlash = now;
     S.foeHp = Math.max(0, S.foeHp - dmg);
+    banner(S.foeHp <= 0 ? 'ABATIDO' : (tgt.head ? '¡A LA CABEZA!' : 'IMPACTO'), S.foeHp <= 0);
+    if(S.foeHp <= 0) buzz([120,60,120,60,300]);
     if(S.mode === 'solo'){
       if(S.foeHp <= 0) roundEnd(true);
     } else {
@@ -587,9 +732,10 @@ function reload(){
 }
 function takeHit(d, head){
   if(!S.alive) return;
-  S.hp -= d; buzz(head ? [90,40,120] : 90); sfx.hurt();
-  const f = $('flash'); f.classList.add('on'); setTimeout(()=>f.classList.remove('on'), 80);
-  if(head) toast('¡DISPARO A LA CABEZA!', 'var(--red)', 700);
+  S.hp -= d; sfx.hurt();
+  buzz(S.hp <= 0 ? [400,100,400] : head ? [250,80,250] : 160);
+  redFlash(S.hp <= 0 ? 1 : .55 + d/40);
+  if(head) toast('¡TE DIERON EN LA CABEZA!', 'var(--red)', 800);
   send({t:'hp', hp:S.hp});
   if(S.hp <= 0){ send({t:'dead'}); roundEnd(false); }
   renderHud();
@@ -709,11 +855,11 @@ function enterGame(mode='online'){
   if(S.mode) return;
   S.mode = mode; S.me = 0; S.foe = 0;
   show('game');
-  newRound(); renderInfo(); detectLoop(); drawFx();
+  newRound(); renderInfo(); detectLoop(); segLoop(); drawFx();
   if(mode === 'solo') toast('ENTRENAMIENTO: APUNTA A UNA PERSONA', 'var(--sand)', 2000);
 }
 function cleanup(){
-  S.mode = null; S.alive = false; S.people = []; S.history = []; triggerUp(); setAds(false);
+  S.mode = null; S.alive = false; S.people = []; S.history = []; M.data = null; triggerUp(); setAds(false);
   try{ S.conn && S.conn.close(); }catch(e){}
   try{ S.peer && S.peer.destroy(); }catch(e){}
   S.conn = null; S.peer = null;
@@ -742,8 +888,29 @@ addEventListener('keyup', e => { if(e.code === 'Space') triggerUp(); });
 addEventListener('keydown', e => { if(S.mode && e.key === 'z') setAds(!S.ads); });
 document.addEventListener('visibilitychange', () => { if(document.hidden) triggerUp(); });
 if(!navigator.mediaDevices || !window.isSecureContext) status('Abre el juego desde un enlace https para usar la cámara', true);
+/* brasas flotando en el menú */
+{
+  const c = $('embers'), x = c.getContext('2d'); let ps = [];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tick(){
+    if($('menu').classList.contains('on') && !still){
+      const W = c.clientWidth, H = c.clientHeight;
+      if(c.width !== W){ c.width = W; c.height = H; }
+      if(ps.length < 50) ps.push({x:Math.random()*W, y:H+10, v:.4+Math.random()*1.2, s:1+Math.random()*2.2, w:Math.random()*6, l:1});
+      x.clearRect(0,0,W,H);
+      for(const p of ps){
+        p.y -= p.v; p.x += Math.sin((p.y+p.w*50)/40)*.5; p.l -= .0035;
+        x.globalAlpha = Math.max(0, p.l); x.fillStyle = p.s > 2 ? '#ffb055' : '#ff6a1e';
+        x.beginPath(); x.arc(p.x, p.y, p.s, 0, 7); x.fill();
+      }
+      ps = ps.filter(p => p.l > 0 && p.y > -10);
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+}
 renderHud();
-window.__S = S; window.__SND = SND; // para pruebas
+window.__S = S; window.__SND = SND; window.__M = M; // para pruebas
 }
 </script>
 </body>
