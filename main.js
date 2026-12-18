@@ -883,7 +883,7 @@ function openCase(key) {
     ${b.clip ? `<figure class="case__piece case__video is-hero"><video src="assets/reales/${b.clip[0]}.mp4" poster="assets/reales/${b.clip[0]}.webp" controls playsinline autoplay muted loop></video><figcaption>02 · ${b.clip[1]}</figcaption></figure>` : ""}
     <div class="case__grid${b.even ? " case__grid--even" : b.real ? " case__grid--wall" : ""}">${b.pieces.map((p, k) => `<figure class="case__piece${k === 0 && !b.video ? " is-hero" : ""}"><img src="${src(p)}" alt="${b.name} — ${p[1]}" loading="lazy"><figcaption>${String(k + (b.video ? 2 : 1) + (b.clip ? 1 : 0)).padStart(2, "0")} · ${p[1]}</figcaption></figure>`).join("")}</div>
     ${b.live ? `<a class="case__live" href="${b.live[0]}" target="_blank" rel="noopener">${b.live[1]} <span>↗</span></a>` : ""}
-    <p class="case__note">${b.real ? "Trabajo real para cliente · Diego Moyano · TOMA1 Estudio IA" : "Concepto de marca desarrollado por Diego Moyano · TOMA1 Estudio IA"}</p>
+    <p class="case__note">${b.note ? b.note : b.real ? "Trabajo real para cliente · Diego Moyano · TOMA1 Estudio IA" : "Concepto de marca desarrollado por Diego Moyano · TOMA1 Estudio IA"}</p>
     <a href="#contact" class="case__cta">Quiero algo así →</a>`;
   caseEl.querySelector(".case__scroll").scrollTop = 0;
   caseEl.classList.add("is-open");
@@ -936,9 +936,27 @@ Object.assign(BRANDS, {
     palette: [["#0A0A0A", "Negro plancha"], ["#FFC21A", "Amarillo"], ["#C8955A", "Pan tostado"], ["#F5F1E8", "Crema"]],
     tags: ["Reel 22s", "Carta 3D", "Reel de la carta", "Web", "Flyers", "Historias"],
     live: ["wily-burger/", "Abrir la carta 3D en vivo"],
-    clip: ["wily-carta3d", "Reel de la carta 3D en acción"],
+    clip: ["wily-carta3d", "Reel de la carta 3D · tocá el parlante para escuchar el audio"],
     even: true,
     pieces: [["wily-carta", "Carta 3D · Desarmar la burger", "reales"], ["wily-historia-oklahoma", "Historia · Oklahoma", "reales"], ["wily-historia-american", "Historia · American", "reales"], ["wily-flyer-oklahoma", "Flyer · Oklahoma", "reales"], ["wily-flyer-american", "Flyer · American", "reales"]] },
+  "viral-toma1": { video: "viral-toma1", name: "TOMA1", sub: "Estudio IA", rubro: "Video viral · Publicidad para mi estudio",
+    desc: "Reel de 34 segundos para TOMA1 Estudio IA: le habla al dueño de un negocio que no tiene tiempo de filmar, editar ni pensar qué decir, y muestra cómo una foto del celular se convierte en un comercial.",
+    palette: [["#0B2A26", "Verde noche"], ["#2EE6C5", "Turquesa"], ["#FFFFFF", "Blanco"], ["#111111", "Negro"]],
+    tags: ["Reel 34s", "IA generativa", "Motion", "Subtítulos"],
+    note: "Video viral publicado en TikTok · Diego Moyano · TOMA1 Estudio IA",
+    pieces: [] },
+  "viral-rocky": { video: "viral-rocky", name: "Rocky", sub: "La historia real", rubro: "Video viral · Historia contada con IA",
+    desc: "Mini documental de casi 2 minutos sobre cómo Sylvester Stallone, con 106 dólares en el banco, rechazó 360.000 por su guion para poder protagonizar Rocky. Escenas generadas con IA, voz en off y datos animados.",
+    palette: [["#2A1E14", "Sepia"], ["#E0A44A", "Luz cálida"], ["#4A5A3A", "Campera"], ["#F2E6D0", "Crema"]],
+    tags: ["Reel 1:54", "IA generativa", "Storytelling", "Voz en off", "Datos animados"],
+    note: "Video viral publicado en TikTok · Diego Moyano · TOMA1 Estudio IA",
+    pieces: [] },
+  "viral-cr7": { video: "viral-cr7", name: "Cristiano", sub: "Ronaldo", rubro: "Video viral · Historia contada con IA",
+    desc: "Mini documental de casi 2 minutos sobre Cristiano Ronaldo: el chico al que le decían llorón, que dejó Madeira a los 12 años y casi pierde su carrera por un problema en el corazón. Escenas generadas con IA y cifras animadas.",
+    palette: [["#0E2A3A", "Azul noche"], ["#F4C542", "Dorado"], ["#2F8F4E", "Césped"], ["#FFFFFF", "Blanco"]],
+    tags: ["Reel 1:57", "IA generativa", "Storytelling", "Voz en off", "Datos animados"],
+    note: "Video viral publicado en TikTok · Diego Moyano · TOMA1 Estudio IA",
+    pieces: [] },
   masterpesca: { real: true, video: "masterpesca", name: "Máster", sub: "Pesca", rubro: "Plataforma de torneos de pesca · Reel de lanzamiento",
     desc: "Reel de 35 segundos para lanzar la plataforma: inscripción de equipos en un minuto, mapa de zonas, botón SOS y modo sin señal, contado con escenas de río al atardecer.",
     palette: [["#08203A", "Azul río"], ["#19D3C5", "Turquesa"], ["#F5A623", "Atardecer"], ["#FFFFFF", "Blanco"]],
