@@ -1177,6 +1177,7 @@ body { overflow-x: clip; }
 .case__video { text-align: center; }
 .case__video video { display: block; height: min(78vh, 760px); max-width: 100%; aspect-ratio: 9 / 16; margin: 0 auto; border-radius: 18px; background: #000; box-shadow: 0 30px 60px rgba(0,0,0,.55), 0 0 40px rgba(47,123,255,.2); }
 .case__video + .case__grid { margin-top: 2rem; }
+.case__video + .case__video { margin-top: 2.6rem; }
 
 @media (max-width: 1200px) and (min-width: 901px) { .real__grid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 900px) {
@@ -1217,6 +1218,19 @@ body { overflow-x: clip; }
 .case__grid--wall .case__piece:hover img { transform: translateY(-4px); }
 .case__grid--wall .case__piece figcaption { margin-top: .6rem; font-size: .72rem; }
 @media (max-width: 1100px) { .case__grid--wall { columns: 2; } }
+/* Grilla pareja: 3 piezas verticales 9:16 arriba y 2 flyers 4:5 abajo, todas alineadas */
+.case__grid--even { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.4rem; max-width: 1000px; margin-left: auto; margin-right: auto; }
+.case__grid--even .case__piece { grid-column: span 2; cursor: zoom-in; }
+.case__grid--even .case__piece:nth-child(n+4) { grid-column: span 3; }
+.case__grid--even .case__piece img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 14px; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.case__grid--even .case__piece:nth-child(n+4) img { aspect-ratio: 4 / 5; }
+.case__grid--even .case__piece:hover img { transform: translateY(-4px); }
+.case__grid--even .case__piece figcaption { margin-top: .6rem; font-size: .72rem; }
+@media (max-width: 700px) {
+  .case__grid--even { gap: .8rem; }
+  .case__grid--even .case__piece img { border-radius: 10px; }
+  .case__grid--even .case__piece figcaption { font-size: .58rem; margin-top: .4rem; }
+}
 @media (max-width: 900px) {
   .case__grid--wall { columns: 2; column-gap: .8rem; }
   .case__grid--wall .case__piece { margin-bottom: 1.1rem; }
