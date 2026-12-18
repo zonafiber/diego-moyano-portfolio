@@ -1,0 +1,950 @@
+{
+ "restaurant": {
+  "name": "Wily Burger",
+  "slug": "wily",
+  "phone": "5491131290110",
+  "phoneLabel": "11 3129-0110",
+  "address": "José Vasconcellos 79 (ex 425)",
+  "hours": "19:00 a 23:30",
+  "instagram": "wily.burgers",
+  "logo": "img/logo/logo.png",
+  "icon": "img/logo/icon.png"
+ },
+ "ingredients": {
+  "bottom": {
+   "label": "Pan de papa",
+   "img": "img/ing/bottom.webp",
+   "w": 1,
+   "t": 0.58
+  },
+  "top": {
+   "label": "Pan con sésamo",
+   "img": "img/ing/top.webp",
+   "w": 1,
+   "t": 1
+  },
+  "smash": {
+   "label": "Carne smash",
+   "img": "img/ing/smash.webp",
+   "w": 1.06,
+   "t": 0.3
+  },
+  "smashC": {
+   "label": "Carne smash + cheddar",
+   "img": "img/ing/smashC.webp",
+   "w": 1.06,
+   "t": 0.3
+  },
+  "smashO": {
+   "label": "Smash con cebolla",
+   "img": "img/ing/smashO.webp",
+   "w": 1.04,
+   "t": 0.36
+  },
+  "cheese": {
+   "label": "Cheddar",
+   "img": "img/ing/cheese.webp",
+   "w": 1.04,
+   "t": 0.22
+  },
+  "bacon": {
+   "label": "Panceta",
+   "img": "img/ing/bacon.webp",
+   "w": 1,
+   "t": 0.28
+  },
+  "egg": {
+   "label": "Huevo frito",
+   "img": "img/ing/egg.webp",
+   "w": 0.95,
+   "t": 0.34
+  },
+  "onionG": {
+   "label": "Cebolla",
+   "img": "img/ing/onionG.webp",
+   "w": 0.98,
+   "t": 0.3
+  },
+  "pickles": {
+   "label": "Pepinillos",
+   "img": "img/ing/pickles.webp",
+   "w": 0.9,
+   "t": 0.32
+  },
+  "tomato": {
+   "label": "Tomate",
+   "img": "img/ing/tomato.webp",
+   "w": 0.92,
+   "t": 0.34
+  },
+  "lettuce": {
+   "label": "Lechuga",
+   "img": "img/ing/lettuce.webp",
+   "w": 1.12,
+   "t": 0.26
+  },
+  "ham": {
+   "label": "Jamón",
+   "img": "img/ing/ham.webp",
+   "w": 0.9,
+   "t": 0.3
+  },
+  "morron": {
+   "label": "Morrón",
+   "img": "img/ing/morron.webp",
+   "w": 0.9,
+   "t": 0.3
+  },
+  "topPlain": {
+   "label": "Pan sin sésamo",
+   "img": "img/ing/topPlain.webp",
+   "w": 1,
+   "t": 1
+  },
+  "swBot": {
+   "label": "Pan de pizza",
+   "img": "img/ing/swBot.webp",
+   "w": 1.18,
+   "t": 0.3
+  },
+  "swMila": {
+   "label": "Milanesa de carne",
+   "img": "img/ing/swMila.webp",
+   "w": 1.14,
+   "t": 0.2
+  },
+  "swNapo": {
+   "label": "Muzza, salsa y orégano",
+   "img": "img/ing/swNapo.webp",
+   "w": 1.14,
+   "t": 0.2
+  },
+  "swTop": {
+   "label": "Pan de pizza",
+   "img": "img/ing/swTop.webp",
+   "w": 1.18,
+   "t": 0.36
+  }
+ },
+ "categories": [
+  {
+   "id": "burg",
+   "title": "Hamburguesas",
+   "sub": "Blend de roast beef y tapa de asado · todas smash",
+   "style": "burger",
+   "items": [
+    {
+     "id": "cheese",
+     "name": "Cheeseburger",
+     "desc": "Carne smash y cheddar. Salsa a elección y papas fritas.",
+     "layers": {
+      "base": [
+       "bottom"
+      ],
+      "patty": [
+       "smashC"
+      ],
+      "extra": [],
+      "top": [
+       "topPlain"
+      ]
+     },
+     "variants": [
+      {
+       "label": "Simple",
+       "price": 8500,
+       "mult": 1
+      },
+      {
+       "label": "Doble",
+       "price": 11000,
+       "mult": 2
+      },
+      {
+       "label": "Triple",
+       "price": 13000,
+       "mult": 3
+      }
+     ]
+    },
+    {
+     "id": "classic",
+     "name": "Classic Burger",
+     "desc": "Carne smash, lechuga y tomate. Salsa a elección y papas fritas.",
+     "layers": {
+      "base": [
+       "bottom"
+      ],
+      "patty": [
+       "smash"
+      ],
+      "extra": [
+       "tomato",
+       "lettuce"
+      ],
+      "top": [
+       "topPlain"
+      ]
+     },
+     "variants": [
+      {
+       "label": "Simple",
+       "price": 8500,
+       "mult": 1
+      },
+      {
+       "label": "Doble",
+       "price": 11000,
+       "mult": 2
+      },
+      {
+       "label": "Triple",
+       "price": 13000,
+       "mult": 3
+      }
+     ]
+    },
+    {
+     "id": "american",
+     "name": "American Burger",
+     "desc": "Carne smash, cheddar, panceta y huevo frito. Salsa a elección y papas fritas.",
+     "layers": {
+      "base": [
+       "bottom"
+      ],
+      "patty": [
+       "smashC"
+      ],
+      "extra": [
+       "bacon",
+       "egg"
+      ],
+      "top": [
+       "topPlain"
+      ]
+     },
+     "variants": [
+      {
+       "label": "Simple",
+       "price": 10500,
+       "mult": 1
+      },
+      {
+       "label": "Doble",
+       "price": 13000,
+       "mult": 2
+      },
+      {
+       "label": "Triple",
+       "price": 16000,
+       "mult": 3
+      }
+     ]
+    },
+    {
+     "id": "oklahoma",
+     "name": "Oklahoma Burger",
+     "desc": "Carne smash, cheddar y cebolla. Salsa a elección y papas fritas.",
+     "layers": {
+      "base": [
+       "bottom"
+      ],
+      "patty": [
+       "smashO",
+       "cheese"
+      ],
+      "extra": [],
+      "top": [
+       "topPlain"
+      ]
+     },
+     "variants": [
+      {
+       "label": "Simple",
+       "price": 9000,
+       "mult": 1
+      },
+      {
+       "label": "Doble",
+       "price": 12000,
+       "mult": 2
+      },
+      {
+       "label": "Triple",
+       "price": 15000,
+       "mult": 3
+      }
+     ]
+    },
+    {
+     "id": "brand",
+     "name": "Brand Burger",
+     "desc": "Carne smash, cheddar, panceta, cebolla, pepinillos, lechuga y tomate. Salsa a elección y papas fritas.",
+     "layers": {
+      "base": [
+       "bottom"
+      ],
+      "patty": [
+       "smashC"
+      ],
+      "extra": [
+       "bacon",
+       "onionG",
+       "pickles",
+       "tomato",
+       "lettuce"
+      ],
+      "top": [
+       "topPlain"
+      ]
+     },
+     "variants": [
+      {
+       "label": "Simple",
+       "price": 11000,
+       "mult": 1
+      },
+      {
+       "label": "Doble",
+       "price": 17000,
+       "mult": 2
+      },
+      {
+       "label": "Triple",
+       "price": 17000,
+       "mult": 3
+      }
+     ]
+    },
+    {
+     "id": "house",
+     "name": "House Burger",
+     "desc": "Carne smash, cheddar, panceta, cebolla y pepinillos. Salsa a elección y papas fritas.",
+     "layers": {
+      "base": [
+       "bottom"
+      ],
+      "patty": [
+       "smashC"
+      ],
+      "extra": [
+       "bacon",
+       "onionG",
+       "pickles"
+      ],
+      "top": [
+       "topPlain"
+      ]
+     },
+     "variants": [
+      {
+       "label": "Simple",
+       "price": 11000,
+       "mult": 1
+      },
+      {
+       "label": "Doble",
+       "price": 14000,
+       "mult": 2
+      },
+      {
+       "label": "Triple",
+       "price": 17000,
+       "mult": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sw",
+   "title": "Sándwiches",
+   "sub": "Especiales en pan de pizza",
+   "style": "burger",
+   "items": [
+    {
+     "id": "sw-mila",
+     "name": "Sándwich de Mila",
+     "desc": "Mila de carne en pan de pizza con fritas.",
+     "img": "img/item/sw-mila.webp",
+     "bg": "#3a1a0a",
+     "word": "SÁNDWICH",
+     "variants": [
+      {
+       "label": "",
+       "price": 13000,
+       "mult": 1
+      }
+     ],
+     "layers": {
+      "base": [
+       "swBot"
+      ],
+      "patty": [
+       "swMila"
+      ],
+      "extra": [],
+      "top": [
+       "swTop"
+      ]
+     }
+    },
+    {
+     "id": "sw-completo",
+     "name": "Sándwich de Mila completa",
+     "desc": "Mila de carne en pan de pizza con lechuga, tomate, jamón, queso y huevo.",
+     "img": "img/item/sw-completo.webp",
+     "bg": "#3a1a0a",
+     "word": "SÁNDWICH",
+     "variants": [
+      {
+       "label": "",
+       "price": 15000,
+       "mult": 1
+      }
+     ],
+     "layers": {
+      "base": [
+       "swBot"
+      ],
+      "patty": [
+       "swMila"
+      ],
+      "extra": [
+       "ham",
+       "cheese",
+       "egg",
+       "tomato",
+       "lettuce"
+      ],
+      "top": [
+       "swTop"
+      ]
+     }
+    },
+    {
+     "id": "sw-fuga",
+     "name": "Sándwich de Mila fugaza",
+     "desc": "Mila en pan de pizza con cebolla y muzzarella, con papas fritas.",
+     "img": "img/item/sw-fugaza.webp",
+     "bg": "#3a1a0a",
+     "word": "SÁNDWICH",
+     "variants": [
+      {
+       "label": "",
+       "price": 15000,
+       "mult": 1
+      }
+     ],
+     "layers": {
+      "base": [
+       "swBot"
+      ],
+      "patty": [
+       "swMila"
+      ],
+      "extra": [
+       "cheese",
+       "onionG"
+      ],
+      "top": [
+       "swTop"
+      ]
+     }
+    },
+    {
+     "id": "sw-napo",
+     "name": "Sándwich de Mila napo",
+     "desc": "Mila en pan de pizza con salsa de tomate, muzzarella y orégano, con papas fritas.",
+     "img": "img/item/sw-napo.webp",
+     "bg": "#3a1a0a",
+     "word": "SÁNDWICH",
+     "variants": [
+      {
+       "label": "",
+       "price": 15000,
+       "mult": 1
+      }
+     ],
+     "layers": {
+      "base": [
+       "swBot"
+      ],
+      "patty": [
+       "swNapo"
+      ],
+      "extra": [],
+      "top": [
+       "swTop"
+      ]
+     }
+    },
+    {
+     "id": "sw-american",
+     "name": "Sándwich de Mila american",
+     "desc": "Mila en pan de pizza con cheddar, panceta, huevo y verdeo, con papas fritas.",
+     "img": "img/item/sw-american.webp",
+     "bg": "#3a1a0a",
+     "word": "SÁNDWICH",
+     "variants": [
+      {
+       "label": "",
+       "price": 15000,
+       "mult": 1
+      }
+     ],
+     "layers": {
+      "base": [
+       "swBot"
+      ],
+      "patty": [
+       "swMila"
+      ],
+      "extra": [
+       "cheese",
+       "bacon",
+       "egg"
+      ],
+      "top": [
+       "swTop"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "mila",
+   "title": "Milanesas",
+   "sub": "Chica o grande, siempre con papas fritas",
+   "style": "plate",
+   "items": [
+    {
+     "id": "milanapo",
+     "name": "Mila Napolitana",
+     "desc": "Salsa de tomate, muzzarella y orégano, con papas fritas.",
+     "img": "img/item/milanapo.webp",
+     "bg": "#9a1e12",
+     "word": "NAPO",
+     "variants": [
+      {
+       "label": "Chica",
+       "price": 12000
+      },
+      {
+       "label": "Grande",
+       "price": 19500
+      }
+     ],
+     "ing": [
+      "Milanesa de ternera",
+      "Salsa de tomate",
+      "Muzzarella",
+      "Orégano",
+      "Papas fritas"
+     ]
+    },
+    {
+     "id": "milaamerican",
+     "name": "Mila American",
+     "desc": "Panceta, cheddar y huevo frito, con papas fritas.",
+     "img": "img/item/milaamerican.webp",
+     "bg": "#b06a00",
+     "word": "AMERICAN",
+     "variants": [
+      {
+       "label": "Chica",
+       "price": 13000
+      },
+      {
+       "label": "Grande",
+       "price": 21000
+      }
+     ],
+     "ing": [
+      "Milanesa de ternera",
+      "Cheddar",
+      "Panceta",
+      "Huevo frito",
+      "Papas fritas"
+     ]
+    },
+    {
+     "id": "milafuga",
+     "name": "Mila Fugazzeta",
+     "desc": "Muzzarella y cebolla, con papas fritas.",
+     "img": "img/item/milafuga.webp",
+     "bg": "#6b4a12",
+     "word": "FUGAZZETA",
+     "variants": [
+      {
+       "label": "Chica",
+       "price": 12000
+      },
+      {
+       "label": "Grande",
+       "price": 19500
+      }
+     ],
+     "ing": [
+      "Milanesa de ternera",
+      "Muzzarella",
+      "Cebolla",
+      "Papas fritas"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "piz",
+   "title": "Pizzas",
+   "sub": "Estilo al molde",
+   "style": "pizza",
+   "items": [
+    {
+     "id": "pz-muzza",
+     "name": "Pizza Mozzarella",
+     "desc": "Salsa de tomate casera y abundante mozzarella.",
+     "img": "img/item/pizza-1.webp",
+     "bg": "#8f1a12",
+     "word": "MUZZA",
+     "variants": [
+      {
+       "label": "",
+       "price": 15000
+      }
+     ],
+     "toppings": [],
+     "ing": [
+      "Masa al molde",
+      "Salsa de tomate",
+      "Mozzarella",
+      "Aceitunas"
+     ]
+    },
+    {
+     "id": "pz-napo",
+     "name": "Napolitana",
+     "desc": "Muzzarella, tomates en rodajas, ajo y perejil.",
+     "img": "img/item/pizza-2.webp",
+     "bg": "#b0321c",
+     "word": "NAPO",
+     "variants": [
+      {
+       "label": "",
+       "price": 17000
+      }
+     ],
+     "toppings": [
+      "tomato"
+     ],
+     "ing": [
+      "Masa al molde",
+      "Muzzarella",
+      "Tomate en rodajas",
+      "Ajo",
+      "Perejil"
+     ]
+    },
+    {
+     "id": "pz-jym",
+     "name": "Jamón y Morrón",
+     "desc": "Salsa de tomate, mozzarella, jamón cocido y morrones asados.",
+     "img": "img/item/pizza-1.webp",
+     "bg": "#5a0f2a",
+     "word": "JAMÓN",
+     "variants": [
+      {
+       "label": "",
+       "price": 19000
+      }
+     ],
+     "toppings": [
+      "ham",
+      "morron"
+     ],
+     "ing": [
+      "Masa al molde",
+      "Salsa de tomate",
+      "Mozzarella",
+      "Jamón cocido",
+      "Morrón asado"
+     ]
+    },
+    {
+     "id": "pz-fuga",
+     "name": "Fugazzeta Rellena",
+     "desc": "Cebolla, muzzarella, jamón y morrón.",
+     "img": "img/item/pizza-3.webp",
+     "bg": "#7a4208",
+     "word": "FUGAZZA",
+     "variants": [
+      {
+       "label": "",
+       "price": 22000
+      }
+     ],
+     "toppings": [
+      "ham",
+      "morron"
+     ],
+     "ing": [
+      "Masa rellena",
+      "Muzzarella",
+      "Cebolla",
+      "Jamón",
+      "Morrón"
+     ]
+    },
+    {
+     "id": "pz-porciones",
+     "name": "2 Porciones de Muzza",
+     "desc": "Dos porciones de muzzarella al molde.",
+     "img": "img/item/pz-porciones.webp",
+     "bg": "#8f1a12",
+     "word": "MUZZA",
+     "variants": [
+      {
+       "label": "",
+       "price": 5000
+      }
+     ],
+     "ing": [
+      "Masa al molde",
+      "Salsa de tomate",
+      "Mozzarella"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "emp",
+   "title": "Empanadas",
+   "sub": "Al horno · precios de ejemplo",
+   "style": "plate",
+   "items": [
+    {
+     "id": "e-carne",
+     "name": "Carne a cuchillo",
+     "desc": "Carne cortada a cuchillo, verdeo, huevo y aceitunas.",
+     "img": "img/item/e-carne.webp",
+     "bg": "#7a3a10",
+     "word": "CARNE",
+     "variants": [
+      {
+       "label": "",
+       "price": 2600
+      }
+     ],
+     "ing": [
+      "Carne a cuchillo",
+      "Verdeo",
+      "Huevo",
+      "Aceituna"
+     ]
+    },
+    {
+     "id": "e-jyq",
+     "name": "Jamón y queso",
+     "desc": "Jamón cocido y muzzarella que se estira.",
+     "img": "img/item/e-jyq.webp",
+     "bg": "#8a5a1a",
+     "word": "JYQ",
+     "variants": [
+      {
+       "label": "",
+       "price": 2400
+      }
+     ],
+     "ing": [
+      "Jamón cocido",
+      "Muzzarella"
+     ]
+    },
+    {
+     "id": "e-humita",
+     "name": "Humita",
+     "desc": "Choclo cremoso, salsa blanca y queso.",
+     "img": "img/item/e-humita.webp",
+     "bg": "#a07a10",
+     "word": "HUMITA",
+     "variants": [
+      {
+       "label": "",
+       "price": 2400
+      }
+     ],
+     "ing": [
+      "Choclo",
+      "Salsa blanca",
+      "Queso"
+     ]
+    },
+    {
+     "id": "e-pollo",
+     "name": "Pollo",
+     "desc": "Pollo desmenuzado con morrón y cebolla.",
+     "img": "img/item/e-pollo.webp",
+     "bg": "#8a2a14",
+     "word": "POLLO",
+     "variants": [
+      {
+       "label": "",
+       "price": 2400
+      }
+     ],
+     "ing": [
+      "Pollo",
+      "Morrón",
+      "Cebolla"
+     ]
+    },
+    {
+     "id": "e-cyq",
+     "name": "Cebolla y queso",
+     "desc": "Cebolla dulce y muzzarella.",
+     "img": "img/item/e-cyq.webp",
+     "bg": "#6a5214",
+     "word": "CEBOLLA",
+     "variants": [
+      {
+       "label": "",
+       "price": 2400
+      }
+     ],
+     "ing": [
+      "Cebolla",
+      "Muzzarella"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beb",
+   "title": "Bebidas",
+   "sub": "Bien frías · precios de ejemplo",
+   "style": "drink",
+   "items": [
+    {
+     "id": "gaseosa",
+     "name": "Gaseosa",
+     "desc": "500 ml, con hielo.",
+     "img": "img/item/gaseosa.webp",
+     "bg": "#5a0d0d",
+     "word": "COLA",
+     "variants": [
+      {
+       "label": "",
+       "price": 3300
+      }
+     ]
+    },
+    {
+     "id": "birra",
+     "name": "Cerveza tirada",
+     "desc": "Pinta rubia, roja o IPA.",
+     "img": "img/item/birra.webp",
+     "bg": "#8a5a00",
+     "word": "BIRRA",
+     "variants": [
+      {
+       "label": "",
+       "price": 5900
+      }
+     ]
+    },
+    {
+     "id": "shake",
+     "name": "Milkshake",
+     "desc": "Chocolate con crema y cereza.",
+     "img": "img/item/shake.webp",
+     "bg": "#4a2a1a",
+     "word": "SHAKE",
+     "variants": [
+      {
+       "label": "",
+       "price": 6800
+      }
+     ]
+    },
+    {
+     "id": "vino",
+     "name": "Copa de Malbec",
+     "desc": "Malbec de Mendoza.",
+     "img": "img/item/vino.webp",
+     "bg": "#3a0614",
+     "word": "MALBEC",
+     "variants": [
+      {
+       "label": "",
+       "price": 6500
+      }
+     ]
+    },
+    {
+     "id": "limo",
+     "name": "Limonada",
+     "desc": "Con menta y jengibre.",
+     "img": "img/item/limo.webp",
+     "bg": "#6a7a10",
+     "word": "LIMONADA",
+     "variants": [
+      {
+       "label": "",
+       "price": 4200
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pos",
+   "title": "Postres",
+   "sub": "Los más ricos postres",
+   "style": "dessert",
+   "items": [
+    {
+     "id": "chocotorta",
+     "name": "Postre Chocotorta",
+     "desc": "Galletitas de cacao embebidas en café con dulce de leche y queso crema. Fresca, cremosa y sin horno.",
+     "img": "img/item/pos-chocotorta.webp",
+     "bg": "#3a1e10",
+     "word": "CHOCOTORTA",
+     "variants": [
+      {
+       "label": "",
+       "price": 7000
+      }
+     ]
+    },
+    {
+     "id": "oreo",
+     "name": "Postre Oreo",
+     "desc": "Mousse de queso crema, ganache de chocolate oscuro y base de galletas Oreo.",
+     "img": "img/item/pos-oreo.webp",
+     "bg": "#1a1a22",
+     "word": "OREO",
+     "variants": [
+      {
+       "label": "",
+       "price": 7000
+      }
+     ]
+    },
+    {
+     "id": "cheesecake",
+     "name": "Cheesecake de frutilla",
+     "desc": "Sobre base de galletitas, con compota y frutillas de estación.",
+     "img": "img/item/pos-cheesecake.webp",
+     "bg": "#8a1430",
+     "word": "FRUTILLA",
+     "variants": [
+      {
+       "label": "",
+       "price": 7000
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -925,6 +925,8 @@ section { padding: 14vh 4vw; }
 .case__piece.is-hero img { max-height: 82vh; width: auto; max-width: 100%; margin: 0 auto; }
 .case__piece figcaption { font-family: var(--display); text-transform: uppercase; letter-spacing: .05em; font-size: .8rem; color: var(--muted); margin-top: .8rem; }
 .case__piece.is-hero figcaption { text-align: center; }
+.case__live { display: table; margin: 2.4rem auto 0; padding: 1rem 1.8rem; border-radius: 100px; border: 1px solid #FFC21A; color: #FFC21A; font-family: var(--display); text-transform: uppercase; letter-spacing: .05em; transition: background .25s, color .25s; }
+.case__live:hover { background: #FFC21A; color: #0a0a0a; }
 .case__note { margin-top: 3rem; color: var(--muted); font-size: .9rem; text-align: center; }
 .case__cta { display: table; margin: 1.4rem auto 0; padding: 1rem 1.8rem; border-radius: 100px; background: var(--accent); color: #fff; font-family: var(--display); text-transform: uppercase; letter-spacing: .05em; box-shadow: 0 0 30px rgba(47,123,255,.5); }
 @media (max-width: 700px) {

@@ -881,6 +881,7 @@ function openCase(key) {
     </header>
     ${b.video ? `<figure class="case__piece case__video is-hero"><video src="assets/reales/${b.video}-hd.mp4" poster="assets/reales/${b.video}-reel.webp" controls playsinline autoplay muted loop></video><figcaption>Reel · tocá el parlante para escuchar el audio</figcaption></figure>` : ""}
     <div class="case__grid${b.real ? " case__grid--wall" : ""}">${b.pieces.map((p, k) => `<figure class="case__piece${k === 0 && !b.video ? " is-hero" : ""}"><img src="${src(p)}" alt="${b.name} — ${p[1]}" loading="lazy"><figcaption>${String(k + (b.video ? 2 : 1)).padStart(2, "0")} · ${p[1]}</figcaption></figure>`).join("")}</div>
+    ${b.live ? `<a class="case__live" href="${b.live[0]}" target="_blank" rel="noopener">${b.live[1]} <span>↗</span></a>` : ""}
     <p class="case__note">${b.real ? "Trabajo real para cliente · Diego Moyano · TOMA1 Estudio IA" : "Concepto de marca desarrollado por Diego Moyano · TOMA1 Estudio IA"}</p>
     <a href="#contact" class="case__cta">Quiero algo así →</a>`;
   caseEl.querySelector(".case__scroll").scrollTop = 0;
@@ -929,6 +930,12 @@ Object.assign(BRANDS, {
     palette: [["#1A0F0A", "Horno"], ["#E8632B", "Fuego"], ["#F3D9A4", "Masa"], ["#FFFFFF", "Blanco"]],
     tags: ["Reel 25s", "Carta 3D", "Redes", "Ilustración 3D", "Web"],
     pieces: [["balconcito-web", "Propuesta de sitio web", "reales"], ["balconcito-carta", "Carta 3D", "reales"], ["balconcito-historia", "Historia · Armá tu pizzeada", "reales"], ["balconcito-post", "Post · Fugazzeta rellena", "reales"], ["balconcito-diorama", "El local en 3D", "reales"], ["balconcito-napolitana", "Napolitana 3D", "reales"]] },
+  wily: { real: true, video: "wily", name: "Wily", sub: "Burger", rubro: "Hamburguesería · Reel, carta 3D y flyers",
+    desc: "Comercial con voz de 22 segundos para redes, una carta digital 3D donde cada smash se arma capa por capa (con pedido directo por WhatsApp) y flyers e historias con los precios de la Oklahoma y la American.",
+    palette: [["#0A0A0A", "Negro plancha"], ["#FFC21A", "Amarillo"], ["#C8955A", "Pan tostado"], ["#F5F1E8", "Crema"]],
+    tags: ["Reel 22s", "Carta 3D", "Web", "Flyers", "Historias"],
+    live: ["wily-burger/", "Abrir la carta 3D en vivo"],
+    pieces: [["wily-carta", "Carta 3D interactiva", "reales"], ["wily-flyer-oklahoma", "Flyer · Oklahoma", "reales"], ["wily-flyer-american", "Flyer · American", "reales"], ["wily-historia-oklahoma", "Historia · Oklahoma", "reales"], ["wily-historia-american", "Historia · American", "reales"]] },
   masterpesca: { real: true, video: "masterpesca", name: "Máster", sub: "Pesca", rubro: "Plataforma de torneos de pesca · Reel de lanzamiento",
     desc: "Reel de 35 segundos para lanzar la plataforma: inscripción de equipos en un minuto, mapa de zonas, botón SOS y modo sin señal, contado con escenas de río al atardecer.",
     palette: [["#08203A", "Azul río"], ["#19D3C5", "Turquesa"], ["#F5A623", "Atardecer"], ["#FFFFFF", "Blanco"]],
@@ -1031,7 +1038,7 @@ Object.assign(BRANDS, {
   });
   caseEl.addEventListener("mouseover", (e) => {
     cur.classList.remove("is-view");
-    cur.classList.toggle("is-hover", !!e.target.closest(".case__close, .case__cta"));
+    cur.classList.toggle("is-hover", !!e.target.closest(".case__close, .case__cta, .case__live"));
   });
 })();
 
